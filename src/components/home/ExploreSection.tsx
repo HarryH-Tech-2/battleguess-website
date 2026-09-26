@@ -2,6 +2,7 @@ import { LocaleLink } from '../ui/LocaleLink';
 import { getBattleById } from '../../data/battles';
 import { battleCollections } from '../../data/battleCollections';
 import { getBattleSlug, formatYear } from '../../utils/battleHelpers';
+import { UNIQUE_BATTLE_COUNT, ERA_COUNT } from '../../data/siteStats';
 
 /**
  * Crawlable "explore" block rendered under the game on the idle homepage.
@@ -59,8 +60,8 @@ export function ExploreSection() {
             chariot clashes of ancient Egypt and the phalanxes of Greece and Rome, through
             medieval sieges, the Napoleonic Wars and the American Civil War, to the great
             battles of the First and Second World Wars. Every battle comes with hints, a
-            short history and a fact you probably didn&apos;t know. Over 200 battles across
-            eight eras, no download and no account required.
+            short history and a fact you probably didn&apos;t know. {UNIQUE_BATTLE_COUNT} battles across{' '}
+            {ERA_COUNT} eras, no download and no account required.
           </p>
         </div>
 
@@ -122,6 +123,18 @@ export function ExploreSection() {
             ))}
           </ul>
         </div>
+
+        <p className="text-sm text-gray-500">
+          Want to read before you play? The{' '}
+          <LocaleLink to="/guides" className="font-semibold text-primary-700 hover:underline">
+            military history guides
+          </LocaleLink>{' '}
+          cover the most decisive battles, how tactics work and the greatest commanders, and compare BattleGuess with{' '}
+          <LocaleLink to="/guides/best-free-history-quiz-games" className="font-semibold text-primary-700 hover:underline">
+            other free history quiz games
+          </LocaleLink>
+          .
+        </p>
 
         <p className="text-sm text-gray-500">
           Not sure where to start? Play today&apos;s{' '}

@@ -7,6 +7,7 @@
     "collections": "Collections",
     "faq": "FAQ",
     "about": "About",
+    "guides": "Guides",
     "language": "Language"
   },
   "promo": {
@@ -33,6 +34,7 @@
     "timeUp": "Time's up!",
     "loading": "Generating battle image...",
     "welcome": "Welcome to BattleGuess!",
+    "welcomeHeading": "Guess the Battle: a Free Military History Quiz",
     "selectMode": "Select a mode and start playing",
     "playAgain": "Play Again",
     "newGame": "New Game",
@@ -103,7 +105,9 @@
     "info": "Info",
     "dailyChallenge": "Daily Challenge",
     "classic": "Classic",
-    "campaign": "Campaign"
+    "campaign": "Campaign",
+    "privacy": "Privacy Policy",
+    "contact": "Contact"
   },
   "civilizations": {
     "allBattles": "All Battles",
@@ -164,16 +168,16 @@
     },
     "about": {
       "title": "About BattleGuess",
-      "description": "BattleGuess is the ultimate history trivia game where you identify famous battles from stunning artwork. Test your knowledge across 8 historical eras, from the ancient world to the World Wars, and compete on global leaderboards.",
+      "description": "BattleGuess is the ultimate history trivia game where you identify famous battles from stunning artwork. Test your knowledge across {{eras}} historical eras, from the ancient world to the World Wars, and compete on global leaderboards.",
       "howToPlay": "How to Play",
       "whatMakesSpecial": "What Makes BattleGuess Special",
       "cta": "Ready to Test Your Knowledge?",
       "ctaSubtitle": "Jump in and see how many battles you can identify.",
       "features": {
         "aiImages": "Battle Images",
-        "gameModes": "8 Game Modes",
-        "battles": "200+ Battles",
-        "eras": "8 Historical Eras"
+        "gameModes": "5 Game Modes",
+        "battles": "{{battles}} Battles",
+        "eras": "{{eras}} Historical Eras"
       },
       "step1Title": "Choose Your Settings",
       "step1Desc": "Select your preferred era, difficulty level, and game mode. Whether you want a quick daily challenge or a full campaign, there is a mode for you.",
@@ -187,12 +191,12 @@
       "step5Desc": "Build your streak, earn achievements, and compete on the global leaderboard. Share your results with friends and challenge them to beat your score.",
       "featureAiDesc": "Every battle is brought to life with unique, atmospheric images crafted to capture the essence of each historical engagement.",
       "featureModesDesc": "From Classic guessing to Year guessing, Campaigns, Daily challenges, and head-to-head Challenges with friends, there is always a new way to play.",
-      "featureBattlesDesc": "Explore over 200 historically accurate battles spanning thousands of years of military history, from ancient chariot warfare to modern combat.",
-      "featureErasDesc": "Journey through Ancient Egypt, Greece & Rome, Medieval Europe, the Ottoman Empire, East Asia, the Colonial era, American Wars, and the World Wars."
+      "featureBattlesDesc": "Explore {{battles}} historically accurate battles spanning thousands of years of military history, from ancient chariot warfare to modern combat.",
+      "featureErasDesc": "Journey through Ancient Egypt, Greece & Rome, Medieval Europe, the Ottoman Empire, East Asia, the Colonial era, American Wars, the World Wars, and the South American wars of independence."
     },
     "modes": {
       "title": "Game Modes",
-      "subtitle": "8 unique ways to test your history knowledge",
+      "subtitle": "5 ways to test your military history knowledge",
       "rules": "Rules",
       "strategy": "Strategy & Tips",
       "backToModes": "Back to Game Modes",
@@ -203,7 +207,7 @@
     },
     "battles": {
       "title": "Battle Encyclopedia",
-      "subtitle": "Explore {{count}} historical battles across 8 eras",
+      "subtitle": "Explore {{count}} historical battles across 9 eras",
       "searchPlaceholder": "Search battles...",
       "allEras": "All Eras",
       "didYouKnow": "Did you know?",
@@ -270,7 +274,7 @@
     },
     "3": {
       "question": "What historical periods does BattleGuess cover?",
-      "answer": "BattleGuess covers battles from 8 historical eras: Ancient Egypt and Mesopotamia, Ancient Greece and Rome, Medieval Europe, Ottoman and Islamic Empires, East Asia, Colonial and Napoleonic Era, American Wars, and World Wars. Each era has multiple battles at easy, medium, and hard difficulty levels."
+      "answer": "BattleGuess covers {{battles}} battles from {{eras}} historical eras: Ancient Egypt and Mesopotamia, Ancient Greece and Rome, Medieval Europe, Ottoman and Islamic Empires, East Asia, the Colonial and Napoleonic Era, American Wars, the World Wars, and the South American wars of independence. Each era has multiple battles at easy, medium, and hard difficulty levels."
     },
     "4": {
       "question": "What game modes are available in BattleGuess?",
@@ -310,7 +314,7 @@
     },
     "13": {
       "question": "Will more battles be added?",
-      "answer": "BattleGuess currently features around 200 battles spanning thousands of years of military history, and more are planned. New battles, eras, and campaigns are added in regular updates to keep the game fresh and expand its educational coverage. The goal is to build the most comprehensive collection of historical battles in any trivia game."
+      "answer": "BattleGuess currently features {{battles}} battles spanning thousands of years of military history, and more are planned. New battles, eras, and campaigns are added in regular updates to keep the game fresh and expand its educational coverage. The goal is to build the most comprehensive collection of historical battles in any trivia game."
     },
     "14": {
       "question": "Can I challenge my friends?",
@@ -334,7 +338,7 @@
       "rules": "You are presented with an image depicting a historical battle. Your goal is to type the name of the battle correctly. You have access to 4 hints per round, each costing 25 points. Points are awarded based on the difficulty of the battle: easy, medium, and hard battles have increasing base point values. Correct answers build your streak, which awards bonus points for consecutive correct guesses.",
       "strategy": "Start by examining the image for era-specific details such as armor styles, weapons, and landscape. Ancient battles often feature shields, spears, and Mediterranean terrain, while World War battles show trenches, tanks, or modern uniforms. If the image shows naval combat, narrow your options to famous sea battles. Use hints selectively \u2014 the first hint is usually a broad era clue that can save you from a wrong guess. Building and maintaining a streak is one of the best ways to maximize your overall score.",
       "seoTitle": "Classic Mode \u2013 Guess the Battle From the Picture | BattleGuess",
-      "seoDescription": "Guess the historical battle from an image, with 4 hints per round. 200+ battles from ancient Egypt to WWII. Pick an era and difficulty and play free."
+      "seoDescription": "Guess the historical battle from an image, with 4 hints per round. {{battles}} battles from ancient Egypt to WWII. Pick an era and difficulty and play free."
     },
     "reverse-year": {
       "label": "Year",

@@ -41,3 +41,6 @@ gsc-ga-setup.txt
 public/battles/_staging/
 public/battles/_backup-*/
 ANALYTICS-HANDOFF.txt
+
+# Local archives that must never ship in the build
+archive/

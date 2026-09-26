@@ -139,7 +139,7 @@ export const worldWarsBattles: Battle[] = [
   },
   {
     id: 184,
-    name: "Battle of Tannenberg",
+    name: "Battle of Tannenberg (1914)",
     civilization: 'world-wars',
     acceptedAnswers: ["tannenberg", "battle of tannenberg"],
     prompt: "World War 1 Battle of Tannenberg 1914, German army encircling Russian forces in East Prussia, massive columns of Russian prisoners marching through forests and lakes, German artillery bombarding trapped Russian troops, Eastern Front early WWI, dramatic landscape of lakes and dense woodland, grim war painting style",

@@ -61,6 +61,8 @@ import { DAILY_BATTLE_COUNT, advanceStreak, getDailyNumber } from './utils/daily
 import { calculateScore } from './utils/scoring';
 import { analytics } from './utils/analytics';
 import type { GameMode } from './types';
+import { UNIQUE_BATTLE_COUNT, ERA_COUNT } from './data/siteStats';
+import { CREATOR_ID, ORGANIZATION_ID, SITE_LAUNCH_DATE } from './utils/schema';
 import './index.css';
 
 function App() {
@@ -414,31 +416,38 @@ function App() {
     >
       <SEOHead
         title="BattleGuess: Guess the Battle – Free Military History Quiz Game"
-        description="Can you name the battle from the picture? A free military history quiz game with 200+ battles from ancient Egypt to WWII, a daily challenge, campaigns and more."
+        description={`Can you name the battle from the picture? A free military history quiz game with ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, a daily challenge, campaigns and more.`}
         canonical="https://battleguess.app"
         path="/"
+        pageName="BattleGuess: Guess the Battle"
+        datePublished={SITE_LAUNCH_DATE}
+        pageExtra={{ mainEntity: { '@id': 'https://battleguess.app/#app' } }}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
+          '@id': 'https://battleguess.app/#app',
           name: 'BattleGuess',
+          alternateName: 'BattleGuess: Guess the Battle',
           url: 'https://battleguess.app',
-          description: 'A free historical battle guessing game. Identify famous battles from images across 5 game modes covering ancient civilizations to modern warfare.',
+          description: `A free browser-based military history quiz. Identify ${UNIQUE_BATTLE_COUNT} famous battles from images across ${ERA_COUNT} eras and 5 game modes, from ancient Egypt to the World Wars.`,
           applicationCategory: 'GameApplication',
-          operatingSystem: 'Web',
+          applicationSubCategory: 'Educational trivia game',
+          operatingSystem: 'Any (web browser)',
+          browserRequirements: 'Requires JavaScript',
+          isAccessibleForFree: true,
           offers: {
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'USD',
           },
-          author: {
-            '@type': 'Person',
-            name: 'Harry',
-            url: 'https://x.com/HarryHH1993',
-          },
+          author: { '@id': CREATOR_ID },
+          publisher: { '@id': ORGANIZATION_ID },
           image: 'https://battleguess.app/og-image.jpg',
           screenshot: 'https://battleguess.app/og-image.jpg',
           genre: ['Educational', 'Trivia', 'History'],
+          keywords: 'guess the battle, military history quiz, history trivia game, daily history quiz',
           inLanguage: 'en',
+          datePublished: SITE_LAUNCH_DATE,
         }}
       />
       <div className="space-y-4 sm:space-y-6 pb-6 sm:pb-8">
@@ -504,6 +513,9 @@ function App() {
             <img
               src="/history-date-guesser-icon.png"
               alt="History Quiz: Guess the Date"
+              width={80}
+              height={80}
+              loading="lazy"
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl"
             />
             <span className="text-center leading-tight">{t('promo.historyDateGuesserLine1')}<br />{t('promo.historyDateGuesserLine2')}</span>
@@ -754,9 +766,12 @@ function App() {
                 <BattleImage imageUrl={null} isLoading={false} />
 
                 <div className="space-y-2 sm:space-y-3">
-                  <h2 className="text-xl sm:text-2xl font-bold text-primary-800">
-                    Welcome to BattleGuess!
-                  </h2>
+                  <p className="text-sm font-semibold uppercase tracking-wider text-primary-600">
+                    {t('game.welcome')}
+                  </p>
+                  <h1 className="text-xl sm:text-2xl font-bold text-primary-800">
+                    {t('game.welcomeHeading')}
+                  </h1>
                   <p className="text-sm sm:text-base text-gray-600 max-w-md mx-auto">
                     {state.gameMode === 'reverse-year'
                       ? "You'll be given a battle name — can you guess the year it took place?"

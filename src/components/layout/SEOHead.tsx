@@ -1,4 +1,11 @@
 import { useEffect } from 'react';
+import {
+  buildWebPageJsonLd,
+  creatorJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+  type WebPageType,
+} from '../../utils/schema';
 
 interface SEOHeadProps {
   title: string;
@@ -10,9 +17,20 @@ interface SEOHeadProps {
    * translations are being built out.
    */
   path?: string;
+  /** Page-specific entities (Article, ItemList, BreadcrumbList, ...). */
   jsonLd?: object | object[];
   ogImage?: string;
   robots?: string;
+  /** Schema.org type of the page entity itself. Defaults to WebPage. */
+  pageType?: WebPageType;
+  /** Human-readable page name; defaults to the title without the site suffix. */
+  pageName?: string;
+  /** Extra properties merged into the page entity (e.g. mainEntity). */
+  pageExtra?: Record<string, unknown>;
+  datePublished?: string;
+  dateModified?: string;
+  /** CSS selectors for a SpeakableSpecification on this page. */
+  speakable?: string[];
 }
 
 function setMetaTag(property: string, content: string, isProperty = false) {
@@ -26,7 +44,20 @@ function setMetaTag(property: string, content: string, isProperty = false) {
   tag.content = content;
 }
 
-export function SEOHead({ title, description, canonical, jsonLd, ogImage, robots = 'index, follow' }: SEOHeadProps) {
+export function SEOHead({
+  title,
+  description,
+  canonical,
+  jsonLd,
+  ogImage,
+  robots = 'index, follow',
+  pageType,
+  pageName,
+  pageExtra,
+  datePublished,
+  dateModified,
+  speakable,
+}: SEOHeadProps) {
   useEffect(() => {
     document.title = title;
 
@@ -54,29 +85,53 @@ export function SEOHead({ title, description, canonical, jsonLd, ogImage, robots
 
     // Hreflang alternates are intentionally not emitted: the /fr and /es
     // routes exist at runtime but the underlying content (battle descriptions,
-    // blog posts, etc.) is still English, so pointing hreflang at them would
-    // cause duplicate-content penalties. Re-enable once body content is
-    // actually translated.
+    // etc.) is still English, so pointing hreflang at them would cause
+    // duplicate-content penalties. Re-enable once body content is actually
+    // translated.
     document.querySelectorAll('link[hreflang]').forEach(el => el.remove());
 
-    // JSON-LD
+    // JSON-LD: one page entity whose name/url match this page, the site-wide
+    // Organization / WebSite / creator entities, then page-specific items.
     document.querySelectorAll('.seo-jsonld').forEach(el => el.remove());
-    if (jsonLd) {
-      const items = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
-      items.forEach((item, index) => {
-        const script = document.createElement('script');
-        script.className = 'seo-jsonld';
-        script.id = `seo-jsonld-${index}`;
-        script.type = 'application/ld+json';
-        script.textContent = JSON.stringify(item);
-        document.head.appendChild(script);
-      });
-    }
+    const pageEntity = buildWebPageJsonLd({
+      type: pageType,
+      name: pageName,
+      title,
+      description,
+      canonical,
+      datePublished,
+      dateModified,
+      speakable,
+      extra: pageExtra,
+    });
+    const pageItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+    const items = [pageEntity, websiteJsonLd, organizationJsonLd, creatorJsonLd, ...pageItems];
+    items.forEach((item, index) => {
+      const script = document.createElement('script');
+      script.className = 'seo-jsonld';
+      script.id = `seo-jsonld-${index}`;
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(item);
+      document.head.appendChild(script);
+    });
 
     return () => {
       document.querySelectorAll('.seo-jsonld').forEach(el => el.remove());
     };
-  }, [title, description, canonical, jsonLd, ogImage, robots]);
+  }, [
+    title,
+    description,
+    canonical,
+    jsonLd,
+    ogImage,
+    robots,
+    pageType,
+    pageName,
+    pageExtra,
+    datePublished,
+    dateModified,
+    speakable,
+  ]);
 
   return null;
 }

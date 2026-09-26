@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { allBattles } from '../../data/battles/index';
 import { battleFacts } from '../../data/battleFacts';
+import { UNIQUE_BATTLE_COUNT, ERA_COUNT } from '../../data/siteStats';
 import { LocaleLink } from '../ui/LocaleLink';
 
 const TEASER_COUNT = 20;
@@ -36,9 +36,9 @@ export function Footer() {
     return () => cancelAnimationFrame(animFrameRef.current);
   }, []);
 
-  const totalBattles = allBattles.length;
+  const totalBattles = UNIQUE_BATTLE_COUNT;
   const totalFacts = Object.keys(battleFacts).length;
-  const eras = 8;
+  const eras = ERA_COUNT;
 
   return (
     <div className="relative py-8 px-4">
@@ -166,6 +166,7 @@ export function Footer() {
               <LocaleLink to="/battles" className="block text-sm text-white/70 hover:text-white transition-colors">{t('nav.battles')}</LocaleLink>
               <LocaleLink to="/collections" className="block text-sm text-white/70 hover:text-white transition-colors">{t('nav.collections')}</LocaleLink>
               <LocaleLink to="/modes" className="block text-sm text-white/70 hover:text-white transition-colors">{t('nav.gameModes')}</LocaleLink>
+              <LocaleLink to="/guides" className="block text-sm text-white/70 hover:text-white transition-colors">{t('nav.guides')}</LocaleLink>
             </div>
           </div>
           <div>
@@ -181,6 +182,8 @@ export function Footer() {
             <div className="space-y-1">
               <LocaleLink to="/about" className="block text-sm text-white/70 hover:text-white transition-colors">{t('nav.about')}</LocaleLink>
               <LocaleLink to="/faq" className="block text-sm text-white/70 hover:text-white transition-colors">{t('nav.faq')}</LocaleLink>
+              <LocaleLink to="/about#contact" className="block text-sm text-white/70 hover:text-white transition-colors">{t('footer.contact')}</LocaleLink>
+              <a href="/privacy-policy.html" className="block text-sm text-white/70 hover:text-white transition-colors">{t('footer.privacy')}</a>
             </div>
           </div>
         </div>

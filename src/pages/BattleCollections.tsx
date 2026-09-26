@@ -3,25 +3,45 @@ import { useTranslation } from 'react-i18next';
 import { ContentLayout } from '../components/layout/ContentLayout';
 import { LocaleLink } from '../components/ui/LocaleLink';
 import { battleCollections, getCollectionBattles } from '../data/battleCollections';
+import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
+import { SITE_LAUNCH_DATE } from '../utils/schema';
 
 function BattleCollections() {
   const { t } = useTranslation();
 
-  const jsonLd = {
+  const itemList = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Battle Collections | BattleGuess',
-    description:
-      'Curated battle playlists organized by theme — Naval Battles, Siege Warfare, Battles That Changed History, and more.',
-    url: 'https://battleguess.app/collections',
+    '@type': 'ItemList',
+    '@id': 'https://battleguess.app/collections#collections',
+    name: 'BattleGuess battle collections',
+    numberOfItems: battleCollections.length,
+    itemListElement: battleCollections.map((c, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: c.title,
+      description: c.description,
+      url: `https://battleguess.app/collections/${c.slug}`,
+    })),
   };
+
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: 'Home', url: 'https://battleguess.app' },
+      { name: 'Battle Collections', url: 'https://battleguess.app/collections' },
+    ]),
+    itemList,
+  ];
 
   return (
     <ContentLayout
-      title="Battle Collections | BattleGuess"
-      description="Curated battle playlists organized by theme — Naval Battles, Siege Warfare, Battles That Changed History, and more."
+      title="Battle Collections: Naval, Sieges, Last Stands & More | BattleGuess"
+      description="Seven themed collections of historical battles: naval battles, sieges, turning points, underdog victories, ambushes, last stands and empire builders."
       canonical="https://battleguess.app/collections"
       path="/collections"
+      pageType="CollectionPage"
+      pageName="Battle Collections"
+      pageExtra={{ mainEntity: { '@id': 'https://battleguess.app/collections#collections' } }}
+      datePublished={SITE_LAUNCH_DATE}
       jsonLd={jsonLd}
     >
       {/* Header */}

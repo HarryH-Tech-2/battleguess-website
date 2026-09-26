@@ -7,6 +7,7 @@
     "collections": "Collections",
     "faq": "FAQ",
     "about": "À propos",
+    "guides": "Guides",
     "language": "Langue"
   },
   "promo": {
@@ -33,6 +34,7 @@
     "timeUp": "Temps écoulé !",
     "loading": "Génération de l'image de bataille...",
     "welcome": "Bienvenue sur BattleGuess !",
+    "welcomeHeading": "Devinez la bataille : un quiz gratuit d'histoire militaire",
     "selectMode": "Sélectionnez un mode et commencez à jouer",
     "playAgain": "Rejouer",
     "newGame": "Nouvelle partie",
@@ -103,7 +105,9 @@
     "info": "Infos",
     "dailyChallenge": "Défi quotidien",
     "classic": "Classique",
-    "campaign": "Campagne"
+    "campaign": "Campagne",
+    "privacy": "Politique de confidentialité",
+    "contact": "Contact"
   },
   "civilizations": {
     "allBattles": "Toutes les batailles",
@@ -164,16 +168,16 @@
     },
     "about": {
       "title": "À propos de BattleGuess",
-      "description": "BattleGuess est le jeu de culture générale historique ultime où vous identifiez des batailles célèbres à partir de superbes illustrations. Testez vos connaissances à travers 8 époques historiques, de l'Antiquité aux guerres mondiales, et rivalisez dans les classements mondiaux.",
+      "description": "BattleGuess est le jeu de culture générale historique ultime où vous identifiez des batailles célèbres à partir de superbes illustrations. Testez vos connaissances à travers {{eras}} époques historiques, de l'Antiquité aux guerres mondiales, et rivalisez dans les classements mondiaux.",
       "howToPlay": "Comment jouer",
       "whatMakesSpecial": "Ce qui rend BattleGuess unique",
       "cta": "Prêt à tester vos connaissances ?",
       "ctaSubtitle": "Lancez-vous et voyez combien de batailles vous pouvez identifier.",
       "features": {
         "aiImages": "Images de batailles",
-        "gameModes": "8 modes de jeu",
-        "battles": "Plus de 200 batailles",
-        "eras": "8 époques historiques"
+        "gameModes": "5 modes de jeu",
+        "battles": "{{battles}} batailles",
+        "eras": "{{eras}} époques historiques"
       },
       "step1Title": "Choisissez vos paramètres",
       "step1Desc": "Sélectionnez votre époque, votre niveau de difficulté et votre mode de jeu préférés. Que vous souhaitiez un défi quotidien rapide ou une campagne complète, il y a un mode pour vous.",
@@ -187,12 +191,12 @@
       "step5Desc": "Construisez votre série, débloquez des succès et rivalisez dans le classement mondial. Partagez vos résultats avec vos amis et défiez-les de battre votre score.",
       "featureAiDesc": "Chaque bataille prend vie grâce à des images uniques et atmosphériques, conçues pour capturer l'essence de chaque engagement historique.",
       "featureModesDesc": "Du mode Classique à la devinette d'Année, en passant par les Campagnes, les défis Quotidiens et les Défis entre amis, il y a toujours une nouvelle façon de jouer.",
-      "featureBattlesDesc": "Explorez plus de 200 batailles historiquement fidèles couvrant des milliers d'années d'histoire militaire, de la guerre antique sur chars aux combats modernes.",
+      "featureBattlesDesc": "Explorez {{battles}} batailles historiquement fidèles couvrant des milliers d'années d'histoire militaire, de la guerre antique sur chars aux combats modernes.",
       "featureErasDesc": "Voyagez à travers l'Égypte ancienne, la Grèce et Rome antiques, l'Europe médiévale, l'Empire ottoman, l'Asie de l'Est, l'ère coloniale, les guerres américaines et les guerres mondiales."
     },
     "modes": {
       "title": "Modes de jeu",
-      "subtitle": "8 façons uniques de tester vos connaissances historiques",
+      "subtitle": "5 façons de tester vos connaissances en histoire militaire",
       "rules": "Règles",
       "strategy": "Stratégie et conseils",
       "backToModes": "Retour aux modes de jeu",
@@ -203,7 +207,7 @@
     },
     "battles": {
       "title": "Encyclopédie des batailles",
-      "subtitle": "Explorez {{count}} batailles historiques à travers 8 époques",
+      "subtitle": "Explorez {{count}} batailles historiques à travers 9 époques",
       "searchPlaceholder": "Rechercher des batailles...",
       "allEras": "Toutes les époques",
       "didYouKnow": "Le saviez-vous ?",
@@ -270,7 +274,7 @@
     },
     "3": {
       "question": "Quelles périodes historiques BattleGuess couvre-t-il ?",
-      "answer": "BattleGuess couvre des batailles de 8 époques historiques : l'Égypte ancienne et la Mésopotamie, la Grèce et Rome antiques, l'Europe médiévale, les empires ottoman et islamiques, l'Asie de l'Est, l'ère coloniale et napoléonienne, les guerres américaines et les guerres mondiales. Chaque époque propose plusieurs batailles aux niveaux facile, moyen et difficile."
+      "answer": "BattleGuess couvre {{battles}} batailles de {{eras}} époques historiques : l'Égypte ancienne et la Mésopotamie, la Grèce et Rome antiques, l'Europe médiévale, les empires ottoman et islamiques, l'Asie de l'Est, l'ère coloniale et napoléonienne, les guerres américaines, les guerres mondiales et les guerres d'indépendance sud-américaines. Chaque époque propose plusieurs batailles aux niveaux facile, moyen et difficile."
     },
     "4": {
       "question": "Quels modes de jeu sont disponibles dans BattleGuess ?",
@@ -310,7 +314,7 @@
     },
     "13": {
       "question": "De nouvelles batailles seront-elles ajoutées ?",
-      "answer": "BattleGuess propose actuellement environ 200 batailles couvrant des milliers d'années d'histoire militaire, et d'autres sont prévues. De nouvelles batailles, époques et campagnes sont ajoutées lors de mises à jour régulières pour maintenir le jeu à jour et enrichir son contenu éducatif. L'objectif est de constituer la collection la plus complète de batailles historiques de tous les jeux de culture générale."
+      "answer": "BattleGuess propose actuellement {{battles}} batailles couvrant des milliers d'années d'histoire militaire, et d'autres sont prévues. De nouvelles batailles, époques et campagnes sont ajoutées lors de mises à jour régulières pour maintenir le jeu à jour et enrichir son contenu éducatif. L'objectif est de constituer la collection la plus complète de batailles historiques de tous les jeux de culture générale."
     },
     "14": {
       "question": "Puis-je défier mes amis ?",

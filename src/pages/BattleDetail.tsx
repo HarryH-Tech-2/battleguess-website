@@ -7,8 +7,19 @@ import { LocaleLink } from '../components/ui/LocaleLink';
 import { getBattleById, allBattles, getCanonicalBattleByName } from '../data/battles';
 import { battleFacts } from '../data/battleFacts';
 import { battleImages } from '../data/battleImages';
+import { battleCoordinates } from '../data/battleCoordinates';
 import { battleCollections } from '../data/battleCollections';
+import { battleDetails, wikipediaUrl } from '../data/battleDetails';
+import { BATTLE_CONTENT_UPDATED } from '../data/contentDates';
 import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
+import {
+  CREATOR_ID,
+  ORGANIZATION_ID,
+  SITE_LAUNCH_DATE,
+  SITE_URL,
+  isoYear,
+  webPageId,
+} from '../utils/schema';
 import {
   parseBattleId,
   getBattleSlug,
@@ -24,6 +35,16 @@ const difficultyColors: Record<string, string> = {
   hard: 'bg-red-100 text-red-700',
 };
 
+function formatReviewDate(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+/** Battle names that already start with an article or "The" read badly after "the". */
+function withArticle(name: string): string {
+  return /^(the|la|el|d-day)\b/i.test(name) ? name : `the ${name}`;
+}
+
 function BattleDetail() {
   const { battleId } = useParams<{ battleId: string }>();
   const id = battleId ? parseBattleId(battleId) : NaN;
@@ -38,7 +59,7 @@ function BattleDetail() {
   const relatedBattles = useMemo(
     () => battle
       ? allBattles
-          .filter(b => b.id !== battle.id && b.civilization === battle.civilization)
+          .filter(b => b.id !== battle.id && b.name !== battle.name && b.civilization === battle.civilization)
           .slice(0, 4)
       : [],
     [battle]
@@ -73,60 +94,105 @@ function BattleDetail() {
 
   const fact = battleFacts[battle.id];
   const imageUrl = battleImages[battle.id];
+  const details = battleDetails[battle.id];
+  const coords = battleCoordinates[battle.id];
+  const eraName = getEraDisplayName(battle.civilization);
+  const yearLabel = formatYear(battle.year);
+  const dateModified = BATTLE_CONTENT_UPDATED[battle.civilization];
+  const sourceUrl = wikipediaUrl(battle, details);
 
   // Some battles have gameplay variants that share a name (e.g. ids 31 and
   // 226 are both "Battle of Kadesh"). Point the canonical URL at the lowest-
   // ID entry so duplicates don't compete in search results.
   const canonicalBattle = getCanonicalBattleByName(battle.name) ?? battle;
   const canonicalSlug = getBattleSlug(canonicalBattle);
-  const canonicalUrl = `https://battleguess.app/battles/${canonicalSlug}`;
+  const canonicalUrl = `${SITE_URL}/battles/${canonicalSlug}`;
   const canonicalPath = `/battles/${canonicalSlug}`;
+  const articleId = `${canonicalUrl}#article`;
+  const eventId = `${canonicalUrl}#event`;
+  const absoluteImage = imageUrl ? `${SITE_URL}${imageUrl}` : undefined;
+
+  // A one-sentence definition that answers "what was the X?" directly. Answer
+  // engines lift the first sentence of a page far more often than any other.
+  const leadSentence = details?.result
+    ? `${withArticle(battle.name)[0].toUpperCase()}${withArticle(battle.name).slice(1)} was fought in ${yearLabel} in ${battle.location} between ${details.belligerents}; ${details.result}`
+    : `${withArticle(battle.name)[0].toUpperCase()}${withArticle(battle.name).slice(1)} was fought in ${yearLabel} in ${battle.location}.`;
 
   const breadcrumbs = buildBreadcrumbJsonLd([
-    { name: 'Home', url: 'https://battleguess.app' },
-    { name: 'Battle Encyclopedia', url: 'https://battleguess.app/battles' },
+    { name: 'Home', url: SITE_URL },
+    { name: 'Battle Encyclopedia', url: `${SITE_URL}/battles` },
     { name: battle.name, url: canonicalUrl },
   ]);
 
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: battle.name,
+    '@id': articleId,
+    headline: `${battle.name} (${yearLabel})`,
     description: battle.description,
-    author: { '@type': 'Organization', name: 'BattleGuess' },
-    publisher: { '@type': 'Organization', name: 'BattleGuess', url: 'https://battleguess.app' },
-    ...(imageUrl && { image: `https://battleguess.app${imageUrl}` }),
+    articleSection: eraName,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    mainEntityOfPage: { '@id': webPageId(canonicalUrl) },
+    author: { '@id': CREATOR_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    datePublished: SITE_LAUNCH_DATE,
+    dateModified,
+    about: { '@id': eventId },
+    ...(absoluteImage && {
+      image: {
+        '@type': 'ImageObject',
+        url: absoluteImage,
+        width: 1080,
+        height: 1080,
+        caption: `Artwork depicting the ${battle.name}`,
+      },
+    }),
+    ...(sourceUrl && { citation: sourceUrl }),
   };
 
   const historicalEvent = {
     '@context': 'https://schema.org',
-    '@type': 'HistoricalEvent',
+    '@type': 'Event',
+    '@id': eventId,
+    additionalType: 'https://schema.org/HistoricalEvent',
     name: battle.name,
     description: battle.description,
-    startDate: battle.year < 0 ? `-${String(Math.abs(battle.year)).padStart(4, '0')}-01-01` : `${String(battle.year).padStart(4, '0')}-01-01`,
+    startDate: isoYear(battle.year),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
       '@type': 'Place',
       name: battle.location,
+      ...(coords && {
+        geo: { '@type': 'GeoCoordinates', latitude: coords.lat, longitude: coords.lng },
+      }),
     },
+    ...(details && {
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Belligerents', value: details.belligerents },
+        ...(details.commanders ? [{ '@type': 'PropertyValue', name: 'Commanders', value: details.commanders }] : []),
+        { '@type': 'PropertyValue', name: 'Result', value: details.result },
+        ...(details.casualties ? [{ '@type': 'PropertyValue', name: 'Casualties', value: details.casualties }] : []),
+      ],
+    }),
+    ...(sourceUrl && { sameAs: sourceUrl }),
+    subjectOf: { '@id': articleId },
   };
 
-  const speakable = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    speakable: {
-      '@type': 'SpeakableSpecification',
-      cssSelector: ['.battle-quick-facts', '.battle-description'],
-    },
-  };
-
-  const jsonLd = [breadcrumbs, article, historicalEvent, speakable];
+  const jsonLd = [breadcrumbs, article, historicalEvent];
 
   return (
     <ContentLayout
-      title={`${battle.name} (${formatYear(battle.year)}) – Facts & Quiz | BattleGuess`}
+      title={`${battle.name} (${yearLabel}) – Facts & Quiz | BattleGuess`}
       description={truncateMetaDescription(battle.description)}
       canonical={canonicalUrl}
       path={canonicalPath}
+      pageName={`${battle.name} (${yearLabel})`}
+      pageExtra={{ mainEntity: { '@id': articleId }, primaryImageOfPage: absoluteImage }}
+      datePublished={SITE_LAUNCH_DATE}
+      dateModified={dateModified}
+      speakable={['.battle-summary', '.battle-quick-facts']}
       jsonLd={jsonLd}
     >
       {/* Back link */}
@@ -144,110 +210,181 @@ function BattleDetail() {
         </LocaleLink>
       </motion.div>
 
-      {/* Battle Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8"
-      >
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 text-sm font-medium px-3 py-1 rounded-full">
-            {getEraIcon(battle.civilization)} {getEraDisplayName(battle.civilization)}
-          </span>
-          <span
-            className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${
-              difficultyColors[battle.difficulty]
-            }`}
-          >
-            {battle.difficulty}
-          </span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-800 mb-2">
-          {battle.name}
-        </h1>
-
-        <p className="text-slate-500 text-lg">
-          {formatYear(battle.year)} &middot; {battle.location}
-        </p>
-      </motion.div>
-
-      {/* Quick Facts */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.08 }}
-        className="mb-8 battle-quick-facts"
-      >
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-          <h2 className="text-lg font-bold text-slate-700 mb-3">Quick Facts</h2>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-            <dt className="text-slate-500 font-medium">Year</dt>
-            <dd className="text-slate-800 font-semibold">{formatYear(battle.year)}</dd>
-            <dt className="text-slate-500 font-medium">Location</dt>
-            <dd className="text-slate-800">{battle.location}</dd>
-            <dt className="text-slate-500 font-medium">Era</dt>
-            <dd className="text-slate-800">{getEraIcon(battle.civilization)} {getEraDisplayName(battle.civilization)}</dd>
-            <dt className="text-slate-500 font-medium">Difficulty</dt>
-            <dd className="text-slate-800 capitalize">{battle.difficulty}</dd>
-          </dl>
-        </div>
-      </motion.div>
-
-      {/* Battle Image */}
-      {imageUrl && (
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
+      <article>
+        {/* Battle Header */}
+        <motion.header
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
-            <img
-              src={imageUrl}
-              alt={`Historical artwork depicting the ${battle.name}`}
-              loading="lazy"
-              className="w-full h-auto object-cover"
-              width={1080}
-              height={1080}
-            />
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 text-sm font-medium px-3 py-1 rounded-full">
+              {getEraIcon(battle.civilization)} {eraName}
+            </span>
+            <span
+              className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${
+                difficultyColors[battle.difficulty]
+              }`}
+            >
+              {battle.difficulty}
+            </span>
           </div>
-        </motion.div>
-      )}
 
-      {/* Description */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.2 }}
-        className="mb-8"
-      >
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 battle-description">
-          <p className="text-slate-700 leading-relaxed text-lg">
-            {battle.description}
+          <h1 className="text-3xl sm:text-4xl font-bold text-slate-800 mb-2">
+            {battle.name}
+          </h1>
+
+          <p className="text-slate-500 text-lg mb-4">
+            {yearLabel} &middot; {battle.location}
           </p>
-        </div>
-      </motion.div>
 
-      {/* Battle Fact */}
-      {fact && (
-        <motion.div
+          <p className="battle-summary text-slate-700 text-lg leading-relaxed">
+            {leadSentence}
+          </p>
+        </motion.header>
+
+        {/* Quick Facts */}
+        <motion.section
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.3 }}
-          className="mb-10"
+          transition={{ duration: 0.4, delay: 0.08 }}
+          className="mb-8 battle-quick-facts"
+          aria-labelledby="quick-facts-heading"
         >
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100/50 rounded-2xl p-6 border border-amber-200/50">
-            <h2 className="text-lg font-bold text-amber-800 mb-2 flex items-center gap-2">
-              <span>💡</span> {t('pages.battles.didYouKnow')}
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+            <h2 id="quick-facts-heading" className="text-lg font-bold text-slate-700 mb-3">
+              {battle.name}: quick facts
             </h2>
-            <p className="text-amber-900/80 leading-relaxed">
-              {fact}
+            <dl className="grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
+              <dt className="text-slate-500 font-medium">Date</dt>
+              <dd className="text-slate-800 font-semibold">{yearLabel}</dd>
+              <dt className="text-slate-500 font-medium">Location</dt>
+              <dd className="text-slate-800">{battle.location}</dd>
+              {details && (
+                <>
+                  <dt className="text-slate-500 font-medium">Belligerents</dt>
+                  <dd className="text-slate-800">{details.belligerents}</dd>
+                  {details.commanders && (
+                    <>
+                      <dt className="text-slate-500 font-medium">Commanders</dt>
+                      <dd className="text-slate-800">{details.commanders}</dd>
+                    </>
+                  )}
+                  <dt className="text-slate-500 font-medium">Result</dt>
+                  <dd className="text-slate-800">{details.result}</dd>
+                  {details.casualties && (
+                    <>
+                      <dt className="text-slate-500 font-medium">Casualties</dt>
+                      <dd className="text-slate-800">{details.casualties}</dd>
+                    </>
+                  )}
+                </>
+              )}
+              <dt className="text-slate-500 font-medium">Era</dt>
+              <dd className="text-slate-800">{getEraIcon(battle.civilization)} {eraName}</dd>
+              <dt className="text-slate-500 font-medium">Quiz difficulty</dt>
+              <dd className="text-slate-800 capitalize">{battle.difficulty}</dd>
+            </dl>
+          </div>
+        </motion.section>
+
+        {/* Battle Image: the largest element on the page, so never lazy-loaded */}
+        {imageUrl && (
+          <motion.figure
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mb-8 m-0"
+          >
+            <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
+              <img
+                src={imageUrl}
+                alt={`Artwork depicting the ${battle.name}, ${yearLabel}, ${battle.location}`}
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-auto object-cover"
+                width={1080}
+                height={1080}
+              />
+            </div>
+            <figcaption className="text-xs text-slate-400 mt-2 text-center">
+              AI-generated artwork made for the game; an artistic interpretation, not a historical image.
+            </figcaption>
+          </motion.figure>
+        )}
+
+        {/* What happened */}
+        <motion.section
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="mb-8"
+        >
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 battle-description">
+            <h2 className="text-lg font-bold text-slate-700 mb-3">
+              What happened at {withArticle(battle.name)}?
+            </h2>
+            <p className="text-slate-700 leading-relaxed text-lg">
+              {battle.description}
             </p>
           </div>
-        </motion.div>
-      )}
+        </motion.section>
+
+        {/* Battle Fact */}
+        {fact && (
+          <motion.section
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+            className="mb-8"
+          >
+            <div className="bg-gradient-to-br from-amber-50 to-amber-100/50 rounded-2xl p-6 border border-amber-200/50">
+              <h2 className="text-lg font-bold text-amber-800 mb-2 flex items-center gap-2">
+                <span aria-hidden="true">💡</span> {t('pages.battles.didYouKnow')}
+              </h2>
+              <p className="text-amber-900/80 leading-relaxed">
+                {fact}
+              </p>
+            </div>
+          </motion.section>
+        )}
+
+        {/* Sources */}
+        <motion.section
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.33 }}
+          className="mb-10"
+        >
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+            <h2 className="text-lg font-bold text-slate-700 mb-2">Sources and further reading</h2>
+            <ul className="text-slate-600 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              <li>
+                <a
+                  href={sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-700 font-medium hover:underline"
+                >
+                  {battle.name} on Wikipedia
+                </a>
+                {' '}for the full account, historiography and primary sources.
+              </li>
+              <li>
+                How BattleGuess compiles and checks battle facts:{' '}
+                <LocaleLink to="/about" className="text-primary-700 font-medium hover:underline">
+                  see the About page
+                </LocaleLink>
+                .
+              </li>
+            </ul>
+            <p className="text-xs text-slate-400 mt-3">
+              Entry last reviewed {formatReviewDate(dateModified)}.
+            </p>
+          </div>
+        </motion.section>
+      </article>
 
       {/* Featured In Collections */}
       {featuredCollections.length > 0 && (
@@ -283,7 +420,7 @@ function BattleDetail() {
           transition={{ duration: 0.4, delay: 0.39 }}
           className="mb-10"
         >
-          <h2 className="text-lg font-bold text-slate-700 mb-3">Related Battles</h2>
+          <h2 className="text-lg font-bold text-slate-700 mb-3">More battles from {eraName}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {relatedBattles.map(b => (
               <LocaleLink

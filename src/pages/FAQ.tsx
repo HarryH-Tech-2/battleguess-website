@@ -1,11 +1,19 @@
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ContentLayout } from '../components/layout/ContentLayout';
 import { LocaleLink } from '../components/ui/LocaleLink';
 import { faqItems } from '../data/faqData';
+import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
+import { SITE_LAUNCH_DATE } from '../utils/schema';
+import { UNIQUE_BATTLE_COUNT, ERA_COUNT } from '../data/siteStats';
+
+const COUNTS = { battles: UNIQUE_BATTLE_COUNT, eras: ERA_COUNT };
 
 type Category = 'all' | 'gameplay' | 'account' | 'technical' | 'content';
+
+/** Bump when FAQ answers change so dateModified stays honest. */
+const FAQ_UPDATED = '2026-09-26';
 
 function FAQ() {
   const [activeCategory, setActiveCategory] = useState<Category>('all');
@@ -29,25 +37,42 @@ function FAQ() {
     setOpenIndex(prev => (prev === index ? null : index));
   };
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map(item => ({
-      '@type': 'Question',
-      name: t(`faqItems.${item.id}.question`),
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: t(`faqItems.${item.id}.answer`),
-      },
-    })),
-  };
+  // The FAQPage entity is the page itself (emitted by SEOHead with the
+  // correct url/name); the questions are attached as its mainEntity.
+  const pageExtra = useMemo(
+    () => ({
+      mainEntity: faqItems.map(item => ({
+        '@type': 'Question',
+        name: t(`faqItems.${item.id}.question`),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: t(`faqItems.${item.id}.answer`, COUNTS),
+        },
+      })),
+    }),
+    [t]
+  );
+
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', url: 'https://battleguess.app' },
+        { name: 'FAQ', url: 'https://battleguess.app/faq' },
+      ]),
+    []
+  );
 
   return (
     <ContentLayout
-      title="FAQ | BattleGuess"
-      description="Find answers to frequently asked questions about BattleGuess, the history trivia game where you identify battles from historical artwork."
+      title="FAQ – How BattleGuess Works | BattleGuess"
+      description="Answers to common questions about BattleGuess, the free military history quiz: how to play, scoring, hints, the daily challenge and where the facts come from."
       canonical="https://battleguess.app/faq"
       path="/faq"
+      pageType="FAQPage"
+      pageName="BattleGuess FAQ"
+      pageExtra={pageExtra}
+      datePublished={SITE_LAUNCH_DATE}
+      dateModified={FAQ_UPDATED}
       jsonLd={jsonLd}
     >
       {/* Header */}
@@ -90,10 +115,14 @@ function FAQ() {
         ))}
       </motion.div>
 
-      {/* FAQ List */}
+      {/* FAQ List. Every answer is always in the DOM (collapsed with CSS, not
+          conditionally rendered) so the pre-rendered HTML that search engines
+          and AI crawlers read contains the full question-and-answer text. */}
       <div className="space-y-3 max-w-3xl mx-auto">
         {filteredItems.map((item, index) => {
           const isOpen = openIndex === index;
+          const panelId = `faq-answer-${item.id}`;
+          const buttonId = `faq-question-${item.id}`;
           return (
             <motion.div
               key={`${activeCategory}-${item.id}`}
@@ -102,38 +131,44 @@ function FAQ() {
               transition={{ duration: 0.3, delay: index * 0.03 }}
               className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden"
             >
-              <button
-                onClick={() => toggleItem(index)}
-                className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-slate-50 transition-colors"
-              >
-                <span className="font-semibold text-slate-800 pr-4">
-                  {t(`faqItems.${item.id}.question`)}
-                </span>
-                <span
-                  className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-lg font-bold transition-all duration-300 ${
-                    isOpen
-                      ? 'bg-amber-500 text-white rotate-45'
-                      : 'bg-slate-100 text-slate-400'
-                  }`}
+              <h2 className="m-0">
+                <button
+                  id={buttonId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => toggleItem(index)}
+                  className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-slate-50 transition-colors"
                 >
-                  +
-                </span>
-              </button>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className="overflow-hidden"
+                  <span className="font-semibold text-slate-800 pr-4 text-base">
+                    {t(`faqItems.${item.id}.question`)}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-lg font-bold transition-all duration-300 ${
+                      isOpen
+                        ? 'bg-amber-500 text-white rotate-45'
+                        : 'bg-slate-100 text-slate-400'
+                    }`}
                   >
-                    <div className="px-5 pb-4 text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                      {t(`faqItems.${item.id}.answer`)}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    +
+                  </span>
+                </button>
+              </h2>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+                  isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <p className="px-5 pb-4 text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    {t(`faqItems.${item.id}.answer`, COUNTS)}
+                  </p>
+                </div>
+              </div>
             </motion.div>
           );
         })}

@@ -7,6 +7,7 @@
     "collections": "Colecciones",
     "faq": "FAQ",
     "about": "Acerca de",
+    "guides": "Guías",
     "language": "Idioma"
   },
   "promo": {
@@ -33,6 +34,7 @@
     "timeUp": "¡Se acabó el tiempo!",
     "loading": "Generando imagen de batalla...",
     "welcome": "¡Bienvenido a BattleGuess!",
+    "welcomeHeading": "Adivina la batalla: un quiz gratuito de historia militar",
     "selectMode": "Selecciona un modo y empieza a jugar",
     "playAgain": "Jugar de nuevo",
     "newGame": "Nueva partida",
@@ -103,7 +105,9 @@
     "info": "Información",
     "dailyChallenge": "Desafío diario",
     "classic": "Clásico",
-    "campaign": "Campaña"
+    "campaign": "Campaña",
+    "privacy": "Política de privacidad",
+    "contact": "Contacto"
   },
   "civilizations": {
     "allBattles": "Todas las batallas",
@@ -164,16 +168,16 @@
     },
     "about": {
       "title": "Acerca de BattleGuess",
-      "description": "BattleGuess es el juego definitivo de cultura histórica donde identificas batallas famosas a partir de impresionantes imágenes. Pon a prueba tus conocimientos a través de 8 épocas históricas, desde la Antigüedad hasta las Guerras Mundiales, y compite en clasificaciones globales.",
+      "description": "BattleGuess es el juego definitivo de cultura histórica donde identificas batallas famosas a partir de impresionantes imágenes. Pon a prueba tus conocimientos a través de {{eras}} épocas históricas, desde la Antigüedad hasta las Guerras Mundiales, y compite en clasificaciones globales.",
       "howToPlay": "Cómo jugar",
       "whatMakesSpecial": "Qué hace especial a BattleGuess",
       "cta": "¿Listo para poner a prueba tus conocimientos?",
       "ctaSubtitle": "Lánzate y descubre cuántas batallas puedes identificar.",
       "features": {
         "aiImages": "Imágenes de batallas",
-        "gameModes": "8 modos de juego",
-        "battles": "Más de 200 batallas",
-        "eras": "8 épocas históricas"
+        "gameModes": "5 modos de juego",
+        "battles": "{{battles}} batallas",
+        "eras": "{{eras}} épocas históricas"
       },
       "step1Title": "Elige tu configuración",
       "step1Desc": "Selecciona tu época, nivel de dificultad y modo de juego preferidos. Ya sea que quieras un desafío diario rápido o una campaña completa, hay un modo para ti.",
@@ -187,12 +191,12 @@
       "step5Desc": "Aumenta tu racha, obtén logros y compite en la clasificación global. Comparte tus resultados con amigos y desafíalos a superar tu puntuación.",
       "featureAiDesc": "Cada batalla cobra vida con imágenes únicas y atmosféricas, diseñadas para capturar la esencia de cada enfrentamiento histórico.",
       "featureModesDesc": "Desde adivinanzas clásicas hasta adivinar el año, campañas, retos diarios y desafíos entre amigos, siempre hay una nueva forma de jugar.",
-      "featureBattlesDesc": "Explora más de 200 batallas históricamente precisas que abarcan miles de años de historia militar, desde la guerra de carros antigua hasta el combate moderno.",
+      "featureBattlesDesc": "Explora {{battles}} batallas históricamente precisas que abarcan miles de años de historia militar, desde la guerra de carros antigua hasta el combate moderno.",
       "featureErasDesc": "Viaja a través del Antiguo Egipto, Grecia y Roma, la Europa medieval, el Imperio otomano, Asia oriental, la era colonial, las Guerras de América y las Guerras Mundiales."
     },
     "modes": {
       "title": "Modos de juego",
-      "subtitle": "8 formas únicas de poner a prueba tus conocimientos históricos",
+      "subtitle": "5 formas de poner a prueba tus conocimientos de historia militar",
       "rules": "Reglas",
       "strategy": "Estrategia y consejos",
       "backToModes": "Volver a modos de juego",
@@ -203,7 +207,7 @@
     },
     "battles": {
       "title": "Enciclopedia de batallas",
-      "subtitle": "Explora {{count}} batallas históricas a través de 8 épocas",
+      "subtitle": "Explora {{count}} batallas históricas a través de 9 épocas",
       "searchPlaceholder": "Buscar batallas...",
       "allEras": "Todas las épocas",
       "didYouKnow": "¿Sabías que...?",
@@ -270,7 +274,7 @@
     },
     "3": {
       "question": "¿Qué períodos históricos cubre BattleGuess?",
-      "answer": "BattleGuess cubre batallas de 8 épocas históricas: Antiguo Egipto y Mesopotamia, Antigua Grecia y Roma, Europa medieval, Imperios otomano e islámicos, Asia oriental, Era colonial y napoleónica, Guerras de América y Guerras Mundiales. Cada época tiene múltiples batallas en niveles de dificultad fácil, medio y difícil."
+      "answer": "BattleGuess cubre {{battles}} batallas de {{eras}} épocas históricas: Antiguo Egipto y Mesopotamia, Antigua Grecia y Roma, Europa medieval, Imperios otomano e islámicos, Asia oriental, Era colonial y napoleónica, Guerras de América, Guerras Mundiales y las guerras de independencia sudamericanas. Cada época tiene múltiples batallas en niveles de dificultad fácil, medio y difícil."
     },
     "4": {
       "question": "¿Qué modos de juego están disponibles en BattleGuess?",
@@ -310,7 +314,7 @@
     },
     "13": {
       "question": "¿Se agregarán más batallas?",
-      "answer": "BattleGuess cuenta actualmente con alrededor de 200 batallas que abarcan miles de años de historia militar, y se planean más. Se agregan nuevas batallas, épocas y campañas en actualizaciones regulares para mantener el juego fresco y ampliar su cobertura educativa. El objetivo es construir la colección más completa de batallas históricas en cualquier juego de cultura general."
+      "answer": "BattleGuess cuenta actualmente con {{battles}} batallas que abarcan miles de años de historia militar, y se planean más. Se agregan nuevas batallas, épocas y campañas en actualizaciones regulares para mantener el juego fresco y ampliar su cobertura educativa. El objetivo es construir la colección más completa de batallas históricas en cualquier juego de cultura general."
     },
     "14": {
       "question": "¿Puedo desafiar a mis amigos?",

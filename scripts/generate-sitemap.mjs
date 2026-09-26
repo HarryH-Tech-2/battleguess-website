@@ -110,9 +110,20 @@ function generateSitemap() {
     // Home
     { loc: '/', priority: '1.0', changefreq: 'weekly', lastmod: BUILD_DATE },
     // Content pages
-    { loc: '/faq', priority: '0.7', changefreq: 'monthly', lastmod: '2026-01-15' },
-    { loc: '/about', priority: '0.7', changefreq: 'monthly', lastmod: '2026-01-15' },
-    { loc: '/modes', priority: '0.8', changefreq: 'monthly', lastmod: '2026-01-15' },
+    { loc: '/faq', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/about', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/modes', priority: '0.8', changefreq: 'monthly', lastmod: '2026-09-26' },
+    // Guides (slugs mirror src/data/guides/index.ts)
+    { loc: '/guides', priority: '0.8', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/best-free-history-quiz-games', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/10-most-decisive-battles-in-history', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/beginners-guide-to-military-history', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/battlefield-tactics-explained-for-beginners', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/greatest-military-commanders-of-all-time', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/ancient-rome-vs-ancient-greece-military-comparison', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/top-10-naval-battles-that-ruled-the-waves', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/samurai-battles-feudal-japan', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/women-in-military-history', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
     // Individual mode pages
     ...modeSlugs.map(slug => ({
       loc: `/modes/${slug}`,

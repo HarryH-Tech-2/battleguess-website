@@ -9,7 +9,13 @@ import {
   getEraDisplayName,
   getEraIcon,
   formatYear,
+  truncateMetaDescription,
 } from '../utils/battleHelpers';
+import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
+import { SITE_LAUNCH_DATE } from '../utils/schema';
+
+/** Bump when collection intros or membership change. */
+const COLLECTIONS_UPDATED = '2026-09-26';
 
 const difficultyColors: Record<string, string> = {
   easy: 'bg-green-100 text-green-700',
@@ -51,26 +57,46 @@ function BattleCollectionDetail() {
 
   const battles = getCollectionBattles(collection);
 
-  const jsonLd = {
+  const canonical = `https://battleguess.app/collections/${slug}`;
+  const listId = `${canonical}#list`;
+
+  const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': listId,
     name: collection.title,
     description: collection.description,
+    url: canonical,
     numberOfItems: battles.length,
     itemListElement: battles.map((battle, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: battle.name,
+      name: `${battle.name} (${formatYear(battle.year)})`,
       url: `https://battleguess.app/battles/${getBattleSlug(battle)}`,
     })),
   };
 
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: 'Home', url: 'https://battleguess.app' },
+      { name: 'Battle Collections', url: 'https://battleguess.app/collections' },
+      { name: collection.title, url: canonical },
+    ]),
+    itemList,
+  ];
+
   return (
     <ContentLayout
-      title={`${collection.title} | BattleGuess`}
-      description={collection.description}
-      canonical={`https://battleguess.app/collections/${slug}`}
+      title={`${collection.title}: ${battles.length} Historical Battles | BattleGuess`}
+      description={truncateMetaDescription(`${battles.length} ${collection.title.toLowerCase()} from history. ${collection.description}`)}
+      canonical={canonical}
       path={`/collections/${slug}`}
+      pageType="CollectionPage"
+      pageName={collection.title}
+      pageExtra={{ mainEntity: { '@id': listId } }}
+      datePublished={SITE_LAUNCH_DATE}
+      dateModified={COLLECTIONS_UPDATED}
+      speakable={['.collection-intro']}
       jsonLd={jsonLd}
     >
       {/* Back link */}
@@ -111,6 +137,17 @@ function BattleCollectionDetail() {
         </p>
       </motion.div>
 
+      {/* Curatorial intro */}
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.08 }}
+        className="mb-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 collection-intro"
+      >
+        <h2 className="text-lg font-bold text-slate-700 mb-2">What links these battles?</h2>
+        <p className="text-slate-600 leading-relaxed">{collection.intro}</p>
+      </motion.section>
+
       {/* Tags */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -129,6 +166,7 @@ function BattleCollectionDetail() {
       </motion.div>
 
       {/* Battle List */}
+      <h2 className="text-lg font-bold text-slate-700 mb-3">The {battles.length} battles in this collection</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {battles.map((battle, i) => (
           <motion.div

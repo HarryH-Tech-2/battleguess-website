@@ -105,11 +105,11 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
 
             {/* Title */}
             <div>
-              <h1
+              <p
                 className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-primary-700 to-primary-900 bg-clip-text text-transparent tracking-tight drop-shadow-sm"
               >
                 BattleGuess
-              </h1>
+              </p>
             </div>
           </motion.div>
 

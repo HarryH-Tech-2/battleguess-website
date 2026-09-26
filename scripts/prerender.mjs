@@ -79,8 +79,33 @@ function getRoutes() {
   return routes;
 }
 
+// Vercel rewrites every route that has no pre-rendered file (invalid battle
+// ids, the untranslated /fr and /es prefixes, client-only pages) to
+// /spa-shell.html. Before the pre-render overwrites dist/index.html with the
+// rendered homepage, keep a copy of the bare Vite shell and mark it noindex so
+// those fallback responses are never indexed as duplicates of the homepage.
+// SEOHead sets the robots meta to "index, follow" client-side for real pages,
+// so in-app navigation is unaffected.
+function writeSpaShell() {
+  const indexPath = resolve(distDir, 'index.html');
+  const html = readFileSync(indexPath, 'utf-8');
+  if (html.includes('name="robots"')) {
+    throw new Error('dist/index.html already contains a robots meta tag; refusing to build the SPA shell from a rendered page');
+  }
+  const shell = html.replace(
+    /<meta charset="UTF-8"\s*\/?>/i,
+    match => `${match}\n    <meta name="robots" content="noindex, follow" />`
+  );
+  if (!shell.includes('noindex')) {
+    throw new Error('Could not inject the noindex meta into the SPA shell');
+  }
+  writeFileSync(resolve(distDir, 'spa-shell.html'), shell, 'utf-8');
+  console.log('Wrote dist/spa-shell.html (noindex fallback for unrendered routes)');
+}
+
 async function prerender() {
   const PORT = 4173;
+  writeSpaShell();
   const server = await startServer(PORT);
 
   let browser;

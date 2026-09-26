@@ -2,27 +2,87 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://battleguess.app/</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-09-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://battleguess.app/faq</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://battleguess.app/about</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://battleguess.app/modes</loc>
-    <lastmod>2026-01-15</lastmod>
+    <lastmod>2026-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/best-free-history-quiz-games</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/10-most-decisive-battles-in-history</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/beginners-guide-to-military-history</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/battlefield-tactics-explained-for-beginners</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/greatest-military-commanders-of-all-time</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/ancient-rome-vs-ancient-greece-military-comparison</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/top-10-naval-battles-that-ruled-the-waves</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/samurai-battles-feudal-japan</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/guides/women-in-military-history</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://battleguess.app/modes/daily</loc>
@@ -667,6 +727,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://battleguess.app/battles/233-siege-of-vienna-1683</loc>
+    <lastmod>2026-03-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://battleguess.app/battles/118-battle-of-red-cliffs</loc>
     <lastmod>2026-02-17</lastmod>
     <changefreq>yearly</changefreq>
@@ -1160,6 +1226,12 @@
   </url>
   <url>
     <loc>https://battleguess.app/battles/25-battle-of-iwo-jima</loc>
+    <lastmod>2026-02-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://battleguess.app/battles/184-battle-of-tannenberg-1914</loc>
     <lastmod>2026-02-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

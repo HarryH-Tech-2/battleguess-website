@@ -13,6 +13,9 @@ const BattleDetail = lazy(() => import('./pages/BattleDetail'));
 const BattleCollections = lazy(() => import('./pages/BattleCollections'));
 const BattleCollectionDetail = lazy(() => import('./pages/BattleCollectionDetail'));
 const Stats = lazy(() => import('./pages/Stats'));
+const BestHistoryQuizGames = lazy(() => import('./pages/BestHistoryQuizGames'));
+const Guides = lazy(() => import('./pages/Guides'));
+const GuideDetail = lazy(() => import('./pages/GuideDetail'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function LoadingFallback() {
@@ -76,6 +79,9 @@ const contentRoutes = (
     <Route path="collections" element={<BattleCollections />} />
     <Route path="collections/:slug" element={<BattleCollectionDetail />} />
     <Route path="stats" element={<Stats />} />
+    <Route path="guides" element={<Guides />} />
+    <Route path="guides/best-free-history-quiz-games" element={<BestHistoryQuizGames />} />
+    <Route path="guides/:slug" element={<GuideDetail />} />
     <Route path="*" element={<NotFound />} />
   </>
 );

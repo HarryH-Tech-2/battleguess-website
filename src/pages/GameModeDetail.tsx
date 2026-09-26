@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { ContentLayout } from '../components/layout/ContentLayout';
 import { LocaleLink } from '../components/ui/LocaleLink';
 import { getGameModeBySlug } from '../data/gameModeData';
+import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
+import { SITE_LAUNCH_DATE } from '../utils/schema';
+import { UNIQUE_BATTLE_COUNT } from '../data/siteStats';
 
 function GameModeDetail() {
   const { modeId } = useParams<{ modeId: string }>();
@@ -42,7 +45,13 @@ function GameModeDetail() {
   const rules = t(`gameModesData.${mode.slug}.rules`);
   const strategy = t(`gameModesData.${mode.slug}.strategy`);
   const seoTitle = t(`gameModesData.${mode.slug}.seoTitle`, { defaultValue: `${label} Mode | BattleGuess` });
-  const seoDescription = t(`gameModesData.${mode.slug}.seoDescription`, { defaultValue: longDesc });
+  const seoDescription = t(`gameModesData.${mode.slug}.seoDescription`, { defaultValue: longDesc, battles: UNIQUE_BATTLE_COUNT });
+
+  const jsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: 'https://battleguess.app' },
+    { name: 'Game Modes', url: 'https://battleguess.app/modes' },
+    { name: label, url: `https://battleguess.app/modes/${mode.slug}` },
+  ]);
 
   return (
     <ContentLayout
@@ -50,6 +59,10 @@ function GameModeDetail() {
       description={seoDescription}
       canonical={`https://battleguess.app/modes/${mode.slug}`}
       path={`/modes/${mode.slug}`}
+      pageName={`${label} mode`}
+      datePublished={SITE_LAUNCH_DATE}
+      speakable={['.mode-rules']}
+      jsonLd={jsonLd}
     >
       {/* Back link */}
       <motion.div
@@ -91,9 +104,9 @@ function GameModeDetail() {
         transition={{ duration: 0.4, delay: 0.15 }}
         className="mb-8"
       >
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mode-rules">
           <h2 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
-            <span className="text-lg">📋</span> {t('pages.modes.rules')}
+            <span className="text-lg" aria-hidden="true">📋</span> How does {label} mode work?
           </h2>
           <p className="text-slate-600 leading-relaxed">{rules}</p>
         </div>
@@ -108,7 +121,7 @@ function GameModeDetail() {
       >
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
           <h2 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
-            <span className="text-lg">💡</span> {t('pages.modes.strategy')}
+            <span className="text-lg" aria-hidden="true">💡</span> {t('pages.modes.strategy')}
           </h2>
           <p className="text-slate-600 leading-relaxed">{strategy}</p>
         </div>

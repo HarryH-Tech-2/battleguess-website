@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ContentLayout } from '../components/layout/ContentLayout';
 import { LocaleLink } from '../components/ui/LocaleLink';
-import { allBattles } from '../data/battles';
 import { civilizations } from '../data/civilizations';
+import { UNIQUE_BATTLE_COUNT, ERA_COUNT, uniqueBattles } from '../data/siteStats';
+import { SITE_LAUNCH_DATE } from '../utils/schema';
 import type { CivilizationId } from '../types';
 import {
   getBattleSlug,
@@ -22,13 +23,18 @@ const difficultyColors: Record<string, string> = {
   hard: 'bg-red-100 text-red-700',
 };
 
+// One entry per historical battle. Gameplay variants that share a name with a
+// canonical entry redirect to it, so listing them here would only create
+// duplicate links.
+const encyclopediaBattles = uniqueBattles();
+
 function BattleEncyclopedia() {
   const [search, setSearch] = useState('');
   const [selectedEra, setSelectedEra] = useState<CivilizationId | 'all'>('all');
   const { t } = useTranslation();
 
   const filteredBattles = useMemo(() => {
-    let battles = allBattles;
+    let battles = encyclopediaBattles;
 
     if (selectedEra !== 'all') {
       battles = battles.filter(b => b.civilization === selectedEra);
@@ -54,10 +60,11 @@ function BattleEncyclopedia() {
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': 'https://battleguess.app/battles#battles',
     name: 'Historical Battles Encyclopedia',
-    description: `Explore over ${allBattles.length} historical battles across 8 eras.`,
-    numberOfItems: allBattles.length,
-    itemListElement: allBattles.slice(0, 50).map((battle, index) => ({
+    description: `${UNIQUE_BATTLE_COUNT} historical battles across ${ERA_COUNT} eras, from ancient Egypt to the World Wars.`,
+    numberOfItems: encyclopediaBattles.length,
+    itemListElement: encyclopediaBattles.map((battle, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: battle.name,
@@ -69,10 +76,14 @@ function BattleEncyclopedia() {
 
   return (
     <ContentLayout
-      title="Battle Encyclopedia | BattleGuess"
-      description="Explore over 200 historical battles across 8 eras in the BattleGuess encyclopedia. Learn about battles from ancient Egypt to the World Wars."
+      title={`Battle Encyclopedia: ${UNIQUE_BATTLE_COUNT} Historical Battles by Era | BattleGuess`}
+      description={`Browse ${UNIQUE_BATTLE_COUNT} historical battles across ${ERA_COUNT} eras, from Kadesh and Marathon to Stalingrad and D-Day. Date, location, what happened and why it mattered for each.`}
       canonical="https://battleguess.app/battles"
       path="/battles"
+      pageType="CollectionPage"
+      pageName="Battle Encyclopedia"
+      pageExtra={{ mainEntity: { '@id': 'https://battleguess.app/battles#battles' } }}
+      datePublished={SITE_LAUNCH_DATE}
       jsonLd={jsonLd}
     >
       {/* Header */}
@@ -86,7 +97,7 @@ function BattleEncyclopedia() {
           {t('pages.battles.title')}
         </h1>
         <p className="text-slate-500 text-lg max-w-2xl mx-auto">
-          {t('pages.battles.subtitle', { count: allBattles.length })}
+          {t('pages.battles.subtitle', { count: UNIQUE_BATTLE_COUNT })}
         </p>
       </motion.div>
 

@@ -462,7 +462,7 @@ export const ottomanIslamicBattles: Battle[] = [
   },
   {
     id: 233,
-    name: "Siege of Vienna",
+    name: "Siege of Vienna (1683)",
     civilization: 'ottoman-islamic',
     acceptedAnswers: ["vienna", "siege of vienna", "battle of vienna"],
     prompt: "Massive Ottoman army besieging the city of Vienna, Ottoman siege tents surrounding the city walls, Janissaries attacking fortifications, winged hussars charging down a hillside to relieve the city, dramatic 17th century siege warfare",

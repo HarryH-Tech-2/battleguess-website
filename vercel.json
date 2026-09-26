@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/api/(.*)",
@@ -21,26 +22,62 @@
       ]
     },
     {
-      "source": "/battles/(.*)",
+      "source": "/battles/:image(.*\\.webp)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(welcome-placeholder\\.webp|battle-placeholder-video\\.mp4|history-date-guesser-icon\\.png|mascot\\.webp|mascot-roman\\.webp|og-image\\.jpg|og-image\\.png|og-image\\.webp|favicon\\.svg|favicon-32x32\\.png|favicon-16x16\\.png|apple-touch-icon\\.png|drum-tune\\.mp3|iron-crown-empty-throne\\.mp3|jade-river-dream\\.mp3|marble-and-ember\\.mp3)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com https://vercel.live; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src 'self' https://accounts.google.com/gsi/ https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://formspree.io https://vercel.live wss://ws-us3.pusher.com; frame-src https://accounts.google.com/gsi/ https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ],
   "redirects": [
-    { "source": "/daily", "destination": "/?mode=daily", "permanent": false },
-    { "source": "/blog", "destination": "/", "permanent": true },
-    { "source": "/blog/:path*", "destination": "/", "permanent": true },
-    { "source": "/:lang(fr|es)/blog", "destination": "/", "permanent": true },
-    { "source": "/:lang(fr|es)/blog/:path*", "destination": "/", "permanent": true },
+    { "source": "/daily", "destination": "/?mode=daily", "permanent": true },
+
+    { "source": "/battles/226-:slug", "destination": "/battles/31-battle-of-kadesh", "permanent": true },
+    { "source": "/battles/227-:slug", "destination": "/battles/42-battle-of-gaugamela", "permanent": true },
+    { "source": "/battles/228-:slug", "destination": "/battles/38-fall-of-babylon", "permanent": true },
+    { "source": "/battles/229-:slug", "destination": "/battles/44-battle-of-actium", "permanent": true },
+    { "source": "/battles/230-:slug", "destination": "/battles/45-siege-of-jerusalem", "permanent": true },
+    { "source": "/battles/232-:slug", "destination": "/battles/19-battle-of-tours", "permanent": true },
+    { "source": "/battles/233-siege-of-vienna", "destination": "/battles/233-siege-of-vienna-1683", "permanent": true },
+    { "source": "/battles/234-:slug", "destination": "/battles/78-battle-of-hattin", "permanent": true },
+    { "source": "/battles/235-:slug", "destination": "/battles/23-battle-of-gallipoli", "permanent": true },
+    { "source": "/battles/184-battle-of-tannenberg", "destination": "/battles/184-battle-of-tannenberg-1914", "permanent": true },
+
+    { "source": "/blog/10-most-decisive-battles-in-history", "destination": "/guides/10-most-decisive-battles-in-history", "permanent": true },
+    { "source": "/blog/beginners-guide-to-military-history", "destination": "/guides/beginners-guide-to-military-history", "permanent": true },
+    { "source": "/blog/battlefield-tactics-explained-for-beginners", "destination": "/guides/battlefield-tactics-explained-for-beginners", "permanent": true },
+    { "source": "/blog/greatest-military-commanders-of-all-time", "destination": "/guides/greatest-military-commanders-of-all-time", "permanent": true },
+    { "source": "/blog/ancient-rome-vs-ancient-greece-military-comparison", "destination": "/guides/ancient-rome-vs-ancient-greece-military-comparison", "permanent": true },
+    { "source": "/blog/top-10-naval-battles-that-ruled-the-waves", "destination": "/guides/top-10-naval-battles-that-ruled-the-waves", "permanent": true },
+    { "source": "/blog/samurai-battles-feudal-japan", "destination": "/guides/samurai-battles-feudal-japan", "permanent": true },
+    { "source": "/blog/women-in-military-history", "destination": "/guides/women-in-military-history", "permanent": true },
+    { "source": "/blog/battles-every-student-should-know", "destination": "/collections/battles-that-changed-history", "permanent": true },
+    { "source": "/blog/evolution-of-siege-warfare", "destination": "/collections/siege-warfare", "permanent": true },
+    { "source": "/blog/8-ways-to-improve-your-battleguess-score", "destination": "/modes/classic", "permanent": true },
+    { "source": "/blog/ottoman-empire-greatest-military-victories", "destination": "/collections/empire-builders", "permanent": true },
+    { "source": "/blog", "destination": "/guides", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/battles", "permanent": true },
+    { "source": "/:lang(fr|es)/blog", "destination": "/guides", "permanent": true },
+    { "source": "/:lang(fr|es)/blog/:path*", "destination": "/battles", "permanent": true },
     {
       "source": "/",
       "has": [{ "type": "host", "value": "www.battleguess.app" }],
@@ -55,15 +92,16 @@
     }
   ],
   "rewrites": [
-    { "source": "/battles/:path*", "destination": "/index.html" },
-    { "source": "/collections/:path*", "destination": "/index.html" },
-    { "source": "/modes/:path*", "destination": "/index.html" },
-    { "source": "/faq", "destination": "/index.html" },
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/stats", "destination": "/index.html" },
-    { "source": "/fr/:path*", "destination": "/index.html" },
-    { "source": "/es/:path*", "destination": "/index.html" },
-    { "source": "/fr", "destination": "/index.html" },
-    { "source": "/es", "destination": "/index.html" }
+    { "source": "/battles/:path*", "destination": "/spa-shell.html" },
+    { "source": "/collections/:path*", "destination": "/spa-shell.html" },
+    { "source": "/modes/:path*", "destination": "/spa-shell.html" },
+    { "source": "/guides/:path*", "destination": "/spa-shell.html" },
+    { "source": "/faq", "destination": "/spa-shell.html" },
+    { "source": "/about", "destination": "/spa-shell.html" },
+    { "source": "/stats", "destination": "/spa-shell.html" },
+    { "source": "/fr/:path*", "destination": "/spa-shell.html" },
+    { "source": "/es/:path*", "destination": "/spa-shell.html" },
+    { "source": "/fr", "destination": "/spa-shell.html" },
+    { "source": "/es", "destination": "/spa-shell.html" }
   ]
 }

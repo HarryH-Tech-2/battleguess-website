@@ -102,7 +102,7 @@ function PlaceholderVideo() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         poster="/welcome-placeholder.webp"
         className="w-full h-full object-cover object-top"
         initial={{ opacity: 0, scale: 1.02 }}

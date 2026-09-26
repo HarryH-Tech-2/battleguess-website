@@ -3,16 +3,47 @@ import { useTranslation } from 'react-i18next';
 import { ContentLayout } from '../components/layout/ContentLayout';
 import { LocaleLink } from '../components/ui/LocaleLink';
 import { gameModeData } from '../data/gameModeData';
+import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
+import { SITE_LAUNCH_DATE } from '../utils/schema';
+import { UNIQUE_BATTLE_COUNT } from '../data/siteStats';
 
 function GameModes() {
   const { t } = useTranslation();
 
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': 'https://battleguess.app/modes#modes',
+    name: 'BattleGuess game modes',
+    numberOfItems: gameModeData.length,
+    itemListElement: gameModeData.map((mode, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: t(`gameModesData.${mode.slug}.label`),
+      description: t(`gameModesData.${mode.slug}.shortDesc`),
+      url: `https://battleguess.app/modes/${mode.slug}`,
+    })),
+  };
+
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: 'Home', url: 'https://battleguess.app' },
+      { name: 'Game Modes', url: 'https://battleguess.app/modes' },
+    ]),
+    itemList,
+  ];
+
   return (
     <ContentLayout
-      title="Game Modes | BattleGuess"
-      description="Explore the game modes in BattleGuess: Daily, Classic, Year, Campaign, and Challenge a friend."
+      title="5 Ways to Play BattleGuess: Daily, Classic, Year, Campaign & Challenge"
+      description={`Choose Daily, Classic, Year, Campaign or Challenge mode and test your military history knowledge with ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII. Free, no download.`}
       canonical="https://battleguess.app/modes"
       path="/modes"
+      pageType="CollectionPage"
+      pageName="BattleGuess Game Modes"
+      pageExtra={{ mainEntity: { '@id': 'https://battleguess.app/modes#modes' } }}
+      datePublished={SITE_LAUNCH_DATE}
+      jsonLd={jsonLd}
     >
       {/* Header */}
       <motion.div
@@ -32,11 +63,12 @@ function GameModes() {
       {/* Mode Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
         {gameModeData.map((mode, index) => (
-          <motion.div
+          <motion.article
             key={mode.slug}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.06 }}
+            className="h-full"
           >
             <LocaleLink
               to={`/modes/${mode.slug}`}
@@ -53,12 +85,41 @@ function GameModes() {
                   <p className="text-slate-500 text-sm mt-1 leading-relaxed">
                     {t(`gameModesData.${mode.slug}.shortDesc`)}
                   </p>
+                  <p className="text-slate-600 text-sm mt-2 leading-relaxed">
+                    {t(`gameModesData.${mode.slug}.longDesc`)}
+                  </p>
                 </div>
               </div>
             </LocaleLink>
-          </motion.div>
+          </motion.article>
         ))}
       </div>
+
+      {/* Which mode should I pick? */}
+      <motion.section
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.35 }}
+        className="mt-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100"
+      >
+        <h2 className="text-xl font-bold text-slate-800 mb-3">Which game mode should I start with?</h2>
+        <div className="text-slate-600 leading-relaxed space-y-3">
+          <p>
+            New players usually start with <LocaleLink to="/modes/classic" className="font-semibold text-primary-700 hover:underline">Classic</LocaleLink>:
+            pick an era and a difficulty, look at the picture, and name the battle with up to four hints.
+            If you only have a few minutes, the <LocaleLink to="/modes/daily" className="font-semibold text-primary-700 hover:underline">Daily Challenge</LocaleLink>{' '}
+            gives everyone the same five battles once a day and tracks your streak.
+          </p>
+          <p>
+            <LocaleLink to="/modes/reverse-year" className="font-semibold text-primary-700 hover:underline">Year mode</LocaleLink> drops the image and asks when a
+            named battle was fought, so it suits players who know their timelines.{' '}
+            <LocaleLink to="/modes/campaign" className="font-semibold text-primary-700 hover:underline">Campaign</LocaleLink> walks through one period at a time with
+            story text between missions, which is the best way to learn an era you do not know yet.{' '}
+            <LocaleLink to="/modes/challenge" className="font-semibold text-primary-700 hover:underline">Challenge</LocaleLink> lets you send a link so a friend plays
+            the exact same battles and you compare scores.
+          </p>
+        </div>
+      </motion.section>
     </ContentLayout>
   );
 }
