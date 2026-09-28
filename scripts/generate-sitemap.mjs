@@ -124,6 +124,10 @@ function generateSitemap() {
     { loc: '/guides/top-10-naval-battles-that-ruled-the-waves', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
     { loc: '/guides/samurai-battles-feudal-japan', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
     { loc: '/guides/women-in-military-history', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/world-war-ii-turning-points', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/how-ancient-warfare-shaped-modern-world', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/latin-american-wars-of-independence', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
+    { loc: '/guides/history-of-cavalry-from-chariots-to-tanks', priority: '0.7', changefreq: 'monthly', lastmod: '2026-09-26' },
     // Individual mode pages
     ...modeSlugs.map(slug => ({
       loc: `/modes/${slug}`,

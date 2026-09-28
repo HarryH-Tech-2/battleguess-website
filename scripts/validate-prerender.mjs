@@ -32,6 +32,10 @@ const checks = [
     mustContain: ['<title>', 'Harry H', 'Sources and further reading', 'href="/battles/42-battle-of-gaugamela"'],
   },
   {
+    path: 'guides/world-war-ii-turning-points/index.html',
+    mustContain: ['<title>', 'Harry H', 'Sources and further reading', 'href="/battles/5-battle-of-stalingrad"'],
+  },
+  {
     path: 'guides/index.html',
     mustContain: ['<title>', 'Military History Guides', '/guides/women-in-military-history'],
   },

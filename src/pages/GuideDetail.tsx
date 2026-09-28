@@ -20,6 +20,10 @@ const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   '/guides/rome-vs-greece.webp': { width: 1024, height: 536 },
   '/guides/samurai-battles.webp': { width: 1024, height: 574 },
   '/guides/women-military-history.webp': { width: 670, height: 1024 },
+  '/guides/wwii-turning-points.webp': { width: 1024, height: 510 },
+  '/guides/ancient-warfare.webp': { width: 1024, height: 766 },
+  '/guides/latin-american-independence.webp': { width: 1024, height: 640 },
+  '/guides/cavalry-evolution.webp': { width: 1024, height: 572 },
 };
 
 function formatDate(iso: string): string {

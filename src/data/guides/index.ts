@@ -7,6 +7,10 @@ import { greatestCommanders } from './greatestCommanders';
 import { samuraiBattles } from './samuraiBattles';
 import { womenInMilitaryHistory } from './womenInMilitaryHistory';
 import { navalBattles } from './navalBattles';
+import { wwiiTurningPoints } from './wwiiTurningPoints';
+import { ancientWarfare } from './ancientWarfare';
+import { latinAmericanIndependence } from './latinAmericanIndependence';
+import { cavalryHistory } from './cavalryHistory';
 
 export type { Guide, GuideSection, GuideFaq, GuideSource } from './types';
 
@@ -18,6 +22,10 @@ export const guides: Guide[] = [
   greatestCommanders,
   romeVsGreece,
   navalBattles,
+  wwiiTurningPoints,
+  ancientWarfare,
+  cavalryHistory,
+  latinAmericanIndependence,
   samuraiBattles,
   womenInMilitaryHistory,
 ];
