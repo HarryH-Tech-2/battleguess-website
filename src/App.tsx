@@ -497,31 +497,6 @@ function App() {
           />
         )}
 
-        {/* App promo links */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="flex flex-wrap justify-center gap-3 sm:gap-4"
-        >
-          <a
-            href="https://play.google.com/store/apps/details?id=com.harryhh.historydateguesser"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex flex-col items-center gap-2.5 px-7 py-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 text-base sm:text-lg font-medium hover:bg-amber-100 hover:border-amber-300 transition-colors"
-          >
-            <img
-              src="/history-date-guesser-icon.png"
-              alt="History Quiz: Guess the Date"
-              width={80}
-              height={80}
-              loading="lazy"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl"
-            />
-            <span className="text-center leading-tight">{t('promo.historyDateGuesserLine1')}<br />{t('promo.historyDateGuesserLine2')}</span>
-          </a>
-        </motion.div>
-
         {/* Main Game Card */}
         <Card variant="elevated" glow={isPlaying}>
           <Suspense fallback={<div className="h-64" />}>
@@ -870,7 +845,6 @@ function App() {
                     isLoading={state.isImageLoading}
                     battleName={state.currentBattle.name}
                     battleYear={state.currentBattle.year}
-                    shareData={liveShareData}
                   />
                 )}
 
@@ -894,19 +868,19 @@ function App() {
                   />
                 )}
 
-                {/* Score Display - Below guess input */}
-                {(state.score > 0 || state.streak > 0 || state.bestStreak > 0) && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                  >
-                    <ScoreDisplay
-                      score={state.score}
-                      streak={state.streak}
-                      bestStreak={state.bestStreak}
-                    />
-                  </motion.div>
-                )}
+                {/* Score Display + Share - Below guess input */}
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <ScoreDisplay
+                    score={state.score}
+                    streak={state.streak}
+                    bestStreak={state.bestStreak}
+                    showStats={state.score > 0 || state.streak > 0 || state.bestStreak > 0}
+                    shareData={isReverseMode ? undefined : liveShareData}
+                  />
+                </motion.div>
 
                 {/* Difficulty Badge + Music Toggle */}
                 <div className="flex items-center justify-center gap-2 flex-wrap">
@@ -949,15 +923,6 @@ function App() {
                     isLoading={false}
                     battleName={state.currentBattle.name}
                     battleYear={state.currentBattle.year}
-                    shareData={{
-                      score: state.score,
-                      accuracy: state.totalGuesses > 0 ? Math.round((state.correctGuesses / state.totalGuesses) * 100) : 0,
-                      streak: state.streak,
-                      rank: state.streak >= 10 ? 'Unstoppable' : state.streak >= 5 ? 'On Fire' : state.streak >= 3 ? 'Hot Streak' : 'Commander',
-                      battlesWon: state.correctGuesses,
-                      totalBattles: state.totalGuesses,
-                      battleResults: state.battleResults,
-                    }}
                   />
                 </div>
 
@@ -1039,6 +1004,31 @@ function App() {
           </AnimatePresence>
           </Suspense>
         </Card>
+
+        {/* App promo links */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="flex flex-wrap justify-center gap-3 sm:gap-4"
+        >
+          <a
+            href="https://play.google.com/store/apps/details?id=com.harryhh.historydateguesser"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-col items-center gap-2.5 px-7 py-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 text-base sm:text-lg font-medium hover:bg-amber-100 hover:border-amber-300 transition-colors"
+          >
+            <img
+              src="/history-date-guesser-icon.png"
+              alt="History Quiz: Guess the Date"
+              width={80}
+              height={80}
+              loading="lazy"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl"
+            />
+            <span className="text-center leading-tight">{t('promo.historyDateGuesserLine1')}<br />{t('promo.historyDateGuesserLine2')}</span>
+          </a>
+        </motion.div>
 
         {/* Game Stats (when playing) */}
         {(isPlaying || isResult) && (

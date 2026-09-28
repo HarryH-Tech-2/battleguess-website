@@ -1,17 +1,13 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { type ShareCardData } from '../../utils/shareCard';
-import { ShareModal } from './ShareModal';
+import { ImageLightbox } from './ImageLightbox';
 
 interface BattleImageProps {
   imageUrl: string | null;
   isLoading: boolean;
   battleName?: string;
   battleYear?: number;
-  /** When provided, shows a corner share button and makes the card clickable
-      to share the current battle + score. */
-  shareData?: ShareCardData;
 }
 
 function formatYear(year?: number): string {
@@ -127,32 +123,31 @@ function PlaceholderVideo() {
   );
 }
 
-export function BattleImage({ imageUrl, isLoading, battleName, battleYear, shareData }: BattleImageProps) {
+export function BattleImage({ imageUrl, isLoading, battleName, battleYear }: BattleImageProps) {
   const { t } = useTranslation();
-  const [shareOpen, setShareOpen] = useState(false);
-  const isShareable = !!shareData;
-
-  const handleShare = (e?: React.MouseEvent) => {
-    if (e) {
-      e.stopPropagation();
-      e.preventDefault();
-    }
-    if (!shareData) return;
-    setShareOpen(true);
-  };
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const canPreview = !!imageUrl && !isLoading;
+  const alt = battleName ? `Battle scene of ${battleName}` : 'Historical battle scene';
 
   return (
     <div className="space-y-3">
       {/* Image Container — square aspect ratio matches the 1080x1080 source images.
           Cap at 70vh on both width and height so the square shrinks (not clips)
-          on short viewports. */}
+          on short viewports. Clicking the image opens a full-size preview. */}
       <div
         className={`relative overflow-hidden rounded-2xl shadow-xl aspect-square max-h-[70vh] max-w-[70vh] mx-auto ${
-          isShareable ? 'cursor-pointer group' : ''
+          canPreview ? 'cursor-zoom-in group' : ''
         }`}
-        onClick={isShareable ? () => handleShare() : undefined}
-        role={isShareable ? 'button' : undefined}
-        aria-label={isShareable ? 'Tap to share this battle and your score' : undefined}
+        onClick={canPreview ? () => setPreviewOpen(true) : undefined}
+        onKeyDown={canPreview ? (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setPreviewOpen(true);
+          }
+        } : undefined}
+        role={canPreview ? 'button' : undefined}
+        tabIndex={canPreview ? 0 : undefined}
+        aria-label={canPreview ? 'Enlarge battle image' : undefined}
       >
           <AnimatePresence mode="wait">
               {isLoading ? (
@@ -183,7 +178,7 @@ export function BattleImage({ imageUrl, isLoading, battleName, battleYear, share
                 <motion.img
                   key="image"
                   src={imageUrl}
-                  alt={battleName ? `Battle scene of ${battleName}` : 'Historical battle scene'}
+                  alt={alt}
                   width={1080}
                   height={1080}
                   className="w-full h-full object-contain"
@@ -200,24 +195,21 @@ export function BattleImage({ imageUrl, isLoading, battleName, battleYear, share
               )}
             </AnimatePresence>
 
-            {/* Corner share button - visible whenever sharing is enabled */}
-            {isShareable && (
-              <button
-                type="button"
-                onClick={handleShare}
-                aria-label="Share this battle and your score"
-                className="absolute top-2 right-2 z-10 flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold shadow-lg transition-all hover:scale-105 active:scale-95 group-hover:bg-black/70"
+            {/* Enlarge hint */}
+            {canPreview && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2 right-2 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-black/45 text-white backdrop-blur-sm opacity-80 group-hover:opacity-100 transition-opacity"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
                 </svg>
-                <span className="hidden sm:inline">Share</span>
-              </button>
+              </span>
             )}
       </div>
 
-      {isShareable && shareData && (
-        <ShareModal isOpen={shareOpen} data={shareData} onClose={() => setShareOpen(false)} />
+      {imageUrl && (
+        <ImageLightbox isOpen={previewOpen} src={imageUrl} alt={alt} onClose={() => setPreviewOpen(false)} />
       )}
 
       {/* Date display below image */}

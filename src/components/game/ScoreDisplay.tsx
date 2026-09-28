@@ -1,11 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { type ShareCardData } from '../../utils/shareCard';
+import { ShareModal } from './ShareModal';
 
 interface ScoreDisplayProps {
   score: number;
   streak: number;
   bestStreak: number;
+  /** Hide the pts / streak / best pills (e.g. before the first guess). */
+  showStats?: boolean;
+  /** When provided, adds a Share pill to the row that opens the share modal. */
+  shareData?: ShareCardData;
 }
 
 function getStreakTier(streak: number) {
@@ -68,8 +74,9 @@ function FireIcon({ streak }: { streak: number }) {
   );
 }
 
-export function ScoreDisplay({ score, streak, bestStreak }: ScoreDisplayProps) {
+export function ScoreDisplay({ score, streak, bestStreak, showStats = true, shareData }: ScoreDisplayProps) {
   const { t } = useTranslation();
+  const [shareOpen, setShareOpen] = useState(false);
   const [milestoneText, setMilestoneText] = useState('');
   const [scoreDelta, setScoreDelta] = useState(0);
   const prevScore = useRef(score);
@@ -101,6 +108,7 @@ export function ScoreDisplay({ score, streak, bestStreak }: ScoreDisplayProps) {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
+        {showStats && (<>
         {/* Score — large and prominent */}
         <motion.div
           className="relative flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-amber-50 to-yellow-50 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full shadow-lg border-2 border-amber-300"
@@ -160,7 +168,29 @@ export function ScoreDisplay({ score, streak, bestStreak }: ScoreDisplayProps) {
           <span className="font-bold text-base sm:text-lg">{bestStreak}</span>
           <span className="text-primary-100 text-xs sm:text-sm">{t('game.best')}</span>
         </motion.div>
+        </>)}
+
+        {/* Share */}
+        {shareData && (
+          <motion.button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            aria-label="Share this battle and your score"
+            className="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-md text-white font-semibold text-sm sm:text-base transition-colors"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            Share
+          </motion.button>
+        )}
       </div>
+
+      {shareData && (
+        <ShareModal isOpen={shareOpen} data={shareData} onClose={() => setShareOpen(false)} />
+      )}
 
       {/* Streak milestone text */}
       <AnimatePresence>
