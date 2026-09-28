@@ -3,6 +3,7 @@ import type { Guide } from './types';
 export const latinAmericanIndependence: Guide = {
   slug: 'latin-american-wars-of-independence',
   title: 'The Latin American Wars of Independence',
+  seoTitle: 'Latin American Wars of Independence: Key Battles & Leaders',
   description:
     'How Bolivar, San Martin and Sucre freed Spanish South America between 1810 and 1825, battle by battle, from Tucuman and Chacabuco to Boyaca, Pichincha and Ayacucho.',
   datePublished: '2026-03-02',

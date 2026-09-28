@@ -29,6 +29,55 @@ export function formatYear(year: number): string {
   return `${year} CE`;
 }
 
+export function withArticle(name: string): string {
+  return /^(the|la|el|d-day)\b/i.test(name) ? name : `the ${name}`;
+}
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const TITLE_MAX = 60;
+
+/**
+ * Search title for a battle page. People searching a battle want the date,
+ * who won and who led, so the title promises those answers, using the
+ * longest wording that still fits Google's ~60-character title width.
+ */
+export function battleSeoTitle(battle: Battle, hasResult: boolean): string {
+  const year = battle.year < 0 ? `${Math.abs(battle.year)} BCE` : `${battle.year}`;
+  const base = `${battle.name} (${year})`;
+  const suffixes = hasResult
+    ? [': Who Won, Commanders & Facts', ': Who Won & Key Facts', ': Who Won & Facts', ': Key Facts', '']
+    : [': Key Facts & Quiz', ': Key Facts', ''];
+  for (const withBrand of [true, false]) {
+    for (const suffix of suffixes) {
+      const title = `${base}${suffix}${withBrand ? ' | BattleGuess' : ''}`;
+      if (title.length <= TITLE_MAX) return title;
+    }
+  }
+  return base;
+}
+
+/**
+ * Meta description that answers the searcher's question in the snippet:
+ * when and where, who won, and who commanded.
+ */
+export function battleMetaDescription(
+  battle: Battle,
+  details?: { result: string; commanders?: string },
+): string {
+  // "1827 CE" reads oddly in a snippet; the era marker only helps early dates.
+  const year = battle.year >= 1000 ? `${battle.year}` : formatYear(battle.year);
+  const lead = `${capitalize(withArticle(battle.name))} was fought in ${year} in ${battle.location}.`;
+  if (!details) return truncateMetaDescription(`${lead} ${battle.description}`);
+
+  let text = `${lead} Result: ${capitalize(details.result.trim().replace(/\.?$/, '.'))}`;
+  if (text.length > 155) return truncateMetaDescription(text);
+  // Add the optional parts only where they fit whole.
+  for (const extra of [details.commanders ? ` Commanders: ${details.commanders}.` : '', ' Key facts and a quiz.']) {
+    if (extra && text.length + extra.length <= 160) text += extra;
+  }
+  return text;
+}
+
 /**
  * Truncates a string for use in a meta description.
  * Google displays ~155–160 characters in SERP snippets; longer descriptions

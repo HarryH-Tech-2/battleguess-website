@@ -31,6 +31,9 @@ export interface GuideSource {
 export interface Guide {
   slug: string;
   title: string;
+  /** Search-result title when it should differ from the on-page heading
+      (worded the way people search). Falls back to `title`. */
+  seoTitle?: string;
   /** Meta description and card blurb, 150 characters or fewer. */
   description: string;
   /** ISO date first published (kept from the original blog post). */

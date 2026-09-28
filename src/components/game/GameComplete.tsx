@@ -13,6 +13,8 @@ interface GameCompleteProps {
   totalBattles: number;
   battleResults: BattleRoundResult[];
   onPlayAgain: () => void;
+  /** When set, shows a "Play today's Daily" button (the day's daily is unplayed). */
+  onPlayDaily?: () => void;
   /** Rendered under the share/play-again buttons (e.g. a sign-up prompt). */
   footer?: ReactNode;
 }
@@ -35,6 +37,7 @@ export function GameComplete({
   totalBattles,
   battleResults,
   onPlayAgain,
+  onPlayDaily,
   footer,
 }: GameCompleteProps) {
   const { rank, message, quote } = getRankTitle(correctGuesses, totalBattles);
@@ -230,6 +233,14 @@ export function GameComplete({
         transition={{ delay: 0.7 }}
         className="space-y-3"
       >
+        {onPlayDaily && (
+          <Button variant="primary" size="lg" onClick={onPlayDaily} className="w-full">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Play today's Daily Challenge
+          </Button>
+        )}
         <ShareButton
           data={{
             score,

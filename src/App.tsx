@@ -416,7 +416,7 @@ function App() {
     >
       <SEOHead
         title="BattleGuess: Guess the Battle – Free Military History Quiz Game"
-        description={`Can you name the battle from the picture? A free military history quiz game with ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, a daily challenge, campaigns and more.`}
+        description={`Can you name the battle from the picture? A free war and battle guessing game: ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, a daily challenge and campaigns.`}
         canonical="https://battleguess.app"
         path="/"
         pageName="BattleGuess: Guess the Battle"
@@ -535,6 +535,9 @@ function App() {
                     if (campaign.state.phase === 'narrative-post') {
                       campaign.actions.completeCampaign();
                     } else {
+                      if (campaign.state.currentBattleIndex === 0) {
+                        analytics.gameStart('campaign', 'mixed', campaign.state.campaign?.id ?? 'unknown');
+                      }
                       campaign.actions.startBattle();
                       // Start the regular game engine with the specific campaign battle
                       if (campaign.state.campaign) {
@@ -576,6 +579,7 @@ function App() {
               >
                 <DailyChallengeIntro
                   onStart={() => {
+                    analytics.gameStart('daily', 'mixed', 'all');
                     daily.startDaily();
                     // Start first daily battle
                     const battleIds = getDailyBattleIds(getDailyDateKey());
@@ -989,6 +993,10 @@ function App() {
                   totalBattles={totalBattlesInPool}
                   battleResults={state.battleResults}
                   onPlayAgain={actions.resetGame}
+                  onPlayDaily={state.gameMode === 'classic' && !daily.isCompletedToday ? () => {
+                    analytics.dailyCtaClick('game_complete');
+                    actions.setMode('daily');
+                  } : undefined}
                   footer={!isAuthenticated ? (
                     <SaveProgressCTA
                       placement="game_complete"

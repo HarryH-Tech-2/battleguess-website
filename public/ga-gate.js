@@ -12,6 +12,13 @@
   //    the webdriver/UA test but fail this one. Humans who leave inside
   //    4 s without touching anything are lost too, but GA already scored
   //    those as unengaged bounces.
+  // Only the production domain reports to GA. Local dev and Vercel previews
+  // log events to the console instead, so testing never pollutes the data.
+  if (location.hostname !== 'battleguess.app') {
+    window.gtag = function () { console.debug('[ga]', Array.prototype.slice.call(arguments)); };
+    return;
+  }
+
   var ua = navigator.userAgent || '';
   if (
     navigator.webdriver ||

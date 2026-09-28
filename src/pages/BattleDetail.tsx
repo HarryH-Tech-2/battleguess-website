@@ -26,7 +26,9 @@ import {
   getEraDisplayName,
   getEraIcon,
   formatYear,
-  truncateMetaDescription,
+  withArticle,
+  battleSeoTitle,
+  battleMetaDescription,
 } from '../utils/battleHelpers';
 
 const difficultyColors: Record<string, string> = {
@@ -41,10 +43,6 @@ function formatReviewDate(iso: string): string {
 }
 
 /** Battle names that already start with an article or "The" read badly after "the". */
-function withArticle(name: string): string {
-  return /^(the|la|el|d-day)\b/i.test(name) ? name : `the ${name}`;
-}
-
 function BattleDetail() {
   const { battleId } = useParams<{ battleId: string }>();
   const id = battleId ? parseBattleId(battleId) : NaN;
@@ -184,8 +182,8 @@ function BattleDetail() {
 
   return (
     <ContentLayout
-      title={`${battle.name} (${yearLabel}) – Facts & Quiz | BattleGuess`}
-      description={truncateMetaDescription(battle.description)}
+      title={battleSeoTitle(battle, !!details?.result)}
+      description={battleMetaDescription(battle, details)}
       canonical={canonicalUrl}
       path={canonicalPath}
       pageName={`${battle.name} (${yearLabel})`}
@@ -300,7 +298,7 @@ function BattleDetail() {
             <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100">
               <img
                 src={imageUrl}
-                alt={`Artwork depicting the ${battle.name}, ${yearLabel}, ${battle.location}`}
+                alt={`Isometric diorama of ${withArticle(battle.name)} (${yearLabel}, ${battle.location})${details?.commanders ? ` showing ${details.commanders}` : ''}`}
                 fetchPriority="high"
                 decoding="async"
                 className="w-full h-auto object-cover"

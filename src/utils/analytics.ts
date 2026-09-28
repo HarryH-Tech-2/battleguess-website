@@ -41,6 +41,10 @@ export const analytics = {
   dailyCompleted(correct: number, streak: number, beatPercent: number | null) {
     event('daily_completed', { correct, streak, beat_percent: beatPercent ?? -1 });
   },
+  // A prompt elsewhere in the site that sends the player to today's daily.
+  dailyCtaClick(placement: string) {
+    event('daily_cta_click', { placement });
+  },
   dailyShare(method: 'native' | 'copy' | 'image') {
     event('daily_share', { method });
   },

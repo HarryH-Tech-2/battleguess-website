@@ -124,7 +124,10 @@ function GuideDetail() {
 
   return (
     <ContentLayout
-      title={`${guide.title} | BattleGuess`}
+      title={(() => {
+        const t = guide.seoTitle ?? guide.title;
+        return `${t} | BattleGuess`.length <= 60 ? `${t} | BattleGuess` : t;
+      })()}
       description={guide.description}
       canonical={canonical}
       path={`/guides/${guide.slug}`}
