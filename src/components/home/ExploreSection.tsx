@@ -1,6 +1,7 @@
 import { LocaleLink } from '../ui/LocaleLink';
 import { getBattleById } from '../../data/battles';
 import { battleCollections } from '../../data/battleCollections';
+import { guides } from '../../data/guides';
 import { getBattleSlug, formatYear } from '../../utils/battleHelpers';
 import { UNIQUE_BATTLE_COUNT, ERA_COUNT } from '../../data/siteStats';
 
@@ -124,17 +125,29 @@ export function ExploreSection() {
           </ul>
         </div>
 
-        <p className="text-sm text-gray-500">
-          Want to read before you play? The{' '}
-          <LocaleLink to="/guides" className="font-semibold text-primary-700 hover:underline">
-            military history guides
-          </LocaleLink>{' '}
-          cover the most decisive battles, how tactics work and the greatest commanders, and compare BattleGuess with{' '}
-          <LocaleLink to="/guides/best-free-history-quiz-games" className="font-semibold text-primary-700 hover:underline">
-            other free history quiz games
-          </LocaleLink>
-          .
-        </p>
+        <div className="space-y-3">
+          <h3 className="text-lg font-bold text-primary-800">
+            <LocaleLink to="/guides" className="hover:underline">Military history guides</LocaleLink>
+          </h3>
+          {/* Direct links lift the guides, which rank on page two, more than a
+              single link to the hub does. */}
+          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+            {guides.map(g => (
+              <li key={g.slug}>
+                <LocaleLink to={`/guides/${g.slug}`} className="text-primary-700 hover:underline">
+                  {g.title}
+                </LocaleLink>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-gray-500">
+            Or see how BattleGuess compares with{' '}
+            <LocaleLink to="/guides/best-free-history-quiz-games" className="font-semibold text-primary-700 hover:underline">
+              other free history quiz games
+            </LocaleLink>
+            .
+          </p>
+        </div>
 
         <p className="text-sm text-gray-500">
           Not sure where to start? Play today&apos;s{' '}

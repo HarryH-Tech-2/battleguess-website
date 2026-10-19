@@ -12,11 +12,11 @@ export const analytics = {
   gameStart(mode: string, difficulty: string, civilization: string) {
     event('game_start', { game_mode: mode, difficulty, civilization });
   },
-  battleWon(difficulty: string, hintsUsed: number, streak: number) {
-    event('battle_won', { difficulty, hints_used: hintsUsed, streak });
+  battleWon(mode: string, difficulty: string, hintsUsed: number, streak: number) {
+    event('battle_won', { game_mode: mode, difficulty, hints_used: hintsUsed, streak });
   },
-  battleLost(difficulty: string, hintsUsed: number) {
-    event('battle_lost', { difficulty, hints_used: hintsUsed });
+  battleLost(mode: string, difficulty: string, hintsUsed: number) {
+    event('battle_lost', { game_mode: mode, difficulty, hints_used: hintsUsed });
   },
   gameCompleted(mode: string, score: number, correctGuesses: number) {
     event('game_completed', { game_mode: mode, score, correct_guesses: correctGuesses });

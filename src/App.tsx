@@ -181,7 +181,7 @@ function App() {
       }
       // Record stats
       if (state.currentBattle) {
-        analytics.battleWon(state.currentBattle.difficulty, state.hintsUsed, state.streak);
+        analytics.battleWon(state.gameMode, state.currentBattle.difficulty, state.hintsUsed, state.streak);
         recordResult({
           battleId: state.currentBattle.id,
           civilization: state.currentBattle.civilization,
@@ -207,7 +207,7 @@ function App() {
     } else if (prev === 'playing' && curr === 'lost') {
       playSound('giveUp');
       if (state.currentBattle) {
-        analytics.battleLost(state.currentBattle.difficulty, state.hintsUsed);
+        analytics.battleLost(state.gameMode, state.currentBattle.difficulty, state.hintsUsed);
         recordResult({
           battleId: state.currentBattle.id,
           civilization: state.currentBattle.civilization,
@@ -416,7 +416,7 @@ function App() {
     >
       <SEOHead
         title="BattleGuess: Guess the Battle – Free Military History Quiz Game"
-        description={`Can you name the battle from the picture? A free war and battle guessing game: ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, a daily challenge and campaigns.`}
+        description={`Can you name the battle from the picture? A free war guesser: ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, a guess-the-year mode and a daily challenge.`}
         canonical="https://battleguess.app"
         path="/"
         pageName="BattleGuess: Guess the Battle"
@@ -869,6 +869,9 @@ function App() {
                     onSubmit={actions.submitGuess}
                     disabled={!state.imageUrl}
                     onGiveUp={actions.giveUp}
+                    hints={state.currentBattle.hints}
+                    revealedHints={state.revealedHints}
+                    onRevealHint={actions.revealHint}
                   />
                 )}
 

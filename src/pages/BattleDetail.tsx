@@ -9,6 +9,7 @@ import { battleFacts } from '../data/battleFacts';
 import { battleImages } from '../data/battleImages';
 import { battleCoordinates } from '../data/battleCoordinates';
 import { battleCollections } from '../data/battleCollections';
+import { guides } from '../data/guides';
 import { battleDetails, wikipediaUrl } from '../data/battleDetails';
 import { BATTLE_CONTENT_UPDATED } from '../data/contentDates';
 import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
@@ -51,6 +52,14 @@ function BattleDetail() {
 
   const featuredCollections = useMemo(
     () => battle ? battleCollections.filter(c => c.battleIds.includes(battle.id)) : [],
+    [battle]
+  );
+
+  // Matched by name so gameplay variants of a battle pick up its guides too.
+  const featuredGuides = useMemo(
+    () => battle
+      ? guides.filter(g => g.relatedBattleIds.some(id => getBattleById(id)?.name === battle.name))
+      : [],
     [battle]
   );
 
@@ -137,6 +146,14 @@ function BattleDetail() {
     datePublished: SITE_LAUNCH_DATE,
     dateModified,
     about: { '@id': eventId },
+    temporalCoverage: isoYear(battle.year),
+    spatialCoverage: {
+      '@type': 'Place',
+      name: battle.location,
+      ...(coords && {
+        geo: { '@type': 'GeoCoordinates', latitude: coords.lat, longitude: coords.lng },
+      }),
+    },
     ...(absoluteImage && {
       image: {
         '@type': 'ImageObject',
@@ -149,31 +166,16 @@ function BattleDetail() {
     ...(sourceUrl && { citation: sourceUrl }),
   };
 
+  // Deliberately not typed as Event: Google treats every Event as a ticketed,
+  // attendable listing and flags missing offers, performer, address and
+  // endDate, none of which exist for a historical battle. The date and place
+  // live on the Article as temporalCoverage and spatialCoverage instead.
   const historicalEvent = {
     '@context': 'https://schema.org',
-    '@type': 'Event',
+    '@type': 'Thing',
     '@id': eventId,
-    additionalType: 'https://schema.org/HistoricalEvent',
     name: battle.name,
     description: battle.description,
-    startDate: isoYear(battle.year),
-    eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: {
-      '@type': 'Place',
-      name: battle.location,
-      ...(coords && {
-        geo: { '@type': 'GeoCoordinates', latitude: coords.lat, longitude: coords.lng },
-      }),
-    },
-    ...(details && {
-      additionalProperty: [
-        { '@type': 'PropertyValue', name: 'Belligerents', value: details.belligerents },
-        ...(details.commanders ? [{ '@type': 'PropertyValue', name: 'Commanders', value: details.commanders }] : []),
-        { '@type': 'PropertyValue', name: 'Result', value: details.result },
-        ...(details.casualties ? [{ '@type': 'PropertyValue', name: 'Casualties', value: details.casualties }] : []),
-      ],
-    }),
     ...(sourceUrl && { sameAs: sourceUrl }),
     subjectOf: { '@id': articleId },
   };
@@ -407,6 +409,33 @@ function BattleDetail() {
               </LocaleLink>
             ))}
           </div>
+        </motion.div>
+      )}
+
+      {/* Guides that cover this battle */}
+      {featuredGuides.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.37 }}
+          className="mb-10"
+        >
+          <h2 className="text-lg font-bold text-slate-700 mb-3">Read more in our guides</h2>
+          <ul className="space-y-2">
+            {featuredGuides.map(g => (
+              <li key={g.slug}>
+                <LocaleLink
+                  to={`/guides/${g.slug}`}
+                  className="block bg-white rounded-xl px-4 py-3 shadow-sm border border-slate-100 hover:shadow-md hover:border-primary-200 transition-all duration-200 group"
+                >
+                  <p className="font-semibold text-slate-800 group-hover:text-primary-700 transition-colors text-sm">
+                    {g.title}
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">{g.description}</p>
+                </LocaleLink>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       )}
 

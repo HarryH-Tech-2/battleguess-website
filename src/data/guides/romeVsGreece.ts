@@ -3,10 +3,11 @@ import type { Guide } from './types';
 export const romeVsGreece: Guide = {
   slug: 'ancient-rome-vs-ancient-greece-military-comparison',
   title: 'Ancient Rome vs Ancient Greece: A Military Comparison',
+  seoTitle: 'Rome vs Greece: Who Had the Better Military?',
   description:
     'Phalanx against legion: how the two great military systems of the ancient world worked, and the battles at Cynoscephalae and Pydna that settled the argument.',
   datePublished: '2026-04-03',
-  dateModified: '2026-09-26',
+  dateModified: '2026-10-19',
   readTime: '10 min read',
   tags: ['Rome', 'Greece', 'ancient warfare', 'tactics', 'military comparison'],
   image: '/guides/rome-vs-greece.webp',
@@ -18,7 +19,7 @@ export const romeVsGreece: Guide = {
     'Rome won as much through recruitment, engineering and adaptation as through tactics',
   ],
   lead:
-    'The Roman legion beat the Greek phalanx. The phalanx, a deep wall of shields and spears, was nearly unbeatable head-on but could not turn or cross broken ground without opening gaps. The legion, built from small units armed with javelin and short sword, could do both, and at Cynoscephalae in 197 BCE and Pydna in 168 BCE it poured into those gaps and destroyed Macedon\'s armies.',
+    'Rome had the better military: the Roman legion beat the Greek phalanx. The phalanx, a deep wall of shields and spears, was nearly unbeatable head-on but could not turn or cross broken ground without opening gaps. The legion, built from small units armed with javelin and short sword, could do both, and at Cynoscephalae in 197 BCE and Pydna in 168 BCE it poured into those gaps and destroyed Macedon\'s armies.',
   relatedBattleIds: [61, 64, 14, 42, 67, 57],
   sections: [
     {

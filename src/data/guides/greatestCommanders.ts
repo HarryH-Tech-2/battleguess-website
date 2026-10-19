@@ -3,6 +3,7 @@ import type { Guide } from './types';
 export const greatestCommanders: Guide = {
   slug: 'greatest-military-commanders-of-all-time',
   title: 'The Greatest Military Commanders of All Time',
+  seoTitle: 'Greatest Military Leaders of All Time, Ranked',
   description:
     'Alexander, Hannibal, Caesar, Genghis Khan and Napoleon: what made them great, the battles that prove it, and the commanders the usual lists leave out.',
   datePublished: '2026-01-12',

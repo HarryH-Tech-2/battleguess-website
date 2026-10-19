@@ -8,12 +8,20 @@ interface GuessInputProps {
   onSubmit: (guess: string) => boolean;
   disabled?: boolean;
   onGiveUp: () => void;
+  // Hints live behind the mascot, which few players find. After a wrong guess
+  // the input offers the next one directly.
+  hints?: string[];
+  revealedHints?: number[];
+  onRevealHint?: (index: number) => void;
 }
 
-export function GuessInput({ onSubmit, disabled, onGiveUp }: GuessInputProps) {
+export function GuessInput({ onSubmit, disabled, onGiveUp, hints = [], revealedHints = [], onRevealHint }: GuessInputProps) {
   const [guess, setGuess] = useState('');
   const [shake, setShake] = useState(false);
   const [attempts, setAttempts] = useState(0);
+  const nextHintIndex = revealedHints.length;
+  const canOfferHint = !!onRevealHint && attempts > 0 && nextHintIndex < hints.length && !disabled;
+  const latestHint = revealedHints.length > 0 ? hints[revealedHints[revealedHints.length - 1]] : undefined;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -58,6 +66,25 @@ export function GuessInput({ onSubmit, disabled, onGiveUp }: GuessInputProps) {
           )}
         </AnimatePresence>
       </div>
+
+      {(canOfferHint || latestHint) && (
+        <div className="pt-4 space-y-2 text-center">
+          {latestHint && (
+            <p className="text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+              <span className="font-semibold">Clue {revealedHints.length}:</span> {latestHint}
+            </p>
+          )}
+          {canOfferHint && (
+            <button
+              type="button"
+              onClick={() => onRevealHint?.(nextHintIndex)}
+              className="text-sm font-medium text-primary-600 hover:text-primary-700 underline underline-offset-2"
+            >
+              {latestHint ? 'Need another clue?' : 'Want a clue?'} ({hints.length - nextHintIndex} left)
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="flex gap-3 pt-2 justify-center">
         <Button

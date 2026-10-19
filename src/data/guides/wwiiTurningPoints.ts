@@ -3,7 +3,7 @@ import type { Guide } from './types';
 export const wwiiTurningPoints: Guide = {
   slug: 'world-war-ii-turning-points',
   title: 'The Turning Points of World War II',
-  seoTitle: 'Turning Points of WWII: 7 Battles That Decided the War',
+  seoTitle: 'Which Battles Were the Turning Points of WW2?',
   description:
     'The battles that turned the Second World War: Britain, Moscow, Midway, El Alamein, Stalingrad, Kursk and Normandy, with what each changed and why it mattered.',
   datePublished: '2026-01-29',

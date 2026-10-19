@@ -6,12 +6,13 @@
   //
   // 1. Cheap fingerprint checks for automation that admits to it.
   // 2. Engagement gate: GA only loads once the visitor has interacted
-  //    (pointer, key, touch, wheel, scroll) OR kept the tab visible for
-  //    4 seconds. The datacenter bots that made up ~75% of Aug 2026
-  //    "sessions" (Singapore/China, Direct, 0-2 s, no interaction) pass
-  //    the webdriver/UA test but fail this one. Humans who leave inside
-  //    4 s without touching anything are lost too, but GA already scored
-  //    those as unengaged bounces.
+  //    (pointer, key, touch, wheel, scroll). The datacenter bots that made
+  //    up ~75% of Aug 2026 "sessions" (Singapore/China, Direct, 0-2 s, no
+  //    interaction) pass the webdriver/UA test but fail this one. Until
+  //    Oct 2026 a tab left visible for 4 s also counted, but headless
+  //    browsers report themselves visible, and that path still let through
+  //    about two thirds of Direct sessions (0% engaged). Humans who never
+  //    touch the page are no longer counted; GA scored them as bounces.
   // Only the production domain reports to GA. Local dev and Vercel previews
   // log events to the console instead, so testing never pollutes the data.
   if (location.hostname !== 'battleguess.app') {
@@ -30,19 +31,12 @@
   }
 
   var loaded = false;
-  var timer = null;
   var events = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll'];
-
-  var cleanup = function () {
-    events.forEach(function (e) { window.removeEventListener(e, onEngage, true); });
-    document.removeEventListener('visibilitychange', onVisibility);
-    if (timer) { clearTimeout(timer); timer = null; }
-  };
 
   var loadAnalytics = function () {
     if (loaded) return;
     loaded = true;
-    cleanup();
+    events.forEach(function (e) { window.removeEventListener(e, loadAnalytics, true); });
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PLJMY10S3E';
@@ -53,24 +47,8 @@
     window.gtag('config', 'G-PLJMY10S3E');
   };
 
-  var onEngage = function () { loadAnalytics(); };
-
-  var armTimer = function () {
-    if (timer || loaded) return;
-    timer = setTimeout(function () {
-      timer = null;
-      if (document.visibilityState === 'visible') loadAnalytics();
-    }, 4000);
-  };
-  var onVisibility = function () {
-    if (document.visibilityState === 'visible') { armTimer(); }
-    else if (timer) { clearTimeout(timer); timer = null; }
-  };
-
   var arm = function () {
-    events.forEach(function (e) { window.addEventListener(e, onEngage, { capture: true, passive: true }); });
-    document.addEventListener('visibilitychange', onVisibility);
-    if (document.visibilityState === 'visible') armTimer();
+    events.forEach(function (e) { window.addEventListener(e, loadAnalytics, { capture: true, passive: true }); });
   };
 
   if (document.readyState === 'complete') {

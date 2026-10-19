@@ -3,6 +3,7 @@ import type { GameState, GameAction, CivilizationId, Difficulty, GameMode, Battl
 import { getRandomBattle, getBattlesByCivilization, getBattleById } from '../data/battles/index';
 import { checkAnswer, checkYearAnswer } from '../utils/stringMatch';
 import { calculateScore } from '../utils/scoring';
+import { pickRampedBattle } from '../utils/difficultyRamp';
 import { useLocalStorage } from './useLocalStorage';
 
 const ROUNDS_PER_GAME = 10;
@@ -161,7 +162,9 @@ export function useGame() {
   const startGame = useCallback(() => {
     dispatch({ type: 'START_GAME' });
     setPlayedBattles([]);
-    const battle = getRandomBattle([], state.selectedCivilization, state.selectedDifficulty);
+    const pool = getBattlesByCivilization(state.selectedCivilization, state.selectedDifficulty);
+    const battle = pickRampedBattle(pool, [], 0, state.selectedDifficulty)
+      ?? getRandomBattle([], state.selectedCivilization, state.selectedDifficulty);
     setPlayedBattles([battle.id]);
     dispatch({ type: 'SET_BATTLE', payload: battle });
   }, [setPlayedBattles, state.selectedCivilization, state.selectedDifficulty]);
@@ -225,13 +228,12 @@ export function useGame() {
       return;
     }
     const pool = getBattlesByCivilization(state.selectedCivilization, state.selectedDifficulty);
-    const remaining = pool.filter(b => !playedBattles.includes(b.id));
-    if (remaining.length === 0) {
+    const battle = pickRampedBattle(pool, playedBattles, state.correctGuesses, state.selectedDifficulty);
+    if (!battle) {
       dispatch({ type: 'COMPLETE_GAME' });
       return;
     }
     dispatch({ type: 'NEXT_BATTLE' });
-    const battle = remaining[Math.floor(Math.random() * remaining.length)];
     setPlayedBattles(prev => [...prev, battle.id]);
     dispatch({ type: 'SET_BATTLE', payload: battle });
   }, [playedBattles, setPlayedBattles, state.selectedCivilization, state.selectedDifficulty, state.correctGuesses]);
