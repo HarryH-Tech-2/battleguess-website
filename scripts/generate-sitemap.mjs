@@ -50,16 +50,13 @@ const modeSlugs = [
   'daily', 'classic', 'reverse-year', 'campaign', 'challenge'
 ];
 
-// Collection slugs (from battleCollections.ts)
+// Collection slugs, read straight from battleCollections.ts so new
+// collections can't be left out of the sitemap (and so never prerendered).
 const collectionSlugs = [
-  'naval-battles',
-  'siege-warfare',
-  'battles-that-changed-history',
-  'against-all-odds',
-  'ambush-and-surprise',
-  'last-stands',
-  'empire-builders',
-];
+  ...readFileSync(resolve(rootDir, 'src/data/battleCollections.ts'), 'utf8')
+    .matchAll(/^ {4}slug: '([a-z0-9-]+)',\r?$/gm),
+].map(m => m[1]);
+if (collectionSlugs.length < 7) throw new Error(`Only found ${collectionSlugs.length} collection slugs`);
 
 // Read battle data to extract IDs and names for slug generation
 // We parse the compiled JS or read from source files
@@ -145,13 +142,13 @@ function generateSitemap() {
       lastmod,
     })),
     // Collections
-    { loc: '/collections', priority: '0.8', changefreq: 'monthly', lastmod: '2026-02-01' },
+    { loc: '/collections', priority: '0.8', changefreq: 'monthly', lastmod: '2026-10-31' },
     // Individual collection pages
     ...collectionSlugs.map(slug => ({
       loc: `/collections/${slug}`,
       priority: '0.6',
       changefreq: 'monthly',
-      lastmod: '2026-02-01',
+      lastmod: '2026-10-31',
     })),
   ];
 

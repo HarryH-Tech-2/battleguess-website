@@ -3,11 +3,11 @@ import type { Guide } from './types';
 export const greatestCommanders: Guide = {
   slug: 'greatest-military-commanders-of-all-time',
   title: 'The Greatest Military Commanders of All Time',
-  seoTitle: 'Greatest Military Leaders of All Time, Ranked',
+  seoTitle: 'The 10 Greatest Military Leaders of All Time, Ranked',
   description:
     'Alexander, Hannibal, Caesar, Genghis Khan and Napoleon: what made them great, the battles that prove it, and the commanders the usual lists leave out.',
   datePublished: '2026-01-12',
-  dateModified: '2026-09-26',
+  dateModified: '2026-10-31',
   readTime: '12 min read',
   tags: ['commanders', 'generals', 'leadership', 'strategy'],
   image: '/guides/military-commanders.webp',
@@ -22,6 +22,24 @@ export const greatestCommanders: Guide = {
     'The commanders most often ranked as the greatest in history are Alexander the Great, Hannibal, Julius Caesar, Genghis Khan and Napoleon. Each won against larger forces, changed how war was fought, and left an empire or a doctrine behind. Any such list depends on what you count, though, and several less famous generals, from Subutai to Vo Nguyen Giap, have records that rival the famous names.',
   relatedBattleIds: [42, 58, 14, 18, 28, 59, 12, 1, 26],
   sections: [
+    {
+      heading: 'The 10 greatest military commanders of all time',
+      content:
+        'This is the ranking the rest of the guide explains. The top five are the names historians and military academies cite most often; the next five are commanders whose records match theirs but who appear on fewer lists. Rankings like this are judgement calls, and the section on why ranking is hard below sets out the criteria.',
+      ordered: true,
+      bullets: [
+        'Alexander the Great (356 to 323 BCE): never lost a pitched battle and conquered Persia, from the [Granicus](battle:58) to [Gaugamela](battle:42)',
+        'Hannibal Barca (247 to about 183 BCE): destroyed a Roman army twice his size at [Cannae](battle:14), still the model encirclement',
+        'Genghis Khan (about 1162 to 1227): built the largest contiguous land empire in history',
+        'Napoleon Bonaparte (1769 to 1821): fought around sixty battles, lost only a handful, and won his masterpiece at [Austerlitz](battle:12)',
+        'Julius Caesar (100 to 44 BCE): conquered Gaul at [Alesia](battle:28) and won the civil war at [Pharsalus](battle:59)',
+        'Subutai (1175 to 1248): Genghis Khan\'s chief general, who campaigned from China to Hungary',
+        'Khalid ibn al-Walid (died 642): undefeated by tradition, the victor of [Yarmouk](battle:95)',
+        'Yi Sun-sin (1545 to 1598): the Korean admiral who beat a fleet ten times his size at [Myeongnyang](battle:125)',
+        'Gustavus Adolphus (1594 to 1632): modernised gunpowder warfare and won at [Breitenfeld](battle:156)',
+        'Belisarius (about 500 to 565): reconquered North Africa and Italy for Justinian with small armies',
+      ],
+    },
     {
       heading: 'What makes a great commander',
       content:
@@ -86,7 +104,7 @@ export const greatestCommanders: Guide = {
     {
       heading: 'Commanders in the game',
       content:
-        'Knowing a commander\'s signature helps you name a battle faster. A cavalry charge at the decisive moment suggests Alexander. A trapped army being encircled suggests Hannibal. A carefully staged deception with converging columns suggests Napoleon. The [Empire Builders collection](/collections/empire-builders) gathers the battles of Alexander, Caesar and Napoleon in one place.',
+        'Knowing a commander\'s signature helps you name a battle faster. A cavalry charge at the decisive moment suggests Alexander. A trapped army being encircled suggests Hannibal. A carefully staged deception with converging columns suggests Napoleon. The [Empire Builders collection](/collections/empire-builders) gathers the battles of Alexander, Caesar and Napoleon in one place, and you can follow two careers battle by battle in [the Second Punic War](/collections/second-punic-war) and [the Napoleonic Wars](/collections/napoleonic-wars).',
     },
   ],
   faqs: [

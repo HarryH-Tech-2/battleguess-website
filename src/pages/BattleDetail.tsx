@@ -11,6 +11,8 @@ import { battleCoordinates } from '../data/battleCoordinates';
 import { battleCollections } from '../data/battleCollections';
 import { guides } from '../data/guides';
 import { battleDetails, wikipediaUrl } from '../data/battleDetails';
+import { getBattleSong } from '../data/battleSongs';
+import { buildBattleFaqs } from '../utils/battleFaqs';
 import { BATTLE_CONTENT_UPDATED } from '../data/contentDates';
 import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
 import {
@@ -107,6 +109,7 @@ function BattleDetail() {
   const yearLabel = formatYear(battle.year);
   const dateModified = BATTLE_CONTENT_UPDATED[battle.civilization];
   const sourceUrl = wikipediaUrl(battle, details);
+  const song = getBattleSong(battle.id);
 
   // Some battles have gameplay variants that share a name (e.g. ids 31 and
   // 226 are both "Battle of Kadesh"). Point the canonical URL at the lowest-
@@ -180,7 +183,20 @@ function BattleDetail() {
     subjectOf: { '@id': articleId },
   };
 
-  const jsonLd = [breadcrumbs, article, historicalEvent];
+  const faqs = buildBattleFaqs(battle, details);
+  const faqPage = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    about: { '@id': eventId },
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+
+  const jsonLd = [breadcrumbs, article, historicalEvent, faqPage];
 
   return (
     <ContentLayout
@@ -192,7 +208,7 @@ function BattleDetail() {
       pageExtra={{ mainEntity: { '@id': articleId }, primaryImageOfPage: absoluteImage }}
       datePublished={SITE_LAUNCH_DATE}
       dateModified={dateModified}
-      speakable={['.battle-summary', '.battle-quick-facts']}
+      speakable={['.battle-summary', '.battle-quick-facts', '.battle-faq']}
       jsonLd={jsonLd}
     >
       {/* Back link */}
@@ -350,6 +366,29 @@ function BattleDetail() {
           </motion.section>
         )}
 
+        {/* Common questions: answered from the labelled facts above */}
+        <motion.section
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.31 }}
+          className="mb-8 battle-faq"
+          aria-labelledby="battle-faq-heading"
+        >
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+            <h2 id="battle-faq-heading" className="text-lg font-bold text-slate-700 mb-4">
+              {battle.name}: common questions
+            </h2>
+            <div className="space-y-4">
+              {faqs.map(f => (
+                <div key={f.question}>
+                  <h3 className="font-semibold text-slate-800">{f.question}</h3>
+                  <p className="text-slate-600 leading-relaxed mt-1">{f.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.section>
+
         {/* Sources */}
         <motion.section
           initial={{ opacity: 0, y: 15 }}
@@ -371,6 +410,20 @@ function BattleDetail() {
                 </a>
                 {' '}for the full account, historiography and primary sources.
               </li>
+              {song && (
+                <li>
+                  Listen:{' '}
+                  <a
+                    href={song.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="text-primary-700 font-medium hover:underline"
+                  >
+                    &ldquo;{song.title}&rdquo;, a short song about {song.topic}
+                  </a>
+                  {' '}on BrainBeats, with lyrics and a quiz.
+                </li>
+              )}
               <li>
                 How BattleGuess compiles and checks battle facts:{' '}
                 <LocaleLink to="/about" className="text-primary-700 font-medium hover:underline">

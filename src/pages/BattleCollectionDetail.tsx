@@ -15,7 +15,7 @@ import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
 import { SITE_LAUNCH_DATE } from '../utils/schema';
 
 /** Bump when collection intros or membership change. */
-const COLLECTIONS_UPDATED = '2026-09-26';
+const COLLECTIONS_UPDATED = '2026-10-31';
 
 const difficultyColors: Record<string, string> = {
   easy: 'bg-green-100 text-green-700',
@@ -56,6 +56,7 @@ function BattleCollectionDetail() {
   }
 
   const battles = getCollectionBattles(collection);
+  const ListTag = collection.ordering ? 'ol' : 'ul';
 
   const canonical = `https://battleguess.app/collections/${slug}`;
   const listId = `${canonical}#list`;
@@ -68,11 +69,17 @@ function BattleCollectionDetail() {
     description: collection.description,
     url: canonical,
     numberOfItems: battles.length,
+    ...(collection.ordering && {
+      itemListOrder: collection.ordering === 'ranked'
+        ? 'https://schema.org/ItemListOrderDescending'
+        : 'https://schema.org/ItemListOrderAscending',
+    }),
     itemListElement: battles.map((battle, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: `${battle.name} (${formatYear(battle.year)})`,
       url: `https://battleguess.app/battles/${getBattleSlug(battle)}`,
+      ...(collection.notes?.[battle.id] && { description: collection.notes[battle.id] }),
     })),
   };
 
@@ -87,8 +94,10 @@ function BattleCollectionDetail() {
 
   return (
     <ContentLayout
-      title={`${collection.title}: ${battles.length} Historical Battles | BattleGuess`}
-      description={truncateMetaDescription(`${battles.length} ${collection.title.toLowerCase()} from history. ${collection.description}`)}
+      title={collection.seoTitle
+        ? (`${collection.seoTitle} | BattleGuess`.length <= 60 ? `${collection.seoTitle} | BattleGuess` : collection.seoTitle)
+        : `${collection.title}: ${battles.length} Historical Battles | BattleGuess`}
+      description={truncateMetaDescription(collection.ordering ? collection.description : `${battles.length} ${collection.title.toLowerCase()} from history. ${collection.description}`)}
       canonical={canonical}
       path={`/collections/${slug}`}
       pageType="CollectionPage"
@@ -144,7 +153,9 @@ function BattleCollectionDetail() {
         transition={{ duration: 0.4, delay: 0.08 }}
         className="mb-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 collection-intro"
       >
-        <h2 className="text-lg font-bold text-slate-700 mb-2">What links these battles?</h2>
+        <h2 className="text-lg font-bold text-slate-700 mb-2">
+          {collection.ordering === 'ranked' ? 'How this list is ranked' : collection.ordering === 'chronological' ? 'The war in brief' : 'What links these battles?'}
+        </h2>
         <p className="text-slate-600 leading-relaxed">{collection.intro}</p>
       </motion.section>
 
@@ -166,10 +177,16 @@ function BattleCollectionDetail() {
       </motion.div>
 
       {/* Battle List */}
-      <h2 className="text-lg font-bold text-slate-700 mb-3">The {battles.length} battles in this collection</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <h2 className="text-lg font-bold text-slate-700 mb-3">
+        {collection.ordering === 'ranked'
+          ? `The ${battles.length} ${collection.title.replace(/^The /, '').toLowerCase()}, ranked`
+          : collection.ordering === 'chronological'
+            ? `The ${battles.length} battles in order`
+            : `The ${battles.length} battles in this collection`}
+      </h2>
+      <ListTag className={`grid grid-cols-1 gap-3 ${collection.notes ? '' : 'sm:grid-cols-2'} list-none p-0 m-0`}>
         {battles.map((battle, i) => (
-          <motion.div
+          <motion.li
             key={battle.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -182,6 +199,7 @@ function BattleCollectionDetail() {
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h3 className="font-semibold text-slate-800 group-hover:text-primary-700 transition-colors truncate">
+                    {collection.ordering && <span className="text-slate-400 mr-1.5">{i + 1}.</span>}
                     {battle.name}
                   </h3>
                   <p className="text-slate-400 text-sm mt-0.5">
@@ -191,6 +209,9 @@ function BattleCollectionDetail() {
                     <span>{getEraIcon(battle.civilization)}</span>
                     {getEraDisplayName(battle.civilization)}
                   </p>
+                  {collection.notes?.[battle.id] && (
+                    <p className="text-slate-600 text-sm mt-2">{collection.notes[battle.id]}</p>
+                  )}
                 </div>
                 <span
                   className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${
@@ -201,9 +222,9 @@ function BattleCollectionDetail() {
                 </span>
               </div>
             </LocaleLink>
-          </motion.div>
+          </motion.li>
         ))}
-      </div>
+      </ListTag>
 
       {/* CTA */}
       <motion.div

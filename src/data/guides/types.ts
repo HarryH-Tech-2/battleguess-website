@@ -14,6 +14,8 @@ export interface GuideSection {
   heading: string;
   content: string;
   bullets?: string[];
+  /** Render bullets as a numbered list (rankings, step sequences). */
+  ordered?: boolean;
 }
 
 export interface GuideFaq {

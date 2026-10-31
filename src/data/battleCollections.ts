@@ -11,6 +11,16 @@ export interface BattleCollection {
   icon: string;
   battleIds: number[];
   tags: string[];
+  /** Search-result title when it should differ from the heading. */
+  seoTitle?: string;
+  /**
+   * How battleIds are ordered. 'ranked' lists are numbered and marked up as a
+   * descending ItemList; 'chronological' lists are war or campaign hubs read
+   * in date order. Unset means an unordered themed set.
+   */
+  ordering?: 'ranked' | 'chronological';
+  /** One-line note shown on a battle's card, such as its casualty figure. */
+  notes?: Record<number, string>;
 }
 
 export const battleCollections: BattleCollection[] = [
@@ -90,6 +100,131 @@ export const battleCollections: BattleCollection[] = [
     icon: '\u{1F451}',
     battleIds: [42, 43, 58, 14, 18, 28, 59, 1, 12, 144, 145, 111, 95, 96, 102, 105, 148, 155, 202, 205, 207],
     tags: ['empire', 'conquest', 'expansion', 'conqueror'],
+  },
+
+  // ---- Ranked list ------------------------------------------------------
+  {
+    slug: 'bloodiest-battles-in-history',
+    title: 'The Bloodiest Battles in History',
+    seoTitle: 'The 15 Bloodiest Battles in History, Ranked',
+    description:
+      'The deadliest battles ever fought, ranked by estimated casualties, from Stalingrad and the Somme to Cannae, the bloodiest single day of the ancient world.',
+    intro:
+      'The bloodiest battle in history is usually given as Stalingrad, where estimates approach two million killed, wounded, captured or missing. The list below is ordered roughly by total casualties on both sides, and every figure is an estimate: modern battles are counted in different ways by different armies, and ancient numbers come from writers who rarely saw the field. Four things stand out. The twentieth century dominates because industrial armies could keep millions in the line for months. Sieges such as Leningrad killed more civilians than soldiers. Length matters as much as intensity, so Verdun and the Somme lasted most of a year. And a few older battles, Cannae above all, still rank on the death toll of a single day.',
+    icon: '\u{1FA78}',
+    ordering: 'ranked',
+    battleIds: [5, 198, 9, 13, 192, 15, 185, 187, 191, 24, 145, 26, 14, 3, 81],
+    notes: {
+      5: 'Close to 2 million killed, wounded, captured or missing on both sides.',
+      198: 'More than a million civilians died, most from starvation, over 872 days.',
+      9: 'More than 1 million killed, wounded or missing across all armies.',
+      13: 'Around a million casualties once the Soviet counter-offensives are included.',
+      192: 'Hundreds of thousands killed and wounded, and several hundred thousand Germans captured.',
+      15: 'Roughly 700,000 killed, wounded or missing over ten months.',
+      185: 'About half a million casualties in the first weeks of the war.',
+      187: 'Roughly half a million killed, wounded or missing, though estimates vary widely.',
+      191: 'More than 200,000 dead, about half of them civilians.',
+      24: 'About 89,000 American casualties and comparable German losses.',
+      145: 'Roughly 120,000 to 150,000 casualties: the largest battle in Europe before 1914.',
+      26: 'About 70,000 casualties in a single day.',
+      14: '50,000 to 70,000 Romans killed in an afternoon, by ancient accounts.',
+      3: 'About 51,000 casualties: the bloodiest battle of the American Civil War.',
+      81: 'Traditionally 28,000 dead, the bloodiest battle on English soil; modern estimates are lower.',
+    },
+    tags: ['bloodiest', 'deadliest', 'casualties', 'ranked'],
+  },
+
+  // ---- War and campaign hubs (chronological) ----------------------------
+  {
+    slug: 'second-punic-war',
+    title: 'Hannibal\'s War: Battles of the Second Punic War',
+    seoTitle: 'Battles of the Second Punic War: Hannibal vs Rome',
+    description:
+      'Every major battle of Hannibal\'s war with Rome in order, from the Trebia and Cannae to Hannibal\'s final defeat by Scipio at Zama in 202 BCE.',
+    intro:
+      'The Second Punic War (218 to 201 BCE) was fought between Rome and Carthage, and is remembered for Hannibal\'s march over the Alps and three crushing victories in Italy. At the Trebia, Lake Trasimene and Cannae he destroyed Roman armies in successive years, and Cannae became the model of the double envelopment. Rome survived by refusing further pitched battles, taking Syracuse, and stopping Hannibal\'s brother Hasdrubal at the Metaurus before he could bring reinforcements. Scipio then carried the war to Africa and beat Hannibal at Zama, using the lessons of Cannae against their author. Read in order, the battles show how a war can be won by the side that loses its greatest battles.',
+    icon: '\u{1F418}',
+    ordering: 'chronological',
+    battleIds: [68, 60, 14, 65, 69, 18],
+    tags: ['Second Punic War', 'Hannibal', 'Rome', 'Carthage'],
+  },
+  {
+    slug: 'hundred-years-war',
+    title: 'Battles of the Hundred Years\' War',
+    seoTitle: 'Hundred Years\' War Battles: Crécy to Orléans',
+    description:
+      'The key battles of the Hundred Years\' War between England and France, from the naval victory at Sluys to Agincourt and Joan of Arc at Orléans.',
+    intro:
+      'The Hundred Years\' War (1337 to 1453) was a series of wars between the kings of England and France over the French crown and English lands in France. The English won the famous battles: Sluys gave them the Channel, and at Crécy, Poitiers and Agincourt dismounted men-at-arms and massed longbowmen beat larger French armies, capturing a French king at Poitiers. France won the war. Joan of Arc\'s relief of Orléans in 1429 turned the tide, and French artillery and a reformed standing army then drove the English out of almost everything but Calais. The war helped end the age of the armoured knight and gave both nations a sharper sense of themselves.',
+    icon: '\u{1F3F9}',
+    ordering: 'chronological',
+    battleIds: [94, 21, 76, 7, 91],
+    tags: ['Hundred Years\' War', 'England', 'France', 'longbow'],
+  },
+  {
+    slug: 'american-revolutionary-war',
+    title: 'Battles of the American Revolutionary War',
+    seoTitle: 'Major Battles of the American Revolutionary War',
+    description:
+      'The major battles of the American Revolution in order, from Bunker Hill and Trenton to Saratoga and the British surrender at Yorktown.',
+    intro:
+      'The American Revolutionary War (1775 to 1783) was fought between Britain and the thirteen colonies that became the United States. Bunker Hill showed that colonial militia could stand against British regulars, at a heavy price to the attackers. Washington\'s night crossing of the Delaware and victory at Trenton saved the cause after a year of defeats. Saratoga, where a whole British army surrendered, brought France into the war, which turned a rebellion into a global conflict. Monmouth proved that the reformed Continental Army could fight in the open, Cowpens showed what a well-handled double envelopment could do, and Yorktown, with a French fleet blocking the sea, ended the war in all but name.',
+    icon: '\u{1F985}',
+    ordering: 'chronological',
+    battleIds: [29, 170, 16, 172, 171, 22],
+    tags: ['American Revolution', 'Revolutionary War', 'Washington', 'independence'],
+  },
+  {
+    slug: 'napoleonic-wars',
+    title: 'Napoleon\'s Battles: From the Nile to Waterloo',
+    seoTitle: 'Napoleon\'s Battles in Order: Austerlitz to Waterloo',
+    description:
+      'Napoleon\'s major battles in order, from the Nile and Marengo through Austerlitz and Borodino to defeat at Leipzig and Waterloo, plus Trafalgar at sea.',
+    intro:
+      'These are the battles of Napoleon\'s career, from the French Revolutionary Wars to the end of the Napoleonic Wars in 1815. The early run, Marengo, Austerlitz, Jena-Auerstedt and Friedland, shows his system at its peak: corps marching apart and fighting together, speed that caught enemies divided, and a decisive blow at the point of weakness. Trafalgar and the Nile show the limit of that system, because Britain\'s navy kept him off the sea. Wagram was won at a far higher cost, Borodino left the Russian army intact before the disaster of 1812, and Vitoria, Leipzig and Waterloo record coalitions that had learned to fight him. It is the clearest single career to follow in this encyclopedia.',
+    icon: '\u{1F396}\u{FE0F}',
+    ordering: 'chronological',
+    battleIds: [150, 151, 8, 12, 143, 162, 144, 26, 152, 145, 1],
+    tags: ['Napoleon', 'Napoleonic Wars', 'France', 'coalition'],
+  },
+  {
+    slug: 'american-civil-war',
+    title: 'Battles of the American Civil War',
+    seoTitle: 'Major Battles of the American Civil War in Order',
+    description:
+      'The major battles of the American Civil War in order, from Fort Sumter and Bull Run through Antietam and Gettysburg to Vicksburg and Chattanooga.',
+    intro:
+      'The American Civil War (1861 to 1865) was fought between the United States and the eleven Confederate states that tried to leave it, chiefly over slavery. Fort Sumter opened the war, and the rout at Bull Run ended hopes that it would be short. Shiloh showed the scale of killing to come. Antietam, the bloodiest single day in American history, gave Lincoln the victory he needed to issue the Emancipation Proclamation. Chancellorsville was Lee\'s boldest win, and Gettysburg his costliest defeat. In the same week, Grant took Vicksburg and split the Confederacy along the Mississippi, and Chattanooga opened the road into Georgia. Together they trace how the war turned in 1863.',
+    icon: '\u{2694}\u{FE0F}',
+    ordering: 'chronological',
+    battleIds: [167, 169, 164, 163, 166, 3, 165, 168],
+    tags: ['American Civil War', 'Union', 'Confederacy', 'Lincoln'],
+  },
+  {
+    slug: 'world-war-one-battles',
+    title: 'Battles of World War I',
+    seoTitle: 'Major Battles of World War I (WW1) in Order',
+    description:
+      'The major battles of the First World War in order: Tannenberg, the Marne, Verdun, Jutland, the Somme, Passchendaele and Caporetto, plus the war in the Middle East.',
+    intro:
+      'The First World War (1914 to 1918) was fought between the Allies, led by France, Britain and Russia and later the United States, and the Central Powers of Germany, Austria-Hungary and the Ottoman Empire. Its first weeks were mobile: Tannenberg destroyed a Russian army in the east, and the Marne stopped the German advance on Paris and led to the trench lines of the Western Front. Verdun and the Somme in 1916, and Passchendaele in 1917, show the cost of attacking those lines, with casualties counted in hundreds of thousands. Jutland was the war\'s great clash at sea, Caporetto nearly knocked Italy out, and Sarikamish and Aqaba show the war against the Ottomans.',
+    icon: '\u{1FA96}',
+    ordering: 'chronological',
+    battleIds: [184, 185, 114, 15, 186, 9, 115, 187, 188],
+    tags: ['World War I', 'WW1', 'Western Front', 'trench warfare'],
+  },
+  {
+    slug: 'world-war-two-battles',
+    title: 'Battles of World War II',
+    seoTitle: 'Major Battles of World War II (WW2) in Order',
+    description:
+      'The major battles of the Second World War in order, from Dunkirk and the Battle of Britain to Stalingrad, Midway, D-Day, Okinawa and Berlin.',
+    intro:
+      'The Second World War (1939 to 1945) was fought between the Allies, led by Britain, the Soviet Union, the United States and China, and the Axis powers of Germany, Italy and Japan. In 1940 and 1941 the Axis was winning: Dunkirk saved the British army but not France, and the Battle of Britain and the sieges of Tobruk and Leningrad were fights to survive. In 1942 the war turned at the Coral Sea, Midway, Guadalcanal, El Alamein and Stalingrad, and Kursk confirmed the shift in 1943. From 1944 the Allies were on the attack, at Monte Cassino, D-Day, Arnhem, Leyte Gulf and the Bulge, until Iwo Jima, Okinawa and Berlin ended it.',
+    icon: '\u{2708}\u{FE0F}',
+    ordering: 'chronological',
+    battleIds: [199, 197, 194, 198, 193, 11, 190, 189, 5, 13, 195, 6, 200, 196, 24, 25, 191, 192],
+    tags: ['World War II', 'WW2', 'Allies', 'Axis'],
   },
 ];
 

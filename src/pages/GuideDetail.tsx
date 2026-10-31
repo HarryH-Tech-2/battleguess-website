@@ -241,7 +241,16 @@ function GuideDetail() {
             >
               <h2 className="text-xl sm:text-2xl font-bold text-slate-800 mb-3">{section.heading}</h2>
               {renderParagraphs(section.content, seen, `s${index}`)}
-              {section.bullets && section.bullets.length > 0 && (
+              {section.bullets && section.bullets.length > 0 && section.ordered && (
+                <ol className="mt-3 space-y-2 list-decimal pl-6 marker:text-primary-600 marker:font-semibold">
+                  {section.bullets.map((item, i) => (
+                    <li key={i} className="text-slate-700 leading-relaxed pl-1">
+                      {renderInline(item, seen, `s${index}b${i}`)}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {section.bullets && section.bullets.length > 0 && !section.ordered && (
                 <ul className="mt-3 space-y-2">
                   {section.bullets.map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-slate-700 leading-relaxed">

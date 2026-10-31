@@ -7,7 +7,7 @@ export const wwiiTurningPoints: Guide = {
   description:
     'The battles that turned the Second World War: Britain, Moscow, Midway, El Alamein, Stalingrad, Kursk and Normandy, with what each changed and why it mattered.',
   datePublished: '2026-01-29',
-  dateModified: '2026-09-26',
+  dateModified: '2026-10-31',
   readTime: '13 min read',
   tags: ['World War II', 'turning points', 'modern warfare', 'history'],
   image: '/guides/wwii-turning-points.webp',
@@ -110,7 +110,7 @@ export const wwiiTurningPoints: Guide = {
     {
       heading: 'Test yourself',
       content:
-        'All seven turning points are in the game, and the modern-era scenes are among the easiest to date from the artwork: aircraft, tanks and ruined cities are hard to mistake for anything earlier. Try [Classic mode](/modes/classic) and see how many you can name, or browse the [Battle encyclopedia](/battles) first.',
+        'All seven turning points are in the game, and the modern-era scenes are among the easiest to date from the artwork: aircraft, tanks and ruined cities are hard to mistake for anything earlier. Try [Classic mode](/modes/classic) and see how many you can name, or browse the [Battle encyclopedia](/battles) first. For the whole war in order, from Dunkirk to Berlin, see [the battles of World War II](/collections/world-war-two-battles).',
     },
   ],
   faqs: [

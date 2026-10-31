@@ -7,6 +7,9 @@ import { getGameModeBySlug } from '../data/gameModeData';
 import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
 import { SITE_LAUNCH_DATE } from '../utils/schema';
 import { UNIQUE_BATTLE_COUNT } from '../data/siteStats';
+import { getModeSampleQuestions } from '../data/modeSampleQuestions';
+import { getBattleById } from '../data/battles';
+import { getBattleSlug } from '../utils/battleHelpers';
 
 function GameModeDetail() {
   const { modeId } = useParams<{ modeId: string }>();
@@ -47,17 +50,43 @@ function GameModeDetail() {
   const seoTitle = t(`gameModesData.${mode.slug}.seoTitle`, { defaultValue: `${label} Mode | BattleGuess` });
   const seoDescription = t(`gameModesData.${mode.slug}.seoDescription`, { defaultValue: longDesc, battles: UNIQUE_BATTLE_COUNT });
 
-  const jsonLd = buildBreadcrumbJsonLd([
-    { name: 'Home', url: 'https://battleguess.app' },
-    { name: 'Game Modes', url: 'https://battleguess.app/modes' },
-    { name: label, url: `https://battleguess.app/modes/${mode.slug}` },
-  ]);
+  const canonical = `https://battleguess.app/modes/${mode.slug}`;
+  const samples = getModeSampleQuestions(mode.slug);
+
+  // Quiz markup for the sample rounds shown on the page. Flashcard is the
+  // schema.org question type for a prompt with one short correct answer.
+  const quiz = samples.length > 0 && {
+    '@context': 'https://schema.org',
+    '@type': 'Quiz',
+    '@id': `${canonical}#quiz`,
+    name: `${label} mode: sample questions`,
+    about: { '@type': 'Thing', name: 'Military history' },
+    educationalLevel: 'Beginner',
+    learningResourceType: 'Quiz',
+    isAccessibleForFree: true,
+    inLanguage: 'en',
+    hasPart: samples.map(q => ({
+      '@type': 'Question',
+      eduQuestionType: 'Flashcard',
+      text: q.question,
+      acceptedAnswer: { '@type': 'Answer', text: q.answer },
+    })),
+  };
+
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: 'Home', url: 'https://battleguess.app' },
+      { name: 'Game Modes', url: 'https://battleguess.app/modes' },
+      { name: label, url: canonical },
+    ]),
+    ...(quiz ? [quiz] : []),
+  ];
 
   return (
     <ContentLayout
       title={seoTitle}
       description={seoDescription}
-      canonical={`https://battleguess.app/modes/${mode.slug}`}
+      canonical={canonical}
       path={`/modes/${mode.slug}`}
       pageName={`${label} mode`}
       datePublished={SITE_LAUNCH_DATE}
@@ -126,6 +155,47 @@ function GameModeDetail() {
           <p className="text-slate-600 leading-relaxed">{strategy}</p>
         </div>
       </motion.section>
+
+      {/* Sample rounds, answers behind a reveal */}
+      {samples.length > 0 && (
+        <motion.section
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.3 }}
+          className="mb-12"
+          aria-labelledby="sample-questions-heading"
+        >
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+            <h2 id="sample-questions-heading" className="text-xl font-bold text-slate-800 mb-1 flex items-center gap-2">
+              <span className="text-lg" aria-hidden="true">❓</span> Try three sample questions
+            </h2>
+            <p className="text-slate-500 text-sm mb-4">Think of your answer, then reveal it.</p>
+            <ol className="space-y-3 list-decimal pl-5">
+              {samples.map(q => {
+                const battle = getBattleById(q.battleId);
+                return (
+                  <li key={q.battleId} className="text-slate-700 leading-relaxed pl-1">
+                    <p>{q.question}</p>
+                    <details className="mt-1 group">
+                      <summary className="cursor-pointer text-sm font-semibold text-primary-700 hover:underline">
+                        Show answer
+                      </summary>
+                      <p className="mt-1 text-slate-800">
+                        {q.answer}{' '}
+                        {battle && (
+                          <LocaleLink to={`/battles/${getBattleSlug(battle)}`} className="text-primary-700 text-sm hover:underline">
+                            Read about it
+                          </LocaleLink>
+                        )}
+                      </p>
+                    </details>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </motion.section>
+      )}
 
       {/* Play Now CTA */}
       <motion.div
