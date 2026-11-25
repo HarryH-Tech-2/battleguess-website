@@ -1016,42 +1016,14 @@ function App() {
           </Suspense>
         </Card>
 
-        {/* App promo links */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="flex flex-wrap justify-center gap-3 sm:gap-4"
-        >
-          <a
-            href="https://play.google.com/store/apps/details?id=com.harryhh.historydateguesser"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex flex-col items-center gap-2.5 px-7 py-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 text-base sm:text-lg font-medium hover:bg-amber-100 hover:border-amber-300 transition-colors"
-          >
-            <img
-              src="/history-date-guesser-icon.png"
-              alt="History Quiz: Guess the Date"
-              width={80}
-              height={80}
-              loading="lazy"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl"
-            />
-            <span className="text-center leading-tight">{t('promo.historyDateGuesserLine1')}<br />{t('promo.historyDateGuesserLine2')}</span>
-          </a>
-        </motion.div>
-
         {/* Game Stats (when playing) */}
         {(isPlaying || isResult) && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center text-sm text-primary-400 space-y-1"
+            className="text-center text-sm font-medium text-primary-600"
           >
-            <div>{state.correctGuesses} correct out of {state.totalGuesses} battles</div>
-            <div className="text-primary-300">
-              {state.correctGuesses} of {totalBattlesInPool} correct to finish
-            </div>
+            {state.correctGuesses} of {totalBattlesInPool} correct
           </motion.div>
         )}
 
