@@ -171,6 +171,37 @@
     @apply bg-sheet rounded-xl shadow-lift border border-primary-900/10 p-8;
   }
 
+  /* Main game board: warm paper with a faint inner grid, layered depth,
+     no outline. The active state lifts it and adds a soft olive halo. */
+  .card-board {
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.95), rgba(252, 252, 248, 0) 70%),
+      linear-gradient(rgba(47, 66, 38, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba(47, 66, 38, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(180deg, #fdfdf9 0%, #f6f5ec 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 -1px 0 rgba(31, 42, 30, 0.06) inset,
+      0 2px 4px rgba(31, 42, 30, 0.05),
+      0 12px 24px -10px rgba(31, 42, 30, 0.22),
+      0 32px 64px -24px rgba(31, 42, 30, 0.28);
+    transition: box-shadow 0.5s ease, transform 0.5s ease;
+  }
+
+  .card-board-active {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 -1px 0 rgba(31, 42, 30, 0.06) inset,
+      0 2px 4px rgba(31, 42, 30, 0.06),
+      0 16px 32px -12px rgba(31, 42, 30, 0.28),
+      0 40px 80px -28px rgba(47, 66, 38, 0.45);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-board, .card-board-active { transition: none; transform: none; }
+  }
+
   .input-field {
     @apply w-full px-4 py-3 rounded-lg border border-primary-900/20 bg-white
            focus:border-primary-600 focus:ring-4 focus:ring-brass-200
