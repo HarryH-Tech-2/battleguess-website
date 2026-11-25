@@ -26,9 +26,9 @@ function CornerMarks({ active }: { active: boolean }) {
 
 export function Card({ children, variant = 'default', glow = false, className = '', ...props }: CardProps) {
   const variants = {
-    default: 'bg-sheet rounded-xl shadow-sheet ring-1 ring-primary-900/5 p-4 sm:p-6',
+    default: 'bg-sheet rounded-xl shadow-card ring-1 ring-primary-900/5 p-4 sm:p-6',
     elevated: 'card-board rounded-2xl p-5 sm:p-7 md:p-9',
-    glass: 'bg-sheet/80 backdrop-blur-lg rounded-xl shadow-sheet ring-1 ring-primary-900/5 p-4 sm:p-6',
+    glass: 'bg-sheet/80 backdrop-blur-lg rounded-xl shadow-card ring-1 ring-primary-900/5 p-4 sm:p-6',
   };
 
   return (

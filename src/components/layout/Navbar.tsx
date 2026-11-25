@@ -80,7 +80,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
             {/* Animated Logo */}
             <div className="relative">
               <motion.div
-                className="relative w-9 h-9 sm:w-11 sm:h-11 bg-primary-800 rounded-lg flex items-center justify-center shadow-sheet ring-1 ring-brass-400/60 ring-offset-2 ring-offset-sheet"
+                className="relative w-9 h-9 sm:w-11 sm:h-11 bg-primary-800 rounded-lg flex items-center justify-center shadow-card ring-1 ring-brass-400/60 ring-offset-2 ring-offset-sheet"
                 whileHover={{ rotate: [0, -5, 5, 0] }}
                 transition={{ duration: 0.4 }}
               >

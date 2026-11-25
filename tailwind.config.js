@@ -54,8 +54,8 @@ export default {
         display: ['"Barlow Condensed"', '"Arial Narrow"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        sheet: '0 1px 0 rgba(255,255,255,0.8) inset, 0 1px 2px rgba(31,42,30,0.06), 0 8px 24px -8px rgba(31,42,30,0.18)',
-        lift: '0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 4px rgba(31,42,30,0.08), 0 18px 40px -14px rgba(31,42,30,0.28)',
+        card: '0 1px 2px rgba(31,42,30,0.06), 0 8px 24px -8px rgba(31,42,30,0.18)',
+        lift: '0 2px 4px rgba(31,42,30,0.08), 0 18px 40px -14px rgba(31,42,30,0.28)',
       },
       animation: {
         'shake': 'shake 0.5s ease-in-out',
