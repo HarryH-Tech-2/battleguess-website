@@ -62,6 +62,11 @@ function GameModeDetail() {
     name: `${label} mode: sample questions`,
     about: { '@type': 'Thing', name: 'Military history' },
     educationalLevel: 'Beginner',
+    // Google's Education Q&A report flags Quiz markup without this field.
+    educationalAlignment: [
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: 'History' },
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: 'Military history' },
+    ],
     learningResourceType: 'Quiz',
     isAccessibleForFree: true,
     inLanguage: 'en',
