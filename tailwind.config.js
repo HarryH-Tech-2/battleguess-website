@@ -7,34 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Regimental olive green. Shifted from Tailwind's bright green so the
-        // whole site reads as a field map rather than a SaaS dashboard, and so
-        // white text on primary-500+ passes WCAG AA.
+        // Same green scale as the favicon (Tailwind green).
         primary: {
-          50: '#f3f6ef',
-          100: '#e3ebdc',
-          200: '#c7d7bb',
-          300: '#a2bd93',
-          400: '#6f9a63',
-          500: '#4a7a40',
-          600: '#3b6433',
-          700: '#2f5229',
-          800: '#27431f',
-          900: '#1f361a',
-          950: '#142312',
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+          800: '#166534',
+          900: '#14532d',
+          950: '#052e16',
         },
-        // Decorative emerald usages follow the same olive family.
+        // Decorative emerald usages follow the same green.
         emerald: {
-          50: '#f3f6ef',
-          100: '#e3ebdc',
-          200: '#c7d7bb',
-          300: '#a2bd93',
-          400: '#6f9a63',
-          500: '#4a7a40',
-          600: '#3b6433',
-          700: '#2f5229',
-          800: '#27431f',
-          900: '#1f361a',
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+          800: '#166534',
+          900: '#14532d',
+          950: '#052e16',
         },
         // Brass: the one accent. Rules, focus rings, the active round.
         brass: {

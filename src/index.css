@@ -118,8 +118,8 @@
     overflow: hidden;
     background-color: theme('colors.paper');
     background-image:
-      linear-gradient(rgba(74, 90, 58, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(74, 90, 58, 0.06) 1px, transparent 1px),
+      linear-gradient(rgba(21, 128, 61, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(21, 128, 61, 0.06) 1px, transparent 1px),
       radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%);
     background-size: 64px 64px, 64px 64px, 100% 100%;
     background-position: -1px -1px, -1px -1px, center;
@@ -139,7 +139,7 @@
     inset: -25%;
     background:
       radial-gradient(closest-side at 30% 35%, rgba(214, 178, 96, 0.38), transparent),
-      radial-gradient(closest-side at 72% 65%, rgba(96, 128, 74, 0.28), transparent);
+      radial-gradient(closest-side at 72% 65%, rgba(34, 197, 94, 0.24), transparent);
     background-size: 60% 60%, 70% 70%;
     background-repeat: no-repeat;
     background-position: 20% 25%, 80% 75%;
@@ -218,8 +218,8 @@
   .card-board {
     background:
       radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.95), rgba(252, 252, 248, 0) 70%),
-      linear-gradient(rgba(47, 66, 38, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
-      linear-gradient(90deg, rgba(47, 66, 38, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(rgba(21, 128, 61, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba(21, 128, 61, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
       linear-gradient(180deg, #fdfdf9 0%, #f6f5ec 100%);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
@@ -236,7 +236,7 @@
       0 -1px 0 rgba(31, 42, 30, 0.06) inset,
       0 2px 4px rgba(31, 42, 30, 0.06),
       0 16px 32px -12px rgba(31, 42, 30, 0.28),
-      0 40px 80px -28px rgba(47, 66, 38, 0.45);
+      0 40px 80px -28px rgba(21, 128, 61, 0.45);
     transform: translateY(-2px);
   }
 
