@@ -111,15 +111,57 @@
 
 @layer components {
   /* Survey-map field: faint 64px grid under hand-drawn contour lines */
+  /* Page background: a still map grid, with the contour sheet drifting
+     slowly underneath and two soft pools of light wandering across it.
+     Only transform/opacity animate, so it stays on the compositor. */
   .bg-field {
+    overflow: hidden;
     background-color: theme('colors.paper');
     background-image:
-      url('/topo-map.svg'),
       linear-gradient(rgba(74, 90, 58, 0.06) 1px, transparent 1px),
       linear-gradient(90deg, rgba(74, 90, 58, 0.06) 1px, transparent 1px),
       radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%);
-    background-size: cover, 64px 64px, 64px 64px, 100% 100%;
-    background-position: center, -1px -1px, -1px -1px, center;
+    background-size: 64px 64px, 64px 64px, 100% 100%;
+    background-position: -1px -1px, -1px -1px, center;
+  }
+  .bg-field::before {
+    content: '';
+    position: absolute;
+    inset: -8%;
+    background: url('/topo-map.svg') center / cover;
+    will-change: transform;
+    animation: field-drift 70s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .bg-field::after {
+    content: '';
+    position: absolute;
+    inset: -25%;
+    background:
+      radial-gradient(closest-side at 30% 35%, rgba(214, 184, 112, 0.22), transparent),
+      radial-gradient(closest-side at 72% 65%, rgba(96, 128, 74, 0.16), transparent);
+    background-size: 60% 60%, 70% 70%;
+    background-repeat: no-repeat;
+    background-position: 20% 25%, 80% 75%;
+    will-change: transform, opacity;
+    animation: field-glow 38s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes field-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    50%  { transform: translate3d(-2.5%, 1.5%, 0) scale(1.05) rotate(0.6deg); }
+    100% { transform: translate3d(2%, -2%, 0) scale(1.08) rotate(-0.5deg); }
+  }
+
+  @keyframes field-glow {
+    0%   { transform: translate3d(-6%, -4%, 0) rotate(0deg); opacity: 0.75; }
+    50%  { transform: translate3d(5%, 3%, 0) rotate(8deg); opacity: 1; }
+    100% { transform: translate3d(-2%, 6%, 0) rotate(-6deg); opacity: 0.85; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-field::before, .bg-field::after { animation: none; }
   }
 
   /* Dark field for the footer: same contours, inverted */
