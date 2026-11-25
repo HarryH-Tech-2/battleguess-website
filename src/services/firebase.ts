@@ -1,5 +1,5 @@
 import type { Difficulty } from '../types';
-import { getBattleById } from '../data/battles';
+import { allBattles, getBattleById } from '../data/battles';
 
 // =============================================
 // Local utilities (no backend/Firebase dependency)
@@ -29,6 +29,31 @@ export const DAILY_RAMP_FROM = '2026-10-20';
 const MAX_DAILY_HARD = 3;
 const DIFFICULTY_ORDER: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
 
+// From this date the daily is a fixed easier mix: two easy, two medium and one
+// hard battle, drawn from the whole pool and played easiest first. Players were
+// losing most daily rounds when up to three of the five were hard.
+export const DAILY_EASY_FROM = '2026-11-26';
+export const DAILY_EASY_MIX: readonly Difficulty[] = ['easy', 'easy', 'medium', 'medium', 'hard'];
+
+function pickEasyDaily(seed: number): number[] {
+  const byTier: Record<Difficulty, number[]> = { easy: [], medium: [], hard: [] };
+  for (const b of allBattles) byTier[b.difficulty].push(b.id);
+  for (const tier of Object.values(byTier)) tier.sort((a, b) => a - b);
+
+  const ids: number[] = [];
+  let s = seed;
+  for (const tier of DAILY_EASY_MIX) {
+    const pool = byTier[tier];
+    let id: number;
+    do {
+      s = (s * 1103515245 + 12345) & 0x7fffffff;
+      id = pool[s % pool.length];
+    } while (ids.includes(id));
+    ids.push(id);
+  }
+  return ids;
+}
+
 // Deterministic daily battle selection (seeded by date)
 export function getDailyBattleIds(dateKey: string): number[] {
   // Simple hash from date string to get a seed
@@ -36,6 +61,8 @@ export function getDailyBattleIds(dateKey: string): number[] {
   for (let i = 0; i < dateKey.length; i++) {
     seed = ((seed << 5) - seed + dateKey.charCodeAt(i)) | 0;
   }
+
+  if (dateKey >= DAILY_EASY_FROM) return pickEasyDaily(Math.abs(seed));
 
   const ramp = dateKey >= DAILY_RAMP_FROM;
   const difficultyOf = (id: number) => getBattleById(id)?.difficulty ?? 'hard';

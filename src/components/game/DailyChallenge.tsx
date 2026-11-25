@@ -212,7 +212,7 @@ interface DailyProgressProps {
 
 export function DailyProgress({ current, total, score, marks }: DailyProgressProps) {
   return (
-    <div className="flex items-center justify-between bg-primary-50 rounded-lg px-3 py-2 border border-primary-200">
+    <div className="mb-4 sm:mb-5 flex items-center justify-between bg-primary-50 rounded-lg px-3 py-2 border border-primary-200">
       <div className="flex items-center gap-2">
         <span className="text-primary-600 font-bold text-sm">DAILY</span>
         <div className="flex gap-1">
@@ -225,7 +225,7 @@ export function DailyProgress({ current, total, score, marks }: DailyProgressPro
                 : mark === 'L'
                   ? 'bg-red-400'
                   : i === current
-                    ? 'bg-primary-300 animate-pulse'
+                    ? 'bg-brass-400 animate-pulse'
                     : 'bg-primary-100';
             return <div key={i} className={`w-2.5 h-2.5 rounded-full transition-colors ${color}`} />;
           })}

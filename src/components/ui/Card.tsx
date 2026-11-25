@@ -10,38 +10,29 @@ interface CardProps extends HTMLMotionProps<'div'> {
 
 export function Card({ children, variant = 'default', glow = false, className = '', ...props }: CardProps) {
   const variants = {
-    default: 'bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-primary-100/50 p-4 sm:p-6',
-    elevated: 'bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-primary-100/50 p-4 sm:p-6 md:p-8',
-    glass: 'bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl border border-white/30 p-4 sm:p-6',
+    default: 'bg-sheet rounded-xl shadow-sheet border border-primary-900/10 p-4 sm:p-6',
+    elevated: 'bg-sheet rounded-xl shadow-lift border border-primary-900/10 p-4 sm:p-6 md:p-8',
+    glass: 'bg-sheet/80 backdrop-blur-lg rounded-xl shadow-sheet border border-primary-900/10 p-4 sm:p-6',
   };
 
   return (
     <div className="relative">
-      {/* Animated glow background */}
+      {/* Active round: brass frame around the board */}
       {glow && (
         <motion.div
-          className="absolute -inset-1 bg-gradient-to-r from-primary-400 via-primary-500 to-primary-400 rounded-2xl blur-lg opacity-30"
-          animate={{
-            opacity: [0.2, 0.4, 0.2],
-            scale: [1, 1.02, 1],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
+          aria-hidden="true"
+          className="absolute -inset-[5px] rounded-[16px] border-2 border-brass-400/70 pointer-events-none"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
         />
       )}
 
       <motion.div
         className={`relative ${variants[variant]} ${className}`}
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
-        whileHover={{
-          y: -2,
-          boxShadow: '0 25px 50px -12px rgba(34, 197, 94, 0.25)',
-        }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
         {...props}
       >
         {children}

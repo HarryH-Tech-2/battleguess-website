@@ -64,7 +64,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
     <motion.nav
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-primary-100 shadow-sm"
+      className="sticky top-0 z-50 bg-sheet/85 backdrop-blur-md border-b border-primary-900/10 shadow-[0_1px_0_rgba(168,132,58,0.25)]"
     >
       <div className="container mx-auto px-3 sm:px-4 lg:px-8 max-w-3xl lg:max-w-4xl xl:max-w-5xl">
         <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20">
@@ -79,16 +79,13 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
           >
             {/* Animated Logo */}
             <div className="relative">
-              <div
-                className="absolute -inset-1 bg-gradient-to-r from-primary-400 to-primary-600 rounded-xl blur-sm opacity-40"
-              />
               <motion.div
-                className="relative w-9 h-9 sm:w-12 sm:h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center shadow-md"
+                className="relative w-9 h-9 sm:w-11 sm:h-11 bg-primary-800 rounded-lg flex items-center justify-center shadow-sheet ring-1 ring-brass-400/60 ring-offset-2 ring-offset-sheet"
                 whileHover={{ rotate: [0, -5, 5, 0] }}
                 transition={{ duration: 0.4 }}
               >
                 <svg
-                  className="w-5 h-5 sm:w-7 sm:h-7 text-white"
+                  className="w-5 h-5 sm:w-6 sm:h-6 text-brass-200"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -106,7 +103,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
             {/* Title */}
             <div>
               <p
-                className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-primary-700 to-primary-900 bg-clip-text text-transparent tracking-tight drop-shadow-sm"
+                className="font-display text-[1.7rem] sm:text-[2.1rem] font-bold text-primary-900 tracking-wide leading-none"
               >
                 BattleGuess
               </p>

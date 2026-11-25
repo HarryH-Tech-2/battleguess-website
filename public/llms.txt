@@ -9,7 +9,7 @@ The full battle encyclopedia is available as plain text at https://battleguess.a
 ## Game Modes
 
 - [Classic Mode](https://battleguess.app/modes/classic): Identify battles from images with optional hints at a point cost
-- [Daily Challenge](https://battleguess.app/modes/daily): The same 5 battles for everyone, once a day, with a streak and leaderboard
+- [Daily Challenge](https://battleguess.app/modes/daily): The same 5 battles for everyone, once a day (two easy, two medium, one hard), with a streak and leaderboard
 - [Year Mode](https://battleguess.app/modes/reverse-year): Guess the year a named battle took place; within 10 years counts
 - [Campaign Mode](https://battleguess.app/modes/campaign): Complete themed missions across historical eras
 - [Challenge Mode](https://battleguess.app/modes/challenge): Create a shareable challenge link and compare scores with friends
@@ -30,6 +30,14 @@ The 9 eras are: Ancient Egypt & Mesopotamia, Ancient Greece & Rome, Medieval Eur
 - [Ambush and Surprise](https://battleguess.app/collections/ambush-and-surprise): Battles decided by deception and surprise
 - [Last Stands](https://battleguess.app/collections/last-stands): Famous defensive stands to the end
 - [Empire Builders](https://battleguess.app/collections/empire-builders): Battles that founded or expanded empires
+- [The 15 Bloodiest Battles in History](https://battleguess.app/collections/bloodiest-battles-in-history): Ranked by estimated casualties, from Stalingrad and the Somme to Cannae
+- [Second Punic War](https://battleguess.app/collections/second-punic-war): Hannibal against Rome, battle by battle in order
+- [Hundred Years' War](https://battleguess.app/collections/hundred-years-war): From Sluys to Agincourt and Orléans, in order
+- [American Revolutionary War](https://battleguess.app/collections/american-revolutionary-war): The major battles in order, Bunker Hill to Yorktown
+- [Napoleonic Wars](https://battleguess.app/collections/napoleonic-wars): Napoleon's battles in order, Austerlitz to Waterloo
+- [American Civil War](https://battleguess.app/collections/american-civil-war): The major battles of 1861 to 1865 in order
+- [World War I](https://battleguess.app/collections/world-war-one-battles): The major battles of WW1 in order
+- [World War II](https://battleguess.app/collections/world-war-two-battles): The major battles of WW2 in order
 
 ## Guides
 

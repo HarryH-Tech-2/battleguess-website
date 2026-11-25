@@ -1,15 +1,9 @@
-import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FeedbackWidget } from './FeedbackWidget';
 
-const ParticleBackground = lazy(() =>
-  import('../effects/ParticleBackground').then(m => ({ default: m.ParticleBackground }))
-);
-const FloatingOrbs = lazy(() =>
-  import('../effects/ParticleBackground').then(m => ({ default: m.FloatingOrbs }))
-);
 
 interface LayoutProps {
   children: ReactNode;
@@ -22,13 +16,10 @@ interface LayoutProps {
 
 export function Layout({ children, dailyStreak, onOpenStats, onOpenAchievements, achievementCount, onLogoClick }: LayoutProps) {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col relative overflow-hidden">
-      {/* Background effects - lazy loaded */}
-      <div className="fixed inset-0 bg-gradient-to-br from-emerald-50 via-slate-50 to-green-100" />
-      <Suspense fallback={null}>
-        <FloatingOrbs />
-        <ParticleBackground />
-      </Suspense>
+      {/* Survey-map field */}
+      <div className="fixed inset-0 bg-field" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col min-h-screen">
@@ -38,21 +29,7 @@ export function Layout({ children, dailyStreak, onOpenStats, onOpenAchievements,
           {children}
         </main>
 
-        {/* Footer with military gradient background */}
-        <footer className="relative mt-auto overflow-hidden">
-          {/* Main gradient layers */}
-          <div className="absolute inset-0 bg-gradient-to-t from-emerald-800 via-emerald-700/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-green-900/40 via-emerald-600/30 to-green-900/40" />
-
-          {/* Animated glow effect */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-200/15 to-transparent" />
-
-          {/* Top border glow */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400 to-transparent" />
-
-          {/* Bottom accent line */}
-          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-green-900 via-emerald-500 to-green-900" />
-
+        <footer className="relative mt-auto overflow-hidden bg-field-dark">
           <div className="relative">
             <Footer />
           </div>
@@ -62,5 +39,6 @@ export function Layout({ children, dailyStreak, onOpenStats, onOpenAchievements,
       {/* Floating feedback button + modal, portaled to body */}
       <FeedbackWidget />
     </div>
+    </MotionConfig>
   );
 }

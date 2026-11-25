@@ -82,8 +82,9 @@ export const battleCollections: BattleCollection[] = [
   {
     slug: 'last-stands',
     title: 'Famous Last Stands',
+    seoTitle: 'The Greatest Last Stands in History: 15 Famous Battles',
     description:
-      'Heroic defenses where warriors fought to the bitter end. These legendary last stands became symbols of courage and sacrifice that echo through history.',
+      'Heroic defenses fought to the end, from Thermopylae and Masada to the Alamo and Chosin: who held, for how long, and what each stand achieved.',
     intro:
       'A last stand is a battle fought without the expectation of winning, and these are the ones that history refused to forget. The three hundred at Thermopylae, the defenders of Masada, the garrison of the Alamo and the Marines at Chosin Reservoir fought for time, for honour or because there was nowhere left to go. Some, such as Suiyang and Leningrad, bought months that changed the war around them; others achieved nothing beyond their own legend. The collection asks what each stand actually accomplished, and why these defeats are remembered more vividly than many victories.',
     icon: '\u{1F6E1}\u{FE0F}',

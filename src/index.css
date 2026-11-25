@@ -17,6 +17,40 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Self-hosted Barlow Condensed (SIL OFL) for headings and the wordmark */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -33,7 +67,27 @@
   }
 
   body {
-    @apply text-gray-900 min-h-screen overflow-x-hidden;
+    @apply text-gray-900 min-h-screen overflow-x-hidden bg-paper;
+  }
+
+  /* Headings set in the condensed display face, like a field-manual plate.
+     Small h3s (question lists, card titles at body size) stay in Inter,
+     where a condensed face would read too small. */
+  h1, h2, h3[class*="text-lg"], h3[class*="text-xl"], h3[class*="text-2xl"], h3[class*="text-3xl"], .font-display {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    letter-spacing: 0.005em;
+    line-height: 1.1;
+  }
+  h1 { font-weight: 700; }
+  /* Condensed faces read small: nudge heading sizes up a step */
+  h1.text-xl, h2.text-xl, h3.text-xl { font-size: 1.5rem; }
+  h1.text-2xl, h2.text-2xl, h3.text-2xl { font-size: 1.875rem; }
+  h2.text-lg, h3.text-lg { font-size: 1.3rem; }
+  h2:not([class*="text-"]) { font-size: 1.25rem; }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.brass.500');
+    outline-offset: 2px;
   }
 
   * {
@@ -42,77 +96,112 @@
 
   /* Custom selection color */
   ::selection {
-    @apply bg-primary-200 text-primary-900;
+    @apply bg-brass-200 text-ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
+  /* Survey-map field: faint 64px grid under hand-drawn contour lines */
+  .bg-field {
+    background-color: theme('colors.paper');
+    background-image:
+      url('/topo-map.svg'),
+      linear-gradient(rgba(74, 90, 58, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74, 90, 58, 0.06) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%);
+    background-size: cover, 64px 64px, 64px 64px, 100% 100%;
+    background-position: center, -1px -1px, -1px -1px, center;
+  }
+
+  /* Dark field for the footer: same contours, inverted */
+  .bg-field-dark {
+    @apply relative bg-primary-950;
+  }
+  .bg-field-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/topo-map.svg') center / cover;
+    filter: invert(1);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .bg-field-dark::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, theme('colors.brass.600'), theme('colors.brass.300') 50%, theme('colors.brass.600'));
+    pointer-events: none;
+  }
+
   .btn-primary {
-    @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-xl
-           transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105
-           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg
+           transition-colors duration-200 shadow-sheet
+           active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply bg-white hover:bg-primary-50 text-primary-600 font-semibold py-3 px-6 rounded-xl
-           border-2 border-primary-200 hover:border-primary-300 transition-all duration-200
-           shadow-md hover:shadow-lg active:scale-95;
+    @apply bg-sheet hover:bg-primary-50 text-primary-700 font-semibold py-3 px-6 rounded-lg
+           border border-primary-900/15 hover:border-primary-900/30 transition-colors duration-200
+           shadow-sheet active:translate-y-px;
   }
 
   .btn-hint {
-    @apply bg-primary-100 hover:bg-primary-200 text-primary-700 font-medium py-2 px-4 rounded-lg
-           border border-primary-300 transition-all duration-200 active:scale-95;
+    @apply bg-brass-100 hover:bg-brass-200 text-brass-700 font-medium py-2 px-4 rounded-lg
+           border border-brass-300 transition-colors duration-200 active:translate-y-px;
   }
 
   .card {
-    @apply bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-primary-100/50 p-6;
+    @apply bg-sheet rounded-xl shadow-sheet border border-primary-900/10 p-6;
   }
 
   .card-elevated {
-    @apply bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-primary-100/50 p-8
-           transition-all duration-300 hover:shadow-primary-200/50;
+    @apply bg-sheet rounded-xl shadow-lift border border-primary-900/10 p-8;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 rounded-xl border-2 border-primary-200 bg-white/90 backdrop-blur-sm
-           focus:border-primary-500 focus:ring-4 focus:ring-primary-100
+    @apply w-full px-4 py-3 rounded-lg border border-primary-900/20 bg-white
+           focus:border-primary-600 focus:ring-4 focus:ring-brass-200
            outline-none transition-all duration-200 text-lg;
   }
 
   .hint-card {
-    @apply bg-primary-50/80 backdrop-blur-sm border border-primary-200 rounded-lg p-4 text-primary-800;
+    @apply bg-brass-100/70 border border-brass-300/70 rounded-lg p-4 text-ink;
   }
 
   .score-badge {
-    @apply bg-primary-500 text-white font-bold px-4 py-2 rounded-full
-           shadow-lg;
+    @apply bg-primary-700 text-white font-bold px-4 py-2 rounded-full shadow-sheet;
   }
 
   .image-container {
-    @apply relative overflow-hidden rounded-2xl shadow-2xl border-4 border-primary-200/50
-           bg-primary-100/50 backdrop-blur-sm aspect-video;
+    @apply relative overflow-hidden rounded-xl shadow-lift border border-primary-900/15
+           bg-primary-100/60 aspect-video;
   }
 
   .glass-effect {
-    @apply bg-white/80 backdrop-blur-md border border-white/20;
+    @apply bg-sheet/85 backdrop-blur-md border border-primary-900/10;
   }
 
-  /* Glowing card effect */
   .card-glow {
     @apply relative;
-  }
-
-  .card-glow::before {
-    content: '';
-    @apply absolute -inset-1 bg-gradient-to-r from-primary-400 via-primary-500 to-primary-400
-           rounded-2xl blur-lg opacity-20 -z-10;
-    animation: pulse-glow 4s ease-in-out infinite;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent;
+    @apply text-primary-800;
   }
 
   .animate-shake {
@@ -151,14 +240,14 @@
 
 @keyframes glow {
   0%, 100% {
-    box-shadow: 0 0 5px rgba(34, 197, 94, 0.3),
-                0 0 10px rgba(34, 197, 94, 0.2),
-                0 0 15px rgba(34, 197, 94, 0.1);
+    box-shadow: 0 0 5px rgba(168, 132, 58, 0.3),
+                0 0 10px rgba(168, 132, 58, 0.2),
+                0 0 15px rgba(168, 132, 58, 0.1);
   }
   50% {
-    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5),
-                0 0 20px rgba(34, 197, 94, 0.3),
-                0 0 30px rgba(34, 197, 94, 0.2);
+    box-shadow: 0 0 10px rgba(168, 132, 58, 0.5),
+                0 0 20px rgba(168, 132, 58, 0.3),
+                0 0 30px rgba(168, 132, 58, 0.2);
   }
 }
 
@@ -180,7 +269,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-primary-50;
+  @apply bg-paper;
 }
 
 ::-webkit-scrollbar-thumb {

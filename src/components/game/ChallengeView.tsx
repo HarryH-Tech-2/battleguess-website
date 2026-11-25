@@ -86,7 +86,7 @@ interface ChallengeProgressProps {
 export function ChallengeProgress({ creatorName, creatorScore, current, total, playerScore }: ChallengeProgressProps) {
   const ahead = playerScore >= creatorScore;
   return (
-    <div className="flex items-center justify-between bg-purple-50 rounded-lg px-3 py-2 border border-purple-200">
+    <div className="mb-4 sm:mb-5 flex items-center justify-between bg-purple-50 rounded-lg px-3 py-2 border border-purple-200">
       <div className="flex items-center gap-2">
         <span className="text-purple-500 font-bold text-xs">VS {creatorName.split(' ')[0]}</span>
         <div className="flex gap-1">

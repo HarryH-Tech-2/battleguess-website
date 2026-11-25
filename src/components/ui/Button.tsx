@@ -10,27 +10,26 @@ interface ButtonProps extends HTMLMotionProps<'button'> {
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ children, variant = 'primary', size = 'md', isLoading, className = '', disabled, ...props }, ref) => {
-    const baseStyles = 'font-semibold rounded-xl transition-all duration-200 inline-flex items-center justify-center gap-2';
+    const baseStyles = 'font-semibold rounded-lg transition-colors duration-200 inline-flex items-center justify-center gap-2 disabled:cursor-not-allowed';
 
     const variants = {
-      primary: 'bg-primary-500 hover:bg-primary-600 text-white shadow-lg hover:shadow-xl disabled:opacity-50',
-      secondary: 'bg-white hover:bg-primary-50 text-primary-600 border-2 border-primary-200 hover:border-primary-300 shadow-md',
-      hint: 'bg-primary-100 hover:bg-primary-200 text-primary-700 border border-primary-300',
-      danger: 'bg-[#e32948] hover:bg-[#cc2440] text-white shadow-lg disabled:opacity-50',
+      primary: 'bg-primary-600 hover:bg-primary-700 text-white shadow-sheet border border-primary-800/60 disabled:opacity-50',
+      secondary: 'bg-sheet hover:bg-primary-50 text-primary-700 border border-primary-900/15 hover:border-primary-900/30 shadow-sheet',
+      hint: 'bg-brass-100 hover:bg-brass-200 text-brass-700 border border-brass-300',
+      danger: 'bg-[#a8322a] hover:bg-[#8f2a23] text-white shadow-sheet disabled:opacity-50',
     };
 
     const sizes = {
       sm: 'py-2 px-4 text-sm',
       md: 'py-3 px-6 text-base',
-      lg: 'py-4 px-8 text-lg',
+      lg: 'py-3.5 px-8 text-xl font-display tracking-wide',
     };
 
     return (
       <motion.button
         ref={ref}
         className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
-        whileHover={{ scale: disabled ? 1 : 1.02 }}
-        whileTap={{ scale: disabled ? 1 : 0.98 }}
+        whileTap={{ y: disabled ? 0 : 1 }}
         disabled={disabled || isLoading}
         {...props}
       >

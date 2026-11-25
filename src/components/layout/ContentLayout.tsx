@@ -52,7 +52,7 @@ export function ContentLayout({
         speakable={speakable}
       />
 
-      <div className="fixed inset-0 bg-gradient-to-br from-emerald-50 via-slate-50 to-green-100 -z-10" />
+      <div className="fixed inset-0 bg-field -z-10" />
 
       <ContentNavbar />
 
@@ -60,12 +60,7 @@ export function ContentLayout({
         {children}
       </main>
 
-      <footer className="relative mt-auto overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-emerald-800 via-emerald-700/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-green-900/40 via-emerald-600/30 to-green-900/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-200/15 to-transparent animate-pulse" />
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-green-900 via-emerald-500 to-green-900" />
+      <footer className="relative mt-auto overflow-hidden bg-field-dark">
         <div className="relative">
           <Footer />
         </div>

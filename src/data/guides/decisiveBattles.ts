@@ -3,11 +3,11 @@ import type { Guide } from './types';
 export const decisiveBattles: Guide = {
   slug: '10-most-decisive-battles-in-history',
   title: '10 Most Decisive Battles in History',
-  seoTitle: '10 Most Decisive Battles in History, and Why They Mattered',
+  seoTitle: '10 Greatest & Most Important Battles in History, Ranked',
   description:
-    'Ten battles that changed borders, toppled empires or redirected civilizations, from Marathon and Gaugamela to Stalingrad and Midway, and why each mattered.',
+    'The 10 most important battles in history, ranked: from Marathon and Gaugamela to Midway and Stalingrad, with what each changed and why it mattered.',
   datePublished: '2025-11-10',
-  dateModified: '2026-09-26',
+  dateModified: '2026-11-25',
   readTime: '12 min read',
   tags: ['history', 'battles', 'military', 'world history'],
   image: '/guides/decisive-battles.webp',
