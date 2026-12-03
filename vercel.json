@@ -104,6 +104,7 @@
   "rewrites": [
     { "source": "/ga.js", "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "SG" }], "destination": "/ga-off.js" },
     { "source": "/ga.js", "destination": "/ga-gate.js" },
+    { "source": "/s/:code", "destination": "/api/share-page?c=:code" },
     { "source": "/battles/:path*", "destination": "/spa-shell.html" },
     { "source": "/collections/:path*", "destination": "/spa-shell.html" },
     { "source": "/modes/:path*", "destination": "/spa-shell.html" },

@@ -45,3 +45,6 @@ ANALYTICS-HANDOFF.txt
 
 # Local archives that must never ship in the build
 archive/
+
+# Generated at build (scripts/generate-og-thumbs.mjs)
+public/og-thumbs/
