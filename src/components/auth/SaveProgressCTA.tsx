@@ -3,6 +3,10 @@ import { motion } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
 import { analytics } from '../../utils/analytics';
 
+// Placements already reported this page load. The prompt remounts whenever
+// its screen re-renders, which inflated sign_up_prompt_shown ~4x per view.
+const reportedPlacements = new Set<string>();
+
 const SignUpModal = lazy(() => import('./SignUpModal').then(m => ({ default: m.SignUpModal })));
 
 interface SaveProgressCTAProps {
@@ -35,7 +39,9 @@ export function SaveProgressCTA({
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!isAuthenticated) analytics.signUpPromptShown(placement);
+    if (isAuthenticated || reportedPlacements.has(placement)) return;
+    reportedPlacements.add(placement);
+    analytics.signUpPromptShown(placement);
   }, [isAuthenticated, placement]);
 
   if (isAuthenticated) return null;

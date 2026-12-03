@@ -380,6 +380,11 @@ function App() {
       const nextBattle = daily.getCurrentBattle();
       if (nextBattle && daily.state.currentIndex < daily.state.battles.length - 1) {
         actions.startBattleById(daily.state.battles[daily.state.currentIndex + 1].id);
+      } else {
+        // Last daily battle: clear the board. Otherwise the final battle's
+        // result (with its "Next Battle" button) stayed under the daily
+        // summary and led into endless random battles.
+        actions.resetGame();
       }
       return;
     }
@@ -393,6 +398,8 @@ function App() {
       const nextBattle = challenge.getCurrentBattle();
       if (nextBattle && challenge.state.currentIndex < challenge.state.battles.length - 1) {
         actions.startBattleById(challenge.state.battles[challenge.state.currentIndex + 1].id);
+      } else {
+        actions.resetGame(); // last battle: same reason as the daily branch above
       }
       return;
     }
@@ -415,8 +422,8 @@ function App() {
       onLogoClick={actions.resetGame}
     >
       <SEOHead
-        title="BattleGuess: Guess the Battle – Free Military History Quiz Game"
-        description={`Can you name the battle from the picture? A free war guesser: ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, a guess-the-year mode and a daily challenge.`}
+        title="BattleGuess: Battle & War Guesser – Guess the Battle"
+        description={`A free battle and war guesser: see the picture, name the battle. ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, plus a guess-the-year mode and a daily challenge.`}
         canonical="https://battleguess.app"
         path="/"
         pageName="BattleGuess: Guess the Battle"
