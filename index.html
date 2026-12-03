@@ -69,7 +69,7 @@
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Analytics: loaded after first paint by /ga-gate.js so it doesn't compete with the app for bandwidth/CPU -->
-    <script src="/ga-gate.js" defer></script>
+    <!-- Analytics: /ga.js is rewritten by vercel.json to /ga-gate.js, or to the no-op /ga-off.js for Singapore IPs; loaded after first paint so it doesn't compete with the app for bandwidth/CPU -->
+    <script src="/ga.js" defer></script>
   </body>
 </html>

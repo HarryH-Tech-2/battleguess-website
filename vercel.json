@@ -2,6 +2,12 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/ga.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-cache" }
+      ]
+    },
+    {
       "source": "/api/(.*)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
@@ -96,6 +102,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/ga.js", "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "SG" }], "destination": "/ga-off.js" },
+    { "source": "/ga.js", "destination": "/ga-gate.js" },
     { "source": "/battles/:path*", "destination": "/spa-shell.html" },
     { "source": "/collections/:path*", "destination": "/spa-shell.html" },
     { "source": "/modes/:path*", "destination": "/spa-shell.html" },
