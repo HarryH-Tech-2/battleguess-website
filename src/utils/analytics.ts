@@ -55,4 +55,15 @@ export const analytics = {
   signUpPromptClick(placement: string) {
     event('sign_up_prompt_click', { placement });
   },
+  // A /s/ challenge link handed out from an end screen.
+  challengeLinkShared(source: string, method: 'native' | 'copy') {
+    event('challenge_link_shared', { placement: source, method });
+  },
+  // Someone arrived through a shared /s/ link.
+  sharedLinkOpened(kind: string) {
+    event('shared_link_opened', { game_mode: kind });
+  },
+  dailyReminderAdded() {
+    event('daily_reminder_added');
+  },
 };

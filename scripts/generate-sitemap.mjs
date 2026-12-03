@@ -47,7 +47,7 @@ const LANGUAGES = ['en'];
 
 // Game mode slugs (from gameModeData.ts)
 const modeSlugs = [
-  'daily', 'classic', 'reverse-year', 'campaign', 'challenge'
+  'daily', 'classic', 'reverse-year', 'campaign', 'challenge', 'map'
 ];
 
 // Collection slugs, read straight from battleCollections.ts so new

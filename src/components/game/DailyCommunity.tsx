@@ -67,9 +67,10 @@ export function NextDailyCountdown({ className = '' }: { className?: string }) {
 interface CommunityStatsProps {
   community: DailyCommunityData | null | undefined;
   loading: boolean;
+  onRetry?: () => void;
 }
 
-export function CommunityStats({ community, loading }: CommunityStatsProps) {
+export function CommunityStats({ community, loading, onRetry }: CommunityStatsProps) {
   if (loading && !community) {
     return (
       <div className="rounded-xl bg-primary-50 border border-primary-100 px-4 py-3 text-sm text-primary-600 animate-pulse">
@@ -79,8 +80,17 @@ export function CommunityStats({ community, loading }: CommunityStatsProps) {
   }
   if (!community) {
     return (
-      <div className="rounded-xl bg-gray-50 border border-gray-200 px-4 py-3 text-sm text-gray-500">
-        Couldn&apos;t reach the leaderboard. Your result is saved on this device.
+      <div className="rounded-xl bg-gray-50 border border-gray-200 px-4 py-3 text-sm text-gray-500 flex items-center justify-between gap-3">
+        <span>Couldn&apos;t reach the leaderboard. Your result is saved on this device.</span>
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="shrink-0 rounded-lg bg-white border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+          >
+            Try again
+          </button>
+        )}
       </div>
     );
   }

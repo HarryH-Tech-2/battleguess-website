@@ -11,6 +11,9 @@ import {
   ShareResultButton,
   StreakChip,
 } from './DailyCommunity';
+import { ChallengeFriendButton } from './ChallengeFriendButton';
+import { TomorrowTeaser } from './TomorrowTeaser';
+import { playableShareUrl } from '../../utils/shareLink';
 import type { DailyCommunity } from '../../services/dailyApi';
 import { buildDailyShareText, marksToEmoji, type RoundMark } from '../../utils/daily';
 
@@ -30,6 +33,13 @@ export interface DailySummaryProps {
   isAuthenticated: boolean;
   /** True right after finishing: confetti, animated grid, "+1" on the streak. */
   justFinished: boolean;
+  /** Today's date key and battles, for the challenge link and tomorrow's teaser. */
+  todayKey: string;
+  battleIds: number[];
+  /** Name shown to friends on the challenge link. */
+  playerName: string;
+  /** Retry the leaderboard after a network failure. */
+  onRetryCommunity?: () => void;
 }
 
 export function DailySummary({
@@ -43,7 +53,15 @@ export function DailySummary({
   communityLoading,
   isAuthenticated,
   justFinished,
+  todayKey,
+  battleIds,
+  playerName,
+  onRetryCommunity,
 }: DailySummaryProps) {
+  const challengeUrl = playableShareUrl({
+    t: 'daily', b: battleIds, s: score, c: correctGuesses, n: playerName, k: dayNumber,
+    m: marks.map(m => (m === 'W' ? 'g' : m === 'H' ? 'y' : 'r')).join(''),
+  });
   const accuracy = totalBattles > 0 ? Math.round((correctGuesses / totalBattles) * 100) : 0;
   const shareText = buildDailyShareText({
     dayNumber,
@@ -53,6 +71,7 @@ export function DailySummary({
     marks,
     streak,
     beatPercent: community?.beatPercent ?? null,
+    url: challengeUrl,
   });
 
   return (
@@ -91,7 +110,15 @@ export function DailySummary({
         </div>
       </div>
 
-      <CommunityStats community={community} loading={communityLoading} />
+      <CommunityStats community={community} loading={communityLoading} onRetry={onRetryCommunity} />
+
+      <ChallengeFriendButton
+        url={challengeUrl}
+        text={`I got ${correctGuesses}/${totalBattles} on BattleGuess Daily #${dayNumber}. Can you beat me?`}
+        source={justFinished ? 'daily_result' : 'daily_done'}
+        label={correctGuesses > 0 ? `Challenge a friend to beat ${correctGuesses}/${totalBattles}` : 'Challenge a friend to today’s daily'}
+        sublabel="Sends a link with your score card"
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <ShareResultButton text={shareText} />
@@ -121,6 +148,8 @@ export function DailySummary({
       )}
 
       <Leaderboard community={community} isAuthenticated={isAuthenticated} />
+
+      <TomorrowTeaser todayKey={todayKey} />
 
       <NextDailyCountdown className="text-center" />
     </motion.div>

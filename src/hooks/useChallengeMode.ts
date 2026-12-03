@@ -21,6 +21,13 @@ interface ChallengeState {
   playedBattleIds: number[];
 }
 
+/** On the live site the /s/ link, which unfurls into a score card in chat apps. */
+function challengeLink(challengeId: string): string {
+  return window.location.hostname === 'battleguess.app'
+    ? `https://battleguess.app/s/${challengeId}`
+    : `${window.location.origin}/?challenge=${challengeId}`;
+}
+
 export function useChallengeMode() {
   const [state, setState] = useState<ChallengeState>({
     phase: 'idle',
@@ -96,7 +103,7 @@ export function useChallengeMode() {
     if (battleIds.length === 0) return;
 
     const challengeId = createChallenge(battleIds, score, correctGuesses, difficulty, civilization);
-    const url = `${window.location.origin}/?challenge=${challengeId}`;
+    const url = challengeLink(challengeId);
     setState(prev => ({ ...prev, phase: 'share', challengeUrl: url, score, correctGuesses }));
   }, [state.playedBattleIds]);
 
@@ -125,7 +132,7 @@ export function useChallengeMode() {
     civilization: string
   ): string | null => {
     const challengeId = createChallenge(battleIds, score, correctGuesses, difficulty, civilization);
-    const url = `${window.location.origin}/?challenge=${challengeId}`;
+    const url = challengeLink(challengeId);
     setState(prev => ({ ...prev, challengeUrl: url }));
     return url;
   }, []);

@@ -24,9 +24,19 @@ export interface BattleRoundResult {
   correct: boolean;
   hintsUsed: number;
   difficulty: Difficulty;
+  /** This round replayed a battle the player had missed before. */
+  rematch?: boolean;
 }
 
-export type GameMode = 'classic' | 'reverse-year' | 'campaign' | 'daily' | 'challenge';
+export type GameMode = 'classic' | 'reverse-year' | 'campaign' | 'daily' | 'challenge' | 'map';
+
+/** The player's pin in map mode and how far it landed from the battle. */
+export interface MapGuess {
+  lat: number;
+  lng: number;
+  km: number;
+  points: number;
+}
 
 export interface Battle {
   id: number;
@@ -58,6 +68,10 @@ export interface GameState {
   selectedDifficulty: Difficulty | 'all';
   gameMode: GameMode;
   battleResults: BattleRoundResult[];
+  /** True when the current battle is one the player missed before. */
+  isRematch: boolean;
+  /** Map mode: the last pin dropped, filled in when the round ends. */
+  mapGuess: MapGuess | null;
 }
 
 export interface GameStats {
@@ -69,7 +83,8 @@ export interface GameStats {
 
 export type GameAction =
   | { type: 'START_GAME' }
-  | { type: 'SET_BATTLE'; payload: Battle }
+  | { type: 'SET_BATTLE'; payload: Battle; rematch?: boolean }
+  | { type: 'MAP_GUESS'; payload: MapGuess; won: boolean }
   | { type: 'SET_IMAGE'; payload: string }
   | { type: 'SET_IMAGE_LOADING'; payload: boolean }
   | { type: 'SUBMIT_GUESS'; payload: string }

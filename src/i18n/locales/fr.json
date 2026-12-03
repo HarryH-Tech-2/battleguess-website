@@ -356,6 +356,15 @@
       "longDesc": "Jouez une série de batailles, puis partagez un lien. Votre ami joue les mêmes batailles et tente de battre votre score !",
       "rules": "En mode Défi, vous jouez une série de batailles et votre score est enregistré. Une fois terminé, vous recevez un lien unique à partager. Quand quelqu'un ouvre ce lien, il joue exactement les mêmes batailles dans le même ordre et dans les mêmes conditions. Les deux scores sont ensuite comparés pour voir qui a fait mieux. Les indices, le système de points et la difficulté fonctionnent comme en mode Classique. Chaque lien de défi peut être partagé avec plusieurs personnes, créant ainsi une mini-compétition entre amis.",
       "strategy": "Lorsque vous créez un défi, jouez avec soin et visez votre meilleur score possible — votre score est la référence que vos amis essaieront de battre. Évitez d'utiliser les indices si vous le pouvez pour que votre score soit plus difficile à dépasser. Lorsque vous recevez un défi, traitez-le mentalement comme une session en mode Chronométré même s'il n'y a pas de minuteur, car la concentration et la précision détermineront le gagnant. Après avoir comparé les scores, discutez des batailles qui vous ont posé problème — c'est un excellent moyen d'apprendre ensemble. Partagez les défis sur les réseaux sociaux ou dans les conversations de groupe pour obtenir le plus de participants et les résultats les plus compétitifs."
+    },
+    "map": {
+      "label": "Carte",
+      "shortDesc": "Placez la bataille sur la carte",
+      "longDesc": "Découvrez une bataille célèbre et placez une épingle là où elle a eu lieu. Plus vous êtes proche, plus vous marquez de points.",
+      "rules": "En mode Carte, vous voyez l'image, le nom et l'année d'une bataille, puis vous placez une épingle sur une carte du monde à l'endroit où elle s'est déroulée selon vous. Faites glisser la carte pour vous déplacer et zoomez avec les boutons, la molette ou en pinçant. Une fois votre choix validé, le lieu réel apparaît, relié à votre épingle. Chaque manche rapporte jusqu'à 500 points : le maximum à moins de 25 km, puis moins de points à mesure que la distance augmente. Une épingle à moins de 500 km compte comme une victoire et prolonge votre série. Une partie compte 10 batailles.",
+      "strategy": "Cherchez d'abord des indices dans le nom : beaucoup de batailles portent le nom d'une ville ou d'un fleuve, et l'année indique quels empires s'affrontaient. Zoomez avant de placer l'épingle, car quelques centaines de kilomètres font la différence. En cas de doute, placez l'épingle entre les hypothèses possibles. Les batailles navales se sont souvent déroulées au large d'une côte.",
+      "seoTitle": "Carte des batailles – Placez les grandes batailles | BattleGuess",
+      "seoDescription": "Un jeu de géographie militaire gratuit : découvrez une bataille célèbre, placez une épingle là où elle a eu lieu et marquez des points selon la distance."
     }
   }
 }

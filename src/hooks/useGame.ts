@@ -1,12 +1,25 @@
 import { useReducer, useCallback, useEffect } from 'react';
-import type { GameState, GameAction, CivilizationId, Difficulty, GameMode, BattleRoundResult } from '../types';
+import type { GameState, GameAction, CivilizationId, Difficulty, GameMode, BattleRoundResult, Battle } from '../types';
 import { getRandomBattle, getBattlesByCivilization, getBattleById } from '../data/battles/index';
+import { battleCoordinates } from '../data/battleCoordinates';
+import { distanceKm, mapPoints, MAP_WIN_KM } from '../utils/geo';
+import { addMissed, pickRematch, removeMissed } from '../utils/rematch';
 import { checkAnswer, checkYearAnswer } from '../utils/stringMatch';
 import { calculateScore } from '../utils/scoring';
 import { pickRampedBattle } from '../utils/difficultyRamp';
 import { useLocalStorage } from './useLocalStorage';
 
-const ROUNDS_PER_GAME = 10;
+/** Battles in one classic/map/year run, won or lost. */
+export const ROUNDS_PER_GAME = 10;
+
+/** Modes whose misses feed the rematch list (map and year modes test other skills). */
+const TRACKS_MISSES: GameMode[] = ['classic', 'daily', 'challenge', 'campaign'];
+
+/** The battle pool for a mode: map mode only uses battles with known coordinates. */
+function poolFor(mode: GameMode, civ: CivilizationId | 'all', difficulty: Difficulty | 'all'): Battle[] {
+  const pool = getBattlesByCivilization(civ, difficulty);
+  return mode === 'map' ? pool.filter(b => battleCoordinates[b.id]) : pool;
+}
 
 const initialState: GameState = {
   currentBattle: null,
@@ -25,6 +38,8 @@ const initialState: GameState = {
   selectedDifficulty: 'all',
   gameMode: 'classic',
   battleResults: [],
+  isRematch: false,
+  mapGuess: null,
 };
 
 function gameReducer(state: GameState, action: GameAction): GameState {
@@ -45,6 +60,8 @@ function gameReducer(state: GameState, action: GameAction): GameState {
         gameStatus: 'playing',
         isImageLoading: true,
         imageUrl: null,
+        isRematch: action.rematch ?? false,
+        mapGuess: null,
       };
     case 'SET_IMAGE':
       return {
@@ -69,6 +86,20 @@ function gameReducer(state: GameState, action: GameAction): GameState {
         bestStreak: Math.max(newStreak, state.bestStreak),
         score: state.score + scoreIncrease,
         correctGuesses: state.correctGuesses + 1,
+        totalGuesses: state.totalGuesses + 1,
+      };
+    }
+    case 'MAP_GUESS': {
+      const won = action.won;
+      const newStreak = won ? state.streak + 1 : 0;
+      return {
+        ...state,
+        gameStatus: won ? 'won' : 'lost',
+        mapGuess: action.payload,
+        streak: newStreak,
+        bestStreak: Math.max(newStreak, state.bestStreak),
+        score: state.score + action.payload.points,
+        correctGuesses: state.correctGuesses + (won ? 1 : 0),
         totalGuesses: state.totalGuesses + 1,
       };
     }
@@ -151,6 +182,10 @@ export function useGame() {
     totalCorrect: 0,
   });
   const [playedBattles, setPlayedBattles] = useLocalStorage<number[]>('battleguess-played', []);
+  const [missedBattles, setMissedBattles] = useLocalStorage<number[]>('battleguess-missed', []);
+  const rematchesThisRun = state.battleResults.length > 0
+    ? state.battleResults.filter(r => r.rematch).length
+    : 0;
 
   // Sync best streak with localStorage
   useEffect(() => {
@@ -162,12 +197,12 @@ export function useGame() {
   const startGame = useCallback(() => {
     dispatch({ type: 'START_GAME' });
     setPlayedBattles([]);
-    const pool = getBattlesByCivilization(state.selectedCivilization, state.selectedDifficulty);
+    const pool = poolFor(state.gameMode, state.selectedCivilization, state.selectedDifficulty);
     const battle = pickRampedBattle(pool, [], 0, state.selectedDifficulty)
       ?? getRandomBattle([], state.selectedCivilization, state.selectedDifficulty);
     setPlayedBattles([battle.id]);
     dispatch({ type: 'SET_BATTLE', payload: battle });
-  }, [setPlayedBattles, state.selectedCivilization, state.selectedDifficulty]);
+  }, [setPlayedBattles, state.gameMode, state.selectedCivilization, state.selectedDifficulty]);
 
   const startBattleById = useCallback((battleId: number) => {
     const battle = getBattleById(battleId);
@@ -195,6 +230,7 @@ export function useGame() {
 
     if (isCorrect) {
       dispatch({ type: 'CORRECT_ANSWER' });
+      setMissedBattles(prev => removeMissed(prev, state.currentBattle!.id));
       setSavedStats(prev => ({
         ...prev,
         totalGames: prev.totalGames + 1,
@@ -205,7 +241,22 @@ export function useGame() {
       dispatch({ type: 'WRONG_ANSWER' });
       return false;
     }
-  }, [state.currentBattle, state.gameStatus, state.gameMode, setSavedStats]);
+  }, [state.currentBattle, state.gameStatus, state.gameMode, setSavedStats, setMissedBattles]);
+
+  /** Map mode: drop a pin. Scores by distance and ends the round. */
+  const submitMapGuess = useCallback((lat: number, lng: number) => {
+    if (!state.currentBattle || state.gameStatus !== 'playing') return;
+    const target = battleCoordinates[state.currentBattle.id];
+    if (!target) return;
+    const km = distanceKm(lat, lng, target.lat, target.lng);
+    const won = km <= MAP_WIN_KM;
+    dispatch({ type: 'MAP_GUESS', payload: { lat, lng, km, points: mapPoints(km) }, won });
+    setSavedStats(prev => ({
+      ...prev,
+      totalGames: prev.totalGames + 1,
+      totalCorrect: prev.totalCorrect + (won ? 1 : 0),
+    }));
+  }, [state.currentBattle, state.gameStatus, setSavedStats]);
 
   const revealHint = useCallback((hintIndex: number) => {
     dispatch({ type: 'REVEAL_HINT', payload: hintIndex });
@@ -213,30 +264,39 @@ export function useGame() {
 
   const giveUp = useCallback(() => {
     dispatch({ type: 'GIVE_UP' });
+    if (state.currentBattle && TRACKS_MISSES.includes(state.gameMode)) {
+      const id = state.currentBattle.id;
+      setMissedBattles(prev => addMissed(prev, id));
+    }
     setSavedStats(prev => ({
       ...prev,
       totalGames: prev.totalGames + 1,
     }));
-  }, [setSavedStats]);
+  }, [setSavedStats, setMissedBattles, state.currentBattle, state.gameMode]);
 
-  const nextBattle = useCallback(() => {
-    // Game completes only after the player has answered 10 battles correctly,
-    // regardless of how many they attempted or whether they changed civ/difficulty
-    // mid-run.
-    if (state.correctGuesses >= ROUNDS_PER_GAME) {
+  const nextBattle = useCallback((roundsPerGame: number = ROUNDS_PER_GAME) => {
+    // A run is a fixed number of battles, won or lost. It used to end only
+    // after 10 correct answers (about 20 battles at a typical hit rate), and
+    // few players ever reached the end screen.
+    const roundsPlayed = state.battleResults.length;
+    if (roundsPlayed >= roundsPerGame) {
       dispatch({ type: 'COMPLETE_GAME' });
       return;
     }
-    const pool = getBattlesByCivilization(state.selectedCivilization, state.selectedDifficulty);
-    const battle = pickRampedBattle(pool, playedBattles, state.correctGuesses, state.selectedDifficulty);
+    const pool = poolFor(state.gameMode, state.selectedCivilization, state.selectedDifficulty);
+    const rematchId = state.gameMode === 'classic'
+      ? pickRematch(missedBattles, playedBattles, new Set(pool.map(b => b.id)), roundsPlayed, rematchesThisRun)
+      : undefined;
+    const rematch = rematchId !== undefined ? getBattleById(rematchId) : undefined;
+    const battle = rematch ?? pickRampedBattle(pool, playedBattles, state.correctGuesses, state.selectedDifficulty);
     if (!battle) {
       dispatch({ type: 'COMPLETE_GAME' });
       return;
     }
     dispatch({ type: 'NEXT_BATTLE' });
     setPlayedBattles(prev => [...prev, battle.id]);
-    dispatch({ type: 'SET_BATTLE', payload: battle });
-  }, [playedBattles, setPlayedBattles, state.selectedCivilization, state.selectedDifficulty, state.correctGuesses]);
+    dispatch({ type: 'SET_BATTLE', payload: battle, rematch: Boolean(rematch) });
+  }, [playedBattles, setPlayedBattles, missedBattles, rematchesThisRun, state.gameMode, state.battleResults.length, state.selectedCivilization, state.selectedDifficulty, state.correctGuesses]);
 
   // Battle-option changes (civilization, difficulty) carry the player's
   // correct-answer progress forward — the run only ends after 10 correct.
@@ -283,6 +343,7 @@ export function useGame() {
       startGame,
       startBattleById,
       submitGuess,
+      submitMapGuess,
       revealHint,
       giveUp,
       nextBattle,

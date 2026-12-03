@@ -106,7 +106,7 @@ export function ShareModal({ isOpen, data, onClose }: ShareModalProps) {
   // Build a one-sentence caption with the user's result + site link.
   function buildCaption(): string {
     if (!data) return 'I just played BattleGuess — can you beat my score? https://battleguess.app';
-    return `I scored ${data.score.toLocaleString()} points and ranked ${data.rank} on BattleGuess — can you beat me? https://battleguess.app`;
+    return `I scored ${data.score.toLocaleString()} points and ranked ${data.rank} on BattleGuess. Can you beat me? ${data.link ?? 'https://battleguess.app'}`;
   }
 
   // Share to a specific platform with the image + a one-sentence caption.

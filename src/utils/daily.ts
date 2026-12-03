@@ -138,6 +138,8 @@ export interface DailyShareInput {
   marks: readonly RoundMark[];
   streak: number;
   beatPercent: number | null;
+  /** Link to put at the end; defaults to the daily page. */
+  url?: string;
 }
 
 /** Wordle-style text block for the clipboard / native share sheet. */
@@ -150,7 +152,7 @@ export function buildDailyShareText(input: DailyShareInput): string {
   if (input.streak > 1) extras.push(`🔥 ${input.streak}-day streak`);
   if (input.beatPercent !== null && input.beatPercent > 0) extras.push(`Beat ${input.beatPercent}% of players`);
   if (extras.length > 0) lines.push(extras.join(' · '));
-  lines.push(DAILY_SHARE_URL);
+  lines.push(input.url ?? DAILY_SHARE_URL);
   return lines.join('\n');
 }
 

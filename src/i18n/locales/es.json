@@ -356,6 +356,15 @@
       "longDesc": "¡Juega una serie de batallas, luego comparte un enlace. Tu amigo juega las mismas batallas e intenta superar tu puntuación!",
       "rules": "En el modo Desafío juegas una serie de batallas y tu puntuación queda registrada. Al terminar, recibes un enlace único para compartir. Cuando alguien abre ese enlace, juega exactamente las mismas batallas en el mismo orden y bajo las mismas condiciones. Luego se comparan ambas puntuaciones para que puedas ver quién lo hizo mejor. Las pistas, la puntuación y la dificultad funcionan igual que en el modo Clásico. Cada enlace de desafío se puede compartir con varias personas, creando una mini-competencia entre amigos.",
       "strategy": "Al crear un desafío, juega con cuidado y apunta a tu puntuación más alta posible; tu puntuación es el punto de referencia que tus amigos intentarán superar. Evita usar pistas si puedes para que tu puntuación sea más difícil de superar. Al recibir un desafío, trátalo mentalmente como una sesión contrarreloj aunque no haya temporizador, porque la concentración y la precisión determinarán quién gana. Después de comparar puntuaciones, comenten las batallas en las que cada uno tuvo dificultades; es una excelente manera de aprender juntos. Comparte desafíos en redes sociales o en grupos para conseguir más participantes y resultados más competitivos."
+    },
+    "map": {
+      "label": "Mapa",
+      "shortDesc": "Sitúa la batalla en el mapa",
+      "longDesc": "Mira una batalla famosa y coloca un pin donde se libró. Cuanto más cerca, más puntos.",
+      "rules": "En el modo Mapa ves la imagen, el nombre y el año de una batalla, y colocas un pin en un mapa del mundo donde crees que se libró. Arrastra el mapa para moverte y amplía con los botones, la rueda del ratón o pellizcando. Al confirmar tu respuesta se revela la ubicación real, unida a tu pin. Cada ronda da hasta 500 puntos: la puntuación máxima a menos de 25 km y menos puntos cuanto más lejos. Un pin a menos de 500 km cuenta como victoria y mantiene tu racha. Una partida tiene 10 batallas.",
+      "strategy": "Busca primero pistas en el nombre: muchas batallas llevan el nombre de una ciudad o un río, y el año indica qué imperios luchaban. Amplía antes de colocar el pin, porque unos cientos de kilómetros marcan la diferencia. Si dudas, coloca el pin entre las opciones posibles. Las batallas navales solían librarse frente a una costa.",
+      "seoTitle": "Mapa de batallas – Sitúa batallas famosas | BattleGuess",
+      "seoDescription": "Un juego gratuito de geografía militar: mira una batalla famosa, coloca un pin donde se libró y suma puntos según la distancia."
     }
   }
 }

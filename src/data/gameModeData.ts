@@ -12,6 +12,7 @@ export const gameModeData: GameModeInfo[] = [
   { id: 'reverse-year', slug: 'reverse-year', icon: '\u{1F4C5}' },
   { id: 'campaign', slug: 'campaign', icon: '\u{1F5FA}\uFE0F' },
   { id: 'challenge', slug: 'challenge', icon: '\u2694\uFE0F' },
+  { id: 'map', slug: 'map', icon: '\u{1F4CD}' },
 ];
 
 export function getGameModeBySlug(slug: string): GameModeInfo | undefined {

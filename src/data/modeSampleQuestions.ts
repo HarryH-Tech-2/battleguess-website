@@ -19,12 +19,16 @@ const SAMPLE_BATTLES: Record<string, number[]> = {
   challenge: [14, 3, 8],
   campaign: [10, 28, 59],
   'reverse-year': [3, 7, 197],
+  map: [1, 12, 26],
 };
 
 export function getModeSampleQuestions(slug: string): SampleQuestion[] {
   return (SAMPLE_BATTLES[slug] ?? []).flatMap(id => {
     const b = getBattleById(id);
     if (!b) return [];
+    if (slug === 'map') {
+      return [{ question: `Where was the ${b.name.replace(/^the /i, '')} (${b.year >= 1000 ? b.year : formatYear(b.year)}) fought? Drop your pin.`, answer: `In present-day ${b.location}.`, battleId: id }];
+    }
     if (slug === 'reverse-year') {
       return [{ question: `In what year was the ${b.name.replace(/^the /i, '')} fought?`, answer: `${withArticle(b.name).replace(/^t/, 'T')} was fought in ${b.year >= 1000 ? b.year : formatYear(b.year)}.`, battleId: id }];
     }

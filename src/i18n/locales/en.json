@@ -12,7 +12,7 @@
   },
   "promo": {
     "historyDateGuesserLine1": "Love history? Try History Quiz: Guess the Date",
-    "historyDateGuesserLine2": "on Google Play \u2192"
+    "historyDateGuesserLine2": "on Google Play →"
   },
   "game": {
     "startGame": "Start Game",
@@ -134,7 +134,7 @@
   "footerTeasers": {
     "0": "Did you know? The marathon race is based on a legendary run from Marathon to Athens.",
     "1": "The word \"Armageddon\" comes from the ancient battlefield of Megiddo.",
-    "2": "Kamikaze means \"divine wind\" \u2014 named after typhoons that sank Mongol fleets.",
+    "2": "Kamikaze means \"divine wind\" — named after typhoons that sank Mongol fleets.",
     "3": "The first peace treaty in history was signed after the Battle of Kadesh.",
     "4": "Tanks were first deployed at the Battle of the Somme in 1916.",
     "5": "Paris taxi drivers ferried troops to the Battle of the Marne in 1914.",
@@ -270,7 +270,7 @@
     },
     "2": {
       "question": "Is BattleGuess free to play?",
-      "answer": "Yes, BattleGuess is completely free to play. No account or download is required \u2014 just visit battleguess.app and start playing in your browser on any device."
+      "answer": "Yes, BattleGuess is completely free to play. No account or download is required — just visit battleguess.app and start playing in your browser on any device."
     },
     "3": {
       "question": "What historical periods does BattleGuess cover?",
@@ -286,7 +286,7 @@
     },
     "6": {
       "question": "What are hints and how do I use them?",
-      "answer": "Each battle round gives you access to 4 hints that can help you identify the battle. To reveal a hint, click the General mascot on the right side of the screen. Each hint costs 25 points from your potential score for that round. Hints are progressive \u2014 the first hint is a general clue, while later hints become increasingly specific. Using hints strategically can help you answer correctly rather than guessing blindly and earning zero points."
+      "answer": "Each battle round gives you access to 4 hints that can help you identify the battle. To reveal a hint, click the General mascot on the right side of the screen. Each hint costs 25 points from your potential score for that round. Hints are progressive — the first hint is a general clue, while later hints become increasingly specific. Using hints strategically can help you answer correctly rather than guessing blindly and earning zero points."
     },
     "7": {
       "question": "Do I need an account to play?",
@@ -298,7 +298,7 @@
     },
     "9": {
       "question": "Can I play on my phone?",
-      "answer": "Yes, BattleGuess is fully responsive and works on all modern devices including smartphones, tablets, and desktop computers. The interface adapts to your screen size automatically, so you get the same great experience whether you are playing on a large monitor or a mobile phone. No app download is needed \u2014 just open battleguess.app in your mobile browser."
+      "answer": "Yes, BattleGuess is fully responsive and works on all modern devices including smartphones, tablets, and desktop computers. The interface adapts to your screen size automatically, so you get the same great experience whether you are playing on a large monitor or a mobile phone. No app download is needed — just open battleguess.app in your mobile browser."
     },
     "10": {
       "question": "Does BattleGuess work offline?",
@@ -310,7 +310,7 @@
     },
     "12": {
       "question": "How accurate is the historical information?",
-      "answer": "The historical information in BattleGuess is well-researched and designed to be educational. Battle descriptions, dates, locations, and key facts have been verified against reputable historical sources. While the images are artistic interpretations rather than exact recreations, the factual content \u2014 including battle names, years, belligerents, and outcomes \u2014 is accurate and intended to help players learn real military history as they play."
+      "answer": "The historical information in BattleGuess is well-researched and designed to be educational. Battle descriptions, dates, locations, and key facts have been verified against reputable historical sources. While the images are artistic interpretations rather than exact recreations, the factual content — including battle names, years, belligerents, and outcomes — is accurate and intended to help players learn real military history as they play."
     },
     "13": {
       "question": "Will more battles be added?",
@@ -328,7 +328,7 @@
       "longDesc": "Everyone gets the same 5 battles each day. Finish it to grow your day streak, see what share of players you beat, and climb the daily leaderboard.",
       "rules": "Each day a fresh set of 5 battles is selected and shared globally among all players: two easy, two medium and one hard, played easiest first. You get one attempt per day, so every guess matters. Your total score across all 5 battles is compared with everyone else who played, and signed-in players are ranked on the daily leaderboard. A new challenge unlocks at midnight in your local time. Finishing on consecutive days builds a streak; create a free account to keep the streak across devices. Hints are available but cost points just like in Classic mode. You cannot replay the daily challenge once you have completed it, so take your time and think carefully.",
       "strategy": "Since you only get one shot per day, avoid rushing. Study each image thoroughly before committing to an answer. Save your hints for battles you genuinely cannot identify rather than burning them early. Pay close attention to visual cues like terrain, uniforms, and weapon types to narrow down the era before guessing. Check the daily leaderboard afterward to see how you compare and learn from battles you missed.",
-      "seoTitle": "Daily Battle Quiz \u2013 5 New Battles Every Day | BattleGuess",
+      "seoTitle": "Daily Battle Quiz – 5 New Battles Every Day | BattleGuess",
       "seoDescription": "Play today's daily military history quiz: the same 5 historical battles for everyone, one attempt, a global leaderboard. Free, no download."
     },
     "classic": {
@@ -336,26 +336,26 @@
       "shortDesc": "Guess the battle from the image",
       "longDesc": "See an image of a famous battle and try to guess which one it is. Use hints if you get stuck!",
       "rules": "You are presented with an image depicting a historical battle. Your goal is to type the name of the battle correctly. You have access to 4 hints per round, each costing 25 points. Points are awarded based on the difficulty of the battle: easy, medium, and hard battles have increasing base point values. Correct answers build your streak, which awards bonus points for consecutive correct guesses.",
-      "strategy": "Start by examining the image for era-specific details such as armor styles, weapons, and landscape. Ancient battles often feature shields, spears, and Mediterranean terrain, while World War battles show trenches, tanks, or modern uniforms. If the image shows naval combat, narrow your options to famous sea battles. Use hints selectively \u2014 the first hint is usually a broad era clue that can save you from a wrong guess. Building and maintaining a streak is one of the best ways to maximize your overall score.",
-      "seoTitle": "Classic Mode \u2013 Guess the Battle From the Picture | BattleGuess",
+      "strategy": "Start by examining the image for era-specific details such as armor styles, weapons, and landscape. Ancient battles often feature shields, spears, and Mediterranean terrain, while World War battles show trenches, tanks, or modern uniforms. If the image shows naval combat, narrow your options to famous sea battles. Use hints selectively — the first hint is usually a broad era clue that can save you from a wrong guess. Building and maintaining a streak is one of the best ways to maximize your overall score.",
+      "seoTitle": "Classic Mode – Guess the Battle From the Picture | BattleGuess",
       "seoDescription": "Guess the historical battle from an image, with 4 hints per round. {{battles}} battles from ancient Egypt to WWII. Pick an era and difficulty and play free."
     },
     "reverse-year": {
       "label": "Year",
       "shortDesc": "Guess when it happened",
-      "longDesc": "You'll be given a battle name \u2014 guess the year it took place. Within 10 years counts as correct.",
-      "rules": "In Year mode you are told the name of a battle and must guess the year it occurred. Your answer is considered correct if it falls within 10 years of the actual date. The closer your guess is to the exact year, the more points you earn. Battles span from ancient history (BCE dates) through the 20th century. No image is shown \u2014 this mode tests your pure chronological knowledge of military history.",
+      "longDesc": "You'll be given a battle name — guess the year it took place. Within 10 years counts as correct.",
+      "rules": "In Year mode you are told the name of a battle and must guess the year it occurred. Your answer is considered correct if it falls within 10 years of the actual date. The closer your guess is to the exact year, the more points you earn. Battles span from ancient history (BCE dates) through the 20th century. No image is shown — this mode tests your pure chronological knowledge of military history.",
       "strategy": "Anchor your knowledge around major historical milestones. For example, the fall of Rome was 476 CE, the Norman Conquest was 1066, and World War I started in 1914. Use these anchors to estimate dates for less familiar battles. Learn the rough century for each major civilization and era in BattleGuess, and you will be within range for most battles. Remember that BCE dates count backward, so the Battle of Thermopylae (480 BCE) is earlier than the Battle of Actium (31 BCE). Even an educated guess within 10 years earns points, so never leave a round blank.",
-      "seoTitle": "Guess the Year of a Famous Battle \u2013 Dates Quiz | BattleGuess",
+      "seoTitle": "Guess the Year of a Famous Battle – Dates Quiz | BattleGuess",
       "seoDescription": "A history dates quiz with a twist: you get the battle name, you guess the year. Within 10 years counts. Test your military history timeline for free."
     },
     "campaign": {
       "label": "Campaign",
       "shortDesc": "Play through history",
-      "longDesc": "Follow a narrative through historical campaigns like Rise of Rome or Napoleon\u2019s Gambit.",
+      "longDesc": "Follow a narrative through historical campaigns like Rise of Rome or Napoleon’s Gambit.",
       "rules": "Campaign mode features themed narrative campaigns, each consisting of a series of progressive missions centered around a specific historical period or commander. Missions increase in difficulty as you advance through the campaign. You must complete each mission to unlock the next one. Each campaign tells a story, providing historical context between battles. Your performance across all missions contributes to a campaign score, and completing an entire campaign unlocks achievements.",
-      "strategy": "Read the narrative text between missions carefully \u2014 it often contains clues about the next battle you will face. Since campaigns are themed around specific eras or commanders, studying that period before starting will give you a significant advantage. Early missions in each campaign tend to be easier, so use them to build momentum and a strong streak before the difficulty ramps up. If you struggle with a mission, take note of the battle and study it before retrying. Campaign mode is one of the best ways to systematically learn a specific slice of military history.",
-      "seoTitle": "Campaign Mode \u2013 Play Through History Era by Era | BattleGuess",
+      "strategy": "Read the narrative text between missions carefully — it often contains clues about the next battle you will face. Since campaigns are themed around specific eras or commanders, studying that period before starting will give you a significant advantage. Early missions in each campaign tend to be easier, so use them to build momentum and a strong streak before the difficulty ramps up. If you struggle with a mission, take note of the battle and study it before retrying. Campaign mode is one of the best ways to systematically learn a specific slice of military history.",
+      "seoTitle": "Campaign Mode – Play Through History Era by Era | BattleGuess",
       "seoDescription": "Follow narrative campaigns like Rise of Rome and Napoleon's Gambit, identifying each battle in order. A story-driven military history quiz, free to play."
     },
     "challenge": {
@@ -363,9 +363,18 @@
       "shortDesc": "Challenge a friend",
       "longDesc": "Play a set of battles, then share a link. Your friend plays the same battles and tries to beat your score!",
       "rules": "In Challenge mode you play through a set of battles and your score is recorded. After finishing, you receive a unique shareable link. When someone opens that link, they play the exact same battles in the same order under the same conditions. Both scores are then compared so you can see who performed better. Hints, scoring, and difficulty all work the same as Classic mode. Each challenge link can be shared with multiple people, creating a mini-competition among friends.",
-      "strategy": "When creating a challenge, play carefully and aim for your highest possible score \u2014 your score is the benchmark your friends will try to beat. Avoid using hints if you can so your score is harder to top. When receiving a challenge, treat it like a Timed mode session mentally even though there is no timer, because focus and accuracy will determine who wins. After comparing scores, discuss the battles you each struggled with \u2014 it is a great way to learn together. Share challenges on social media or in group chats to get the most participants and the most competitive results.",
-      "seoTitle": "Challenge a Friend \u2013 Head-to-Head Battle Quiz | BattleGuess",
+      "strategy": "When creating a challenge, play carefully and aim for your highest possible score — your score is the benchmark your friends will try to beat. Avoid using hints if you can so your score is harder to top. When receiving a challenge, treat it like a Timed mode session mentally even though there is no timer, because focus and accuracy will determine who wins. After comparing scores, discuss the battles you each struggled with — it is a great way to learn together. Share challenges on social media or in group chats to get the most participants and the most competitive results.",
+      "seoTitle": "Challenge a Friend – Head-to-Head Battle Quiz | BattleGuess",
       "seoDescription": "Play a set of historical battles, then send a link: your friend gets the same battles and tries to beat your score. Free multiplayer history quiz."
+    },
+    "map": {
+      "label": "Map",
+      "shortDesc": "Pin the battle on the map",
+      "longDesc": "See a famous battle and drop a pin where it was fought. The closer your pin, the more points: a war guesser for geography fans.",
+      "rules": "In Map mode you are shown a battle's picture, name and year, and you place a pin on a world map where you think it was fought. You can drag the map to move around and zoom in with the buttons, your mouse wheel or a pinch. When you lock in your guess, the real location is revealed with a line to your pin. Each round scores up to 500 points: full marks within 25 km, then fewer points the further away you are. A pin within 500 km counts as a win and keeps your streak alive. A run is 10 battles, drawn from every era unless you pick one.",
+      "strategy": "Read the battle name for clues first: many battles are named after a town or river, and the year tells you which empires were fighting. Zoom in before you drop the pin, because a few hundred kilometres is the difference between a win and a miss. When you are unsure, place the pin between the likely options rather than on one edge, since the score falls off gradually with distance. Naval battles were usually fought just off a coast, so pin the sea next to the land you have in mind.",
+      "seoTitle": "War Map Guesser – Pin Famous Battles on the Map | BattleGuess",
+      "seoDescription": "A free war guesser for map fans: see a famous battle, drop a pin where it was fought, and score by distance. 10 battles a run, from ancient Egypt to WWII."
     }
   }
 }

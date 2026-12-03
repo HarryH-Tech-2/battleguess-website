@@ -10,6 +10,8 @@ export interface ShareCardData {
   totalBattles: number;
   battleResults: BattleRoundResult[];
   isDaily?: boolean;
+  /** Challenge link to share instead of the bare site address. */
+  link?: string;
 }
 
 export type ShareStatus = 'shared' | 'copied' | 'failed';
@@ -433,8 +435,8 @@ export function generateShareText(data: ShareCardData): string {
     lines.push('');
   }
 
-  lines.push('Can you beat me? Play the military history game:');
-  lines.push('https://battleguess.app');
+  lines.push(data.link ? 'Can you beat me? Same battles, your turn:' : 'Can you beat me? Play the military history game:');
+  lines.push(data.link ?? 'https://battleguess.app');
   lines.push('');
   lines.push('#BattleGuess #MilitaryHistory');
 
@@ -453,7 +455,7 @@ export async function shareResult(data: ShareCardData): Promise<ShareStatus> {
         await navigator.share({
           title: 'BattleGuess Score',
           text: shareText,
-          url: 'https://battleguess.app',
+          url: data.link ?? 'https://battleguess.app',
           files: [file],
         });
         return 'shared';

@@ -1,3 +1,4 @@
+import { decodeShare, encodeShare } from '../utils/shareLink';
 import type { Difficulty } from '../types';
 import { allBattles, getBattleById } from '../data/battles';
 
@@ -101,6 +102,11 @@ export interface Challenge {
   difficulty: string;
   civilization: string;
   createdAt: number;
+  /** What was shared: a classic run, a daily, a map run or a set challenge. */
+  kind?: 'run' | 'daily' | 'map' | 'challenge';
+  /** The sharer's result per battle: g / y / r. */
+  marks?: string;
+  dayNumber?: number;
 }
 
 export interface ChallengeAttempt {
@@ -116,30 +122,31 @@ export function createChallenge(
   creatorScore: number,
   creatorCorrect: number,
   difficulty: string,
-  civilization: string
+  civilization: string,
+  marks = ''
 ): string {
-  const data = { b: battleIds, s: creatorScore, c: creatorCorrect, d: difficulty, v: civilization, n: getPlayerName() };
-  return btoa(JSON.stringify(data));
+  return encodeShare({
+    t: 'challenge', b: battleIds, s: creatorScore, c: creatorCorrect,
+    d: difficulty, v: civilization, n: getPlayerName(), m: marks,
+  });
 }
 
 export function getChallenge(challengeId: string): Challenge | null {
-  try {
-    const decoded = JSON.parse(atob(challengeId));
-    if (decoded.b && Array.isArray(decoded.b)) {
-      return {
-        challengeId,
-        creatorId: 'offline',
-        creatorName: decoded.n || 'A Commander',
-        battleIds: decoded.b,
-        creatorScore: decoded.s || 0,
-        creatorCorrect: decoded.c || 0,
-        difficulty: decoded.d || 'all',
-        civilization: decoded.v || 'all',
-        createdAt: Date.now(),
-      };
-    }
-  } catch {
-    // Invalid challenge data
-  }
-  return null;
+  // Accepts /s/ share codes (base64url) and older ?challenge= links (base64).
+  const p = decodeShare(challengeId);
+  if (!p) return null;
+  return {
+    challengeId,
+    creatorId: 'offline',
+    creatorName: p.n,
+    battleIds: p.b,
+    creatorScore: p.s,
+    creatorCorrect: p.c,
+    difficulty: p.d || 'all',
+    civilization: p.v || 'all',
+    createdAt: Date.now(),
+    kind: p.t,
+    marks: p.m,
+    dayNumber: p.k,
+  };
 }

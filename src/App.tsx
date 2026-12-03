@@ -38,7 +38,10 @@ const ChallengeInvite = lazy(() => import('./components/game/ChallengeView').the
 const ChallengeProgress = lazy(() => import('./components/game/ChallengeView').then(m => ({ default: m.ChallengeProgress })));
 const ChallengeResult = lazy(() => import('./components/game/ChallengeView').then(m => ({ default: m.ChallengeResult })));
 const ChallengeShare = lazy(() => import('./components/game/ChallengeView').then(m => ({ default: m.ChallengeShare })));
-import { useGame } from './hooks/useGame';
+const MapGuessBoard = lazy(() => import('./components/game/MapGuessBoard').then(m => ({ default: m.MapGuessBoard })));
+import { useGame, ROUNDS_PER_GAME } from './hooks/useGame';
+import { battleCoordinates } from './data/battleCoordinates';
+import { marksFromResults, playableShareUrl, sharerName } from './utils/shareLink';
 import { useImageGeneration } from './hooks/useImageGeneration';
 import { getBattlesByCivilization } from './data/battles/index';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
@@ -81,7 +84,8 @@ function App() {
   const [showAchievements, setShowAchievements] = useState(false);
   const prevGameStatus = useRef(state.gameStatus);
   const prevRevealedHints = useRef(state.revealedHints.length);
-  const { isAuthenticated, token } = useAuth();
+  const { isAuthenticated, token, user } = useAuth();
+  const playerName = sharerName(user?.name);
   const [communityLoading, setCommunityLoading] = useState(false);
   // Which day's daily result has already been sent to the server this session.
   const submittedDayRef = useRef<string | null>(null);
@@ -89,12 +93,15 @@ function App() {
   const initialToken = useRef(token);
 
   const isReverseMode = state.gameMode === 'reverse-year';
+  const isMapMode = state.gameMode === 'map';
+  /** Battles in a challenge the player creates. */
+  const CHALLENGE_ROUNDS = 5;
 
   // Auto-select mode from URL query param (for "Play Now" links from content pages)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const modeParam = params.get('mode');
-    const validModes = ['classic', 'reverse-year', 'campaign', 'daily', 'challenge'];
+    const validModes = ['classic', 'reverse-year', 'campaign', 'daily', 'challenge', 'map'];
     if (modeParam && validModes.includes(modeParam)) {
       actions.setMode(modeParam as GameMode);
       const url = new URL(window.location.href);
@@ -202,6 +209,7 @@ function App() {
           correct: true,
           hintsUsed: state.hintsUsed,
           difficulty: state.currentBattle.difficulty,
+          rematch: state.isRematch,
         });
       }
     } else if (prev === 'playing' && curr === 'lost') {
@@ -228,6 +236,7 @@ function App() {
           correct: false,
           hintsUsed: state.hintsUsed,
           difficulty: state.currentBattle.difficulty,
+          rematch: state.isRematch,
         });
       }
     } else if (curr === 'completed') {
@@ -303,6 +312,46 @@ function App() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.gameMode, daily.state.phase, daily.isCompletedToday, daily.todayKey, token]);
+
+  // Opened a shared link (?challenge=...): show the invite. A daily shared on
+  // the same day opens today's daily instead, so the friend gets the real
+  // thing (and a streak) rather than a replay.
+  const handledShareLink = useRef(false);
+  useEffect(() => {
+    const c = challenge.state.challenge;
+    if (handledShareLink.current || challenge.state.phase !== 'viewing' || !c) return;
+    handledShareLink.current = true;
+    analytics.sharedLinkOpened(c.kind ?? 'challenge');
+    const url = new URL(window.location.href);
+    url.searchParams.delete('challenge');
+    window.history.replaceState({}, '', url.toString());
+    // Map runs aren't replayable as a challenge (yet): send them to map mode,
+    // as the /s/ share page does.
+    if (c.kind === 'map') {
+      challenge.reset();
+      actions.setMode('map');
+      return;
+    }
+    if (c.kind === 'daily' && c.dayNumber === getDailyNumber(daily.todayKey) && !daily.isCompletedToday) {
+      challenge.reset();
+      actions.setMode('daily');
+      return;
+    }
+    actions.setMode('challenge');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [challenge.state.phase, challenge.state.challenge]);
+
+  // Leaderboard unreachable: re-send today's result (the server keeps the
+  // first score for a day, so this is safe to repeat) and show what comes back.
+  const retryCommunity = () => {
+    const rec = daily.todayResult;
+    if (!rec) return;
+    setCommunityLoading(true);
+    submitDailyResult({ dateKey: daily.todayKey, score: rec.score, correct: rec.correct, marks: rec.marks }, token)
+      .then(resp => daily.updateCommunity(daily.todayKey, resp, true))
+      .catch(() => { /* still offline */ })
+      .finally(() => setCommunityLoading(false));
+  };
 
   // Account sync. On every load with a token: pull the server streak (a new
   // device starts at 0 locally). On a sign-in during this session: also push
@@ -403,7 +452,7 @@ function App() {
       }
       return;
     }
-    actions.nextBattle();
+    actions.nextBattle(challenge.state.phase === 'creating' ? CHALLENGE_ROUNDS : ROUNDS_PER_GAME);
   };
 
   const isCampaignActive = state.gameMode === 'campaign' && campaign.state.phase !== 'select';
@@ -611,6 +660,10 @@ function App() {
                     community: daily.todayResult.community,
                     communityLoading,
                     isAuthenticated,
+                    todayKey: daily.todayKey,
+                    battleIds: getDailyBattleIds(daily.todayKey),
+                    playerName,
+                    onRetryCommunity: retryCommunity,
                   } : undefined}
                 />
               </motion.div>
@@ -634,6 +687,10 @@ function App() {
                   community={daily.todayResult?.community}
                   communityLoading={communityLoading}
                   isAuthenticated={isAuthenticated}
+                  todayKey={daily.todayKey}
+                  battleIds={daily.state.battles.map(b => b.id)}
+                  playerName={playerName}
+                  onRetryCommunity={retryCommunity}
                   onBack={() => {
                     daily.reset();
                     actions.resetGame();
@@ -761,7 +818,9 @@ function App() {
                   <p className="text-sm sm:text-base text-gray-600 max-w-md mx-auto">
                     {state.gameMode === 'reverse-year'
                       ? "You'll be given a battle name — can you guess the year it took place?"
-                      : "You'll be shown an image of a famous historical battle. Try to guess which battle it depicts!"
+                      : isMapMode
+                        ? `You'll see a famous battle. Drop a pin where it was fought: the closer, the more points. ${ROUNDS_PER_GAME} battles per run.`
+                        : `You'll be shown an image of a famous historical battle. Name it! ${ROUNDS_PER_GAME} battles per run.`
                     }
                   </p>
                 </div>
@@ -844,6 +903,23 @@ function App() {
                 exit={{ opacity: 0 }}
                 className="space-y-6"
               >
+                {state.isRematch && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="mx-auto w-fit rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800"
+                  >
+                    🔁 Rematch: you missed this one before
+                  </motion.div>
+                )}
+                {isMapMode && (
+                  <div className="text-center">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary-500">Where was it fought?</p>
+                    <h2 className="text-xl sm:text-2xl font-bold text-primary-800">
+                      {state.currentBattle.name} <span className="font-medium text-primary-500">({state.currentBattle.year < 0 ? `${Math.abs(state.currentBattle.year)} BCE` : state.currentBattle.year})</span>
+                    </h2>
+                  </div>
+                )}
                 {/* Reverse mode: show battle name + question */}
                 {isReverseMode ? (
                   <ReversePrompt
@@ -861,7 +937,9 @@ function App() {
 
 
                 {/* Guess Input - varies by mode */}
-                {isReverseMode ? (
+                {isMapMode ? (
+                  <MapGuessBoard key={state.currentBattle.id} onGuess={actions.submitMapGuess} />
+                ) : isReverseMode ? (
                   <ReverseGuessInput
                     key={state.currentBattle.id}
                     mode={state.gameMode}
@@ -892,7 +970,7 @@ function App() {
                     streak={state.streak}
                     bestStreak={state.bestStreak}
                     showStats={state.score > 0 || state.streak > 0 || state.bestStreak > 0}
-                    shareData={isReverseMode ? undefined : liveShareData}
+                    shareData={isReverseMode || isMapMode ? undefined : liveShareData}
                   />
                 </motion.div>
 
@@ -905,9 +983,11 @@ function App() {
                   }`}>
                     {state.currentBattle.difficulty.charAt(0).toUpperCase() + state.currentBattle.difficulty.slice(1)}
                   </span>
-                  <span className="text-sm text-gray-500">
-                    • {t('game.potential')}: {calculateScore(0, state.currentBattle.difficulty, state.streak)} {t('game.pts')}
-                  </span>
+                  {!isMapMode && (
+                    <span className="text-sm text-gray-500">
+                      • {t('game.potential')}: {calculateScore(0, state.currentBattle.difficulty, state.streak)} {t('game.pts')}
+                    </span>
+                  )}
                   <MusicTrackSelector
                     tracks={tracks}
                     currentTrackId={currentTrackId}
@@ -930,14 +1010,26 @@ function App() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               >
-                {/* Show the battle image */}
+                {/* Map mode: reveal the pin vs the battle; otherwise the battle image */}
                 <div className="mb-4">
-                  <BattleImage
-                    imageUrl={state.imageUrl}
-                    isLoading={false}
-                    battleName={state.currentBattle.name}
-                    battleYear={state.currentBattle.year}
-                  />
+                  {isMapMode && state.mapGuess && battleCoordinates[state.currentBattle.id] ? (
+                    <MapGuessBoard
+                      reveal={{
+                        guess: { lat: state.mapGuess.lat, lng: state.mapGuess.lng },
+                        target: battleCoordinates[state.currentBattle.id],
+                        km: state.mapGuess.km,
+                        points: state.mapGuess.points,
+                        label: state.currentBattle.name,
+                      }}
+                    />
+                  ) : (
+                    <BattleImage
+                      imageUrl={state.imageUrl}
+                      isLoading={false}
+                      battleName={state.currentBattle.name}
+                      battleYear={state.currentBattle.year}
+                    />
+                  )}
                 </div>
 
                 {/* Next Battle button directly under image for mobile convenience */}
@@ -953,7 +1045,7 @@ function App() {
                 <ResultFeedback
                   isWin={state.gameStatus === 'won'}
                   battle={state.currentBattle}
-                  score={calculateScore(state.hintsUsed, state.currentBattle.difficulty, state.streak - 1)}
+                  score={isMapMode && state.mapGuess ? state.mapGuess.points : calculateScore(state.hintsUsed, state.currentBattle.difficulty, state.streak - 1)}
                   hintsUsed={state.hintsUsed}
                   streak={state.streak}
                   onNextBattle={handleNextBattle}
@@ -962,6 +1054,9 @@ function App() {
                   totalGuesses={state.totalGuesses}
                   bestStreak={state.bestStreak}
                   battleResults={state.battleResults}
+                  isRematch={state.isRematch}
+                  mapKm={isMapMode ? state.mapGuess?.km : undefined}
+                  rematchOnMiss={state.gameMode === 'classic' || state.gameMode === 'daily' || state.gameMode === 'challenge' || state.gameMode === 'campaign'}
                 />
               </motion.div>
             )}
@@ -1000,9 +1095,20 @@ function App() {
                   correctGuesses={state.correctGuesses}
                   totalGuesses={state.totalGuesses}
                   bestStreak={state.bestStreak}
-                  totalBattles={totalBattlesInPool}
+                  totalBattles={state.battleResults.length || totalBattlesInPool}
                   battleResults={state.battleResults}
-                  onPlayAgain={actions.resetGame}
+                  mode={state.gameMode}
+                  challengeUrl={state.battleResults.length > 0 ? playableShareUrl({
+                    t: isMapMode ? 'map' : 'run',
+                    b: state.battleResults.map(r => r.battleId),
+                    s: state.score,
+                    c: state.correctGuesses,
+                    n: playerName,
+                    m: marksFromResults(state.battleResults),
+                    d: state.selectedDifficulty,
+                    v: state.selectedCivilization,
+                  }) : undefined}
+                  onPlayAgain={() => { actions.resetGame(); actions.startGame(); }}
                   onPlayDaily={state.gameMode === 'classic' && !daily.isCompletedToday ? () => {
                     analytics.dailyCtaClick('game_complete');
                     actions.setMode('daily');
@@ -1024,22 +1130,35 @@ function App() {
         </Card>
 
         {/* Game Stats (when playing) */}
-        {(isPlaying || isResult) && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center text-sm font-medium text-primary-600"
-          >
-            {state.correctGuesses} of {totalBattlesInPool} correct
-          </motion.div>
-        )}
+        {(isPlaying || isResult) && !isDailyActive && !isCampaignActive && !(isChallengeActive && challenge.state.phase !== 'creating') && (() => {
+          const runLength = challenge.state.phase === 'creating' ? CHALLENGE_ROUNDS : ROUNDS_PER_GAME;
+          const done = state.battleResults.length;
+          const current = Math.min(runLength, isResult ? done : done + 1);
+          return (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex flex-col items-center gap-1.5 text-sm font-medium text-primary-600"
+            >
+              <div className="flex gap-1.5" aria-hidden>
+                {Array.from({ length: runLength }, (_, i) => {
+                  const r = state.battleResults[i];
+                  const color = r ? (!r.correct ? 'bg-red-500' : r.hintsUsed > 0 ? 'bg-yellow-500' : 'bg-green-500')
+                    : i === done ? 'bg-primary-400 animate-pulse' : 'bg-primary-100';
+                  return <span key={i} className={`w-3 h-3 rounded-full ${color}`} />;
+                })}
+              </div>
+              <span>Battle {current} of {runLength} · {state.correctGuesses} correct</span>
+            </motion.div>
+          );
+        })()}
 
         {/* Crawlable explore block (idle homepage only) */}
         {isIdle && <ExploreSection />}
       </div>
 
       {/* Mascot Hint Character - fixed overlay outside the card */}
-      {isPlaying && state.currentBattle && !isReverseMode && (
+      {isPlaying && state.currentBattle && !isReverseMode && !isMapMode && (
         <Suspense fallback={null}>
           <GeneralMascot
             hints={state.currentBattle.hints}

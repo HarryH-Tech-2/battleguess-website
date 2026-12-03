@@ -2,8 +2,9 @@ import { motion } from 'framer-motion';
 import { Button } from '../ui/Button';
 import { Confetti } from '../effects/Confetti';
 import { ShareButton } from './ShareButton';
+import { ChallengeFriendButton } from './ChallengeFriendButton';
 import type { ReactNode } from 'react';
-import type { BattleRoundResult } from '../../types';
+import type { BattleRoundResult, GameMode } from '../../types';
 
 interface GameCompleteProps {
   score: number;
@@ -12,6 +13,9 @@ interface GameCompleteProps {
   bestStreak: number;
   totalBattles: number;
   battleResults: BattleRoundResult[];
+  mode?: GameMode;
+  /** /s/ link that lets a friend play the same battles. */
+  challengeUrl?: string;
   onPlayAgain: () => void;
   /** When set, shows a "Play today's Daily" button (the day's daily is unplayed). */
   onPlayDaily?: () => void;
@@ -36,10 +40,14 @@ export function GameComplete({
   bestStreak,
   totalBattles,
   battleResults,
+  mode = 'classic',
+  challengeUrl,
   onPlayAgain,
   onPlayDaily,
   footer,
 }: GameCompleteProps) {
+  const isMap = mode === 'map';
+  const rematchesWon = battleResults.filter(r => r.rematch && r.correct).length;
   const { rank, message, quote } = getRankTitle(correctGuesses, totalBattles);
   const accuracy = totalGuesses > 0 ? Math.round((correctGuesses / totalGuesses) * 100) : 0;
 
@@ -148,9 +156,12 @@ export function GameComplete({
         transition={{ delay: 0.4 }}
         className="bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-xl p-3 sm:p-4"
       >
-        <p className="text-base sm:text-lg font-bold">Mission Complete!</p>
+        <p className="text-base sm:text-lg font-bold">Run complete!</p>
         <p className="text-primary-100 text-xs sm:text-sm">
-          You conquered all {totalBattles} battles in this campaign
+          {isMap
+            ? `${correctGuesses} of ${totalBattles} pins landed within 500 km`
+            : `You won ${correctGuesses} of ${totalBattles} battles`}
+          {rematchesWon > 0 && ` · ${rematchesWon} rematch${rematchesWon > 1 ? 'es' : ''} won`}
         </p>
       </motion.div>
 
@@ -175,7 +186,7 @@ export function GameComplete({
         </div>
         <div className="bg-white rounded-xl p-3 sm:p-4 shadow-md border border-primary-100">
           <p className="text-2xl sm:text-3xl font-bold text-primary-600">{correctGuesses}/{totalBattles}</p>
-          <p className="text-xs text-gray-500 mt-1">Battles Won</p>
+          <p className="text-xs text-gray-500 mt-1">{isMap ? 'Within 500 km' : 'Battles Won'}</p>
         </div>
       </motion.div>
 
@@ -241,8 +252,20 @@ export function GameComplete({
             Play today's Daily Challenge
           </Button>
         )}
+        {challengeUrl && (
+          <ChallengeFriendButton
+            url={challengeUrl}
+            source={isMap ? 'map_complete' : 'game_complete'}
+            text={isMap
+              ? `I scored ${score.toLocaleString()} points pinning battles on the map in BattleGuess. Can you beat me?`
+              : `I named ${correctGuesses}/${totalBattles} battles from their pictures on BattleGuess. Can you beat me?`}
+            label={isMap ? `Challenge a friend to beat ${score.toLocaleString()} pts` : correctGuesses > 0 ? `Challenge a friend to beat ${correctGuesses}/${totalBattles}` : 'Challenge a friend to these battles'}
+            sublabel={isMap ? 'Sends a link with your score card' : 'They play the same battles. Sends a link with your score card'}
+          />
+        )}
         <ShareButton
           data={{
+            link: challengeUrl,
             score,
             accuracy,
             streak: bestStreak,
@@ -257,7 +280,7 @@ export function GameComplete({
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          New Campaign
+          Play again
         </Button>
         {footer}
       </motion.div>

@@ -12,6 +12,7 @@ interface ModeSelectorProps {
 const modes: { id: GameMode; icon: string; slug: string }[] = [
   { id: 'daily', icon: '📆', slug: 'daily' },
   { id: 'classic', icon: '🎯', slug: 'classic' },
+  { id: 'map', icon: '📍', slug: 'map' },
   { id: 'reverse-year', icon: '📅', slug: 'reverse-year' },
   { id: 'campaign', icon: '🗺️', slug: 'campaign' },
   { id: 'challenge', icon: '⚔️', slug: 'challenge' },

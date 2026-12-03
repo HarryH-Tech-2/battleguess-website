@@ -5,6 +5,7 @@ import { DefeatAnimation } from '../effects/DefeatAnimation';
 import { ShareButton } from './ShareButton';
 import { battleFacts } from '../../data/battleFacts';
 import { getLocalizedBattleContent } from '../../i18n/battleContent';
+import { formatKm } from '../../utils/geo';
 import type { Battle, BattleRoundResult } from '../../types';
 
 interface ResultFeedbackProps {
@@ -19,6 +20,12 @@ interface ResultFeedbackProps {
   totalGuesses?: number;
   bestStreak?: number;
   battleResults?: BattleRoundResult[];
+  /** This round replayed a battle the player missed before. */
+  isRematch?: boolean;
+  /** Map mode: how far the pin landed from the battle. */
+  mapKm?: number;
+  /** Misses in this mode are saved for a rematch later. */
+  rematchOnMiss?: boolean;
 }
 
 export function ResultFeedback({
@@ -33,7 +40,12 @@ export function ResultFeedback({
   totalGuesses = 0,
   bestStreak = 0,
   battleResults = [],
+  isRematch = false,
+  mapKm,
+  rematchOnMiss = false,
 }: ResultFeedbackProps) {
+  const isMap = mapKm !== undefined;
+  const yearLabel = battle.year < 0 ? `${Math.abs(battle.year)} BCE` : String(battle.year);
   const { t, i18n } = useTranslation();
   const localized = getLocalizedBattleContent(battle.id, i18n.language);
   const description = localized.description ?? battle.description;
@@ -73,12 +85,49 @@ export function ResultFeedback({
         transition={{ delay: 0.2 }}
       >
         <h2 className={`text-2xl sm:text-3xl font-bold ${isWin ? 'text-green-600' : 'text-red-600'}`}>
-          {isWin ? t('result.correct') : t('result.notThisTime')}
+          {isMap
+            ? (mapKm! <= 100 ? 'Bullseye!' : isWin ? 'Close enough!' : `${formatKm(mapKm!)} off`)
+            : isWin ? t('result.correct') : t('result.notThisTime')}
         </h2>
         <p className="text-lg sm:text-xl text-gray-700 mt-2">
-          {t('result.itWasThe')} <span className="font-bold text-primary-700">{battle.name}</span>
+          {isMap ? (
+            <>The <span className="font-bold text-primary-700">{battle.name}</span> was fought in {battle.location}</>
+          ) : (
+            <>{t('result.itWasThe')} <span className="font-bold text-primary-700">{battle.name}</span></>
+          )}
         </p>
       </motion.div>
+
+      {/* Rematch outcome / remember-it card */}
+      {isRematch && isWin && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.25, type: 'spring' }}
+          className="rounded-xl bg-gradient-to-r from-amber-100 to-yellow-50 border border-amber-300 px-4 py-2.5 text-sm font-semibold text-amber-900"
+        >
+          🔁 Rematch won! You missed this one before. Not any more.
+        </motion.div>
+      )}
+      {!isWin && rematchOnMiss && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="rounded-xl border-2 border-dashed border-primary-300 bg-white px-4 py-3 text-left"
+        >
+          <p className="text-xs font-bold uppercase tracking-wider text-primary-600">📌 Remember it</p>
+          <p className="mt-1 text-sm text-gray-800">
+            <span className="font-semibold">{battle.name}</span> · {yearLabel} · {battle.location}
+          </p>
+          {battle.hints[0] && (
+            <p className="mt-1 text-sm text-gray-600">The giveaway: {battle.hints[0]}</p>
+          )}
+          <p className="mt-2 text-xs text-gray-500">
+            {isRematch ? 'Still tricky. It will come back for another rematch.' : 'It will come back later for a rematch, so lock it in.'}
+          </p>
+        </motion.div>
+      )}
 
       {/* Battle Info */}
       <motion.div
@@ -90,7 +139,7 @@ export function ResultFeedback({
         <p className="text-sm sm:text-base text-primary-800">{description}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           <span className="px-2 py-1 bg-primary-200 text-primary-800 rounded text-sm">
-            {battle.year < 0 ? `${Math.abs(battle.year)} BCE` : battle.year}
+            {yearLabel}
           </span>
           <span className="px-2 py-1 bg-primary-200 text-primary-800 rounded text-sm">
             {battle.location}
