@@ -48,7 +48,7 @@ export function ExploreSection() {
   return (
     <section
       aria-labelledby="explore-heading"
-      className="mt-10 sm:mt-14 pt-8 border-t border-primary-100/70 text-left"
+      className="mt-10 sm:mt-14 p-6 sm:p-8 rounded-2xl bg-sheet/95 border border-primary-900/10 shadow-card text-left"
     >
       <div className="max-w-3xl mx-auto space-y-8">
         <div className="space-y-3">

@@ -121,7 +121,6 @@
   :root {
     --nav-h: 3.5rem;
     --bd-content: clamp(240px, 40vh, 480px);
-    --bd-game: clamp(150px, 25vh, 300px);
   }
   @media (min-width: 640px) {
     :root { --nav-h: 4rem; }
@@ -136,14 +135,18 @@
     pointer-events: none;
     height: calc(var(--nav-h) + var(--bd-content));
   }
+  /* Game screens: the scene fills the whole viewport behind the white game cards,
+     so it shows in the side margins and stays put as the page scrolls. */
   .battle-backdrop[data-variant='game'] {
-    height: calc(var(--nav-h) + var(--bd-game));
+    position: fixed;
+    inset: 0;
+    height: auto;
   }
   .battle-backdrop-spacer {
     height: calc(var(--bd-content) * 0.8);
   }
   .battle-backdrop-spacer[data-variant='game'] {
-    height: calc(var(--bd-game) * 0.8);
+    height: 0;
   }
   .battle-backdrop__layer {
     position: absolute;
@@ -192,7 +195,7 @@
   /* Wide paintings in a wide band: aim at the troops, not the sky */
   @media (min-width: 640px) {
     .battle-backdrop__img { object-position: 50% 72%; }
-    .battle-backdrop[data-variant='game'] .battle-backdrop__img { object-position: 50% 80%; }
+    .battle-backdrop[data-variant='game'] .battle-backdrop__img { object-position: 50% 60%; }
   }
   .battle-backdrop__fadeout {
     position: absolute;
@@ -204,17 +207,14 @@
       theme('colors.paper') 97%
     );
   }
+  /* No fade to paper behind the game: just a light veil so the white cards read as
+     cards and the scene still shows at the sides */
   .battle-backdrop[data-variant='game'] .battle-backdrop__fadeout {
-    background: linear-gradient(
-      to bottom,
-      rgba(238, 240, 230, 0) 66%,
-      rgba(238, 240, 230, 0.8) 88%,
-      theme('colors.paper') 98%
-    );
+    background: linear-gradient(to bottom, rgba(16, 38, 26, 0.15), rgba(16, 38, 26, 0.35));
   }
   /* Quiet: while a round is played the puzzle painting is the focal point */
   .battle-backdrop[data-quiet] .battle-backdrop__cycle { opacity: 0; }
-  .battle-backdrop[data-quiet] .battle-backdrop__base { filter: brightness(0.7) saturate(0.5); transition: filter 1.2s ease; }
+  .battle-backdrop[data-quiet] .battle-backdrop__base { filter: brightness(0.75) saturate(0.7); transition: filter 1.2s ease; }
   .battle-backdrop[data-quiet] .battle-backdrop__img { animation-play-state: paused; }
   .battle-backdrop[data-quiet] .battle-backdrop__smoke,
   .battle-backdrop[data-quiet] .battle-backdrop__embers { display: none; }
