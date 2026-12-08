@@ -222,9 +222,6 @@ export function DailyChallengeIntro({
       </p>
 
       <Button variant="primary" size="lg" onClick={onStart} className="w-full">
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-        </svg>
         Start Daily Challenge
       </Button>
 
