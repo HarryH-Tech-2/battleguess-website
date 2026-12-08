@@ -3,6 +3,7 @@ import { ContentNavbar } from './ContentNavbar';
 import { Footer } from './Footer';
 import { SEOHead } from './SEOHead';
 import type { WebPageType } from '../../utils/schema';
+import { BattleBackdrop, BattleBackdropSpacer } from './BattleBackdrop';
 
 interface ContentLayoutProps {
   children: ReactNode;
@@ -53,10 +54,12 @@ export function ContentLayout({
       />
 
       <div className="fixed inset-0 bg-field -z-10" />
+      <BattleBackdrop variant="content" />
 
       <ContentNavbar />
+      <BattleBackdropSpacer variant="content" />
 
-      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-8 sm:py-12">
+      <main className="relative z-10 flex-1 container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl pt-2 pb-8 sm:pt-4 sm:pb-12">
         {children}
       </main>
 

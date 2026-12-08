@@ -469,6 +469,7 @@ function App() {
       onOpenAchievements={() => setShowAchievements(true)}
       achievementCount={{ unlocked: achievementsSystem.unlockedCount, total: achievementsSystem.totalAchievements }}
       onLogoClick={actions.resetGame}
+      quiet={isPlaying || isResult || state.gameStatus === 'loading'}
     >
       <SEOHead
         title="BattleGuess: Battle & War Guesser – Guess the Battle"
