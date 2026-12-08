@@ -76,7 +76,7 @@ export function Footer() {
               className="relative text-center"
             >
               <p className="text-lg sm:text-2xl text-white/95 leading-relaxed max-w-3xl mx-auto">
-                &ldquo;{t(`footerTeasers.${currentFactIndex}`)}&rdquo;
+                {t(`footerTeasers.${currentFactIndex}`)}
               </p>
             </motion.div>
           </AnimatePresence>
