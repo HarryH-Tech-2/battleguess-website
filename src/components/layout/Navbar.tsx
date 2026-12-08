@@ -64,7 +64,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
     <motion.nav
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="sticky top-0 z-50 bg-sheet/85 backdrop-blur-md border-b border-primary-900/10 shadow-[0_1px_0_rgba(168,132,58,0.25)]"
+      className="nav-war sticky top-0 z-50"
     >
       <div className="container mx-auto px-3 sm:px-4 lg:px-8 max-w-3xl lg:max-w-4xl xl:max-w-5xl">
         <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20">
@@ -80,12 +80,12 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
             {/* Animated Logo */}
             <div className="relative">
               <motion.div
-                className="relative w-9 h-9 sm:w-11 sm:h-11 bg-primary-800 rounded-lg flex items-center justify-center shadow-card ring-1 ring-brass-400/60 ring-offset-2 ring-offset-sheet"
+                className="nav-war__crest relative w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center"
                 whileHover={{ rotate: [0, -5, 5, 0] }}
                 transition={{ duration: 0.4 }}
               >
                 <svg
-                  className="w-5 h-5 sm:w-6 sm:h-6 text-brass-200"
+                  className="w-5 h-5 sm:w-6 sm:h-6 text-primary-950"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -103,7 +103,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
             {/* Title */}
             <div>
               <p
-                className="font-display text-[1.7rem] sm:text-[2.1rem] font-bold text-primary-900 tracking-wide leading-none"
+                className="nav-war__wordmark font-display text-[1.35rem] sm:text-[1.75rem] font-bold uppercase leading-none"
               >
                 BattleGuess
               </p>
@@ -128,7 +128,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
               {onOpenStats && (
                 <motion.button
                   onClick={onOpenStats}
-                  className="p-2 sm:p-2.5 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-600 transition-colors"
+                  className="p-2 sm:p-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-brass-200 ring-1 ring-white/10 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   title="View stats"
@@ -143,7 +143,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
               {onOpenAchievements && (
                 <motion.button
                   onClick={onOpenAchievements}
-                  className="relative p-2 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-600 transition-colors"
+                  className="relative p-2 rounded-xl bg-white/5 hover:bg-white/15 text-brass-200 ring-1 ring-white/10 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   title="View achievements"
@@ -163,14 +163,14 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
             {/* Desktop-only items */}
             <div className="hidden sm:flex items-center gap-3">
               {/* Language switcher */}
-              <LanguageSwitcher />
+              <LanguageSwitcher tone="dark" />
 
               {/* X (Twitter) link */}
               <motion.a
                 href="https://x.com/HarryHH1993"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-gray-600 transition-colors"
+                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-brass-100 ring-1 ring-white/10 transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 title={t('navbar.twitter')}
@@ -207,7 +207,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
                   )}
                   <motion.button
                     onClick={signOut}
-                    className="text-sm text-gray-500 hover:text-gray-700 font-medium transition-colors"
+                    className="text-sm text-brass-100/70 hover:text-brass-100 font-medium transition-colors"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
@@ -217,7 +217,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
               ) : (
                 <motion.button
                   onClick={() => setShowAuthModal(true)}
-                  className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-gradient-to-b from-brass-300 to-brass-400 hover:from-brass-200 hover:to-brass-300 text-primary-950 font-semibold px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
                   whileHover={{ scale: 1.05, y: -1 }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -233,7 +233,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
             <div className="relative sm:hidden" ref={menuRef}>
               <motion.button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-600 transition-colors"
+                className="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-brass-200 ring-1 ring-white/10 transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
