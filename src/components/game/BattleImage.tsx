@@ -132,10 +132,10 @@ export function BattleImage({ imageUrl, isLoading, battleName, battleYear }: Bat
   return (
     <div className="space-y-3">
       {/* Image Container — square aspect ratio matches the 1080x1080 source images.
-          Cap at 70vh on both width and height so the square shrinks (not clips)
+          Cap at 78vh on both width and height so the square shrinks (not clips)
           on short viewports. Clicking the image opens a full-size preview. */}
       <div
-        className={`relative overflow-hidden rounded-2xl shadow-xl aspect-square max-h-[70vh] max-w-[70vh] mx-auto ${
+        className={`relative overflow-hidden rounded-2xl shadow-xl aspect-square max-h-[78vh] max-w-[78vh] mx-auto ${
           canPreview ? 'cursor-zoom-in group' : ''
         }`}
         onClick={canPreview ? () => setPreviewOpen(true) : undefined}
