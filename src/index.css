@@ -256,17 +256,26 @@
   /* Cinematic navbar: no bar over the painting, just a dark shade at the top so the
      white capitals read; it turns to solid dark glass with a brass rule on scroll */
   .nav-cine {
-    background: linear-gradient(180deg, rgba(4, 10, 7, 0.82), rgba(4, 10, 7, 0.4));
+    background: transparent;
   }
-  /* Carries the navbar's shade a little way down the painting so it has no hard edge */
+  /* The navbar's shade lives on the painting: one long, eased deep-green fade from the
+     top edge, so the links read without a visible band or grey haze */
   .battle-backdrop::after {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
-    top: var(--nav-h);
-    height: 72px;
-    background: linear-gradient(180deg, rgba(4, 10, 7, 0.4), rgba(4, 10, 7, 0));
+    top: 0;
+    height: calc(var(--nav-h) + 120px);
+    background: linear-gradient(
+      180deg,
+      rgba(6, 18, 11, 0.82) 0%,
+      rgba(6, 18, 11, 0.66) 22%,
+      rgba(6, 18, 11, 0.42) 42%,
+      rgba(6, 18, 11, 0.2) 62%,
+      rgba(6, 18, 11, 0.07) 82%,
+      rgba(6, 18, 11, 0) 100%
+    );
     pointer-events: none;
   }
   .nav-cine::before {
