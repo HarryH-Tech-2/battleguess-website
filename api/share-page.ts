@@ -22,7 +22,8 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   const description = p.t === 'map'
     ? 'See a famous battle, drop a pin where it was fought. Free, no sign-up.'
     : `Name the same ${p.b.length} battles from their pictures and see who knows their history. Free, no sign-up.`;
-  const image = `${SITE}/api/og?c=${encodeURIComponent(code)}`;
+  // v= busts caches (the card is served immutable): bump it when the card's design changes.
+  const image = `${SITE}/api/og?c=${encodeURIComponent(code)}&v=2`;
   const url = `${SITE}/s/${encodeURIComponent(code)}`;
 
   const html = `<!DOCTYPE html>
@@ -39,6 +40,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${escapeHtml(url)}">
 <meta property="og:image" content="${escapeHtml(image)}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${escapeHtml(title)}">
