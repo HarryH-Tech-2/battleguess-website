@@ -52,17 +52,17 @@ export function LanguageSwitcher({ compact, tone = 'light' }: LanguageSwitcherPr
       <button
         onClick={() => setOpen(!open)}
         className={`flex items-center gap-1.5 rounded-lg border transition-colors ${
-          dark ? 'border-white/15 hover:border-brass-300/60 hover:bg-white/10' : 'border-slate-200 hover:border-primary-300 hover:bg-primary-50'
+          dark ? 'border-white/40 bg-black/30 hover:border-brass-300 hover:bg-black/50' : 'border-slate-200 hover:border-primary-300 hover:bg-primary-50'
         } ${
           compact ? 'px-2 py-1.5 text-xs' : 'px-2.5 py-1.5 text-sm'
         }`}
         title="Change language"
       >
-        <svg className={`w-4 h-4 ${dark ? 'text-brass-200' : 'text-slate-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className={`w-4 h-4 ${dark ? 'text-white' : 'text-slate-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
         </svg>
-        <span className={`font-medium ${dark ? 'text-brass-100' : 'text-slate-700'}`}>{current.flag}</span>
-        <svg className={`w-3 h-3 ${dark ? 'text-brass-200/70' : 'text-slate-400'} transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <span className={`font-medium ${dark ? 'text-white' : 'text-slate-700'}`}>{current.flag}</span>
+        <svg className={`w-3 h-3 ${dark ? 'text-white/80' : 'text-slate-400'} transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
