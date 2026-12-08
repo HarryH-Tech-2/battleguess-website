@@ -48,3 +48,5 @@ archive/
 
 # Generated at build (scripts/generate-og-thumbs.mjs)
 public/og-thumbs/
+
+.superpowers/
