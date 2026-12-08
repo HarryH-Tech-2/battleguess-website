@@ -1,5 +1,7 @@
-import type { BattleRoundResult } from '../types';
+import type { BattleRoundResult, GameMode } from '../types';
 import { battleImages } from '../data/battleImages';
+import { heroIndex } from './heroBattle';
+import { marksFromResults } from './shareLink';
 
 export interface ShareCardData {
   score: number;
@@ -10,6 +12,8 @@ export interface ShareCardData {
   totalBattles: number;
   battleResults: BattleRoundResult[];
   isDaily?: boolean;
+  /** Game mode, so the card's wording fits (map and reverse-year differ). */
+  mode?: GameMode;
   /** Challenge link to share instead of the bare site address. */
   link?: string;
 }
@@ -19,6 +23,62 @@ export type ShareStatus = 'shared' | 'copied' | 'failed';
 const WIDTH = 1080;
 const HEIGHT = 1350;
 
+// Brand colours (match api/og.ts)
+const GREEN = '#10261a';
+const GOLD = '#e3bd4f';
+const CREAM = '#f5efe0';
+const MUTED = '#d9d2bd';
+const FONT = '"Barlow Condensed", "Arial Narrow", system-ui, sans-serif';
+
+/** The battle whose painting fills the card, by the same rule as the link preview. */
+export function pickHeroBattleId(results: BattleRoundResult[]): number | null {
+  if (results.length === 0) return null;
+  return results[heroIndex(marksFromResults(results))].battleId;
+}
+
+export interface ShareCardCopy {
+  kicker: string;
+  hook: string;
+  ask: string;
+  big: string;
+  bigLabel: string;
+  cta: string;
+}
+
+/** Every line of text on the saved card. Pure, so it is unit-tested. */
+export function shareCardCopy(data: ShareCardData): ShareCardCopy {
+  const isMap = data.mode === 'map';
+  const isReverse = data.mode === 'reverse-year';
+  const dayNumber = data.isDaily ? data.rank.match(/#\s*(\d+)/)?.[1] : undefined;
+  const kicker = data.isDaily
+    ? `DAILY CHALLENGE${dayNumber ? ` #${dayNumber}` : ''}`
+    : `RANK · ${data.rank.toUpperCase()}`;
+
+  if (isMap) {
+    return {
+      kicker,
+      hook: 'Where was this fought?',
+      ask: 'Can you beat my score?',
+      big: data.score.toLocaleString('en-US'),
+      bigLabel: 'points pinning battles on the map',
+      cta: 'Beat me at battleguess.app',
+    };
+  }
+  const won = data.battlesWon > 0;
+  return {
+    kicker,
+    hook: !won
+      ? 'Which battle is this?'
+      : isReverse
+        ? 'I dated this battle from the painting alone.'
+        : 'I named this battle from the painting alone.',
+    ask: won ? 'Can you?' : 'Can you name it?',
+    big: `${data.battlesWon}/${data.totalBattles}`,
+    bigLabel: isReverse ? 'battles dated from the painting' : 'battles named from the painting',
+    cta: 'Beat me at battleguess.app',
+  };
+}
+
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
@@ -27,6 +87,21 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
     img.onerror = () => resolve(null);
     img.src = src;
   });
+}
+
+/** Barlow Condensed from /fonts; falls back to system fonts if it cannot load. */
+async function loadCardFonts(): Promise<void> {
+  if (typeof FontFace === 'undefined' || !document.fonts) return;
+  try {
+    const faces = [
+      new FontFace('Barlow Condensed', 'url(/fonts/barlow-condensed-700-latin.woff2)', { weight: '700' }),
+      new FontFace('Barlow Condensed', 'url(/fonts/barlow-condensed-600-latin.woff2)', { weight: '600' }),
+    ];
+    const loaded = await Promise.all(faces.map((f) => f.load()));
+    loaded.forEach((f) => document.fonts.add(f));
+  } catch {
+    // system fonts it is
+  }
 }
 
 function drawCoverImage(
@@ -44,7 +119,6 @@ function drawCoverImage(
     sw = img.width,
     sh = img.height;
   if (srcRatio > dstRatio) {
-    // source wider than dest -> crop sides
     sw = img.height * dstRatio;
     sx = (img.width - sw) / 2;
   } else {
@@ -71,340 +145,177 @@ function roundRectPath(
   ctx.closePath();
 }
 
-function resultColor(r: BattleRoundResult | undefined): string {
-  if (!r) return '#4b5563'; // neutral gray
+function resultColor(r: BattleRoundResult): string {
   if (!r.correct) return '#ef4444';
   if (r.hintsUsed > 0) return '#eab308';
   return '#22c55e';
 }
 
-function resultMark(r: BattleRoundResult | undefined): string {
-  if (!r) return '';
-  return r.correct ? '✓' : '✕';
+/** Splits text into lines no wider than maxWidth at the current font. */
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(next).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
 }
 
+/** Like wrapLines, but evens out line lengths so no single word is left on its own. */
+function balancedLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const count = wrapLines(ctx, text, maxWidth).length;
+  if (count < 2) return [text];
+  let lo = maxWidth / count;
+  let hi = maxWidth;
+  while (hi - lo > 4) {
+    const mid = (lo + hi) / 2;
+    if (wrapLines(ctx, text, mid).length > count) lo = mid;
+    else hi = mid;
+  }
+  return wrapLines(ctx, text, hi);
+}
+
+function setSpacing(ctx: CanvasRenderingContext2D, px: number) {
+  // letterSpacing is newer canvas API; older browsers just ignore it
+  (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${px}px`;
+}
+
+/**
+ * Movie-poster card: the hero battle's painting (unnamed, with a "?" badge) fills the
+ * top, and every line of text sits on solid dark green below it so it stays readable
+ * even when a chat app shrinks the card to a thumbnail.
+ */
 export async function generateShareCard(data: ShareCardData): Promise<Blob> {
+  const copy = shareCardCopy(data);
+  const heroId = pickHeroBattleId(data.battleResults) ?? Number(Object.keys(battleImages)[0]);
+  const [img] = await Promise.all([
+    battleImages[heroId] ? loadImage(battleImages[heroId]) : Promise.resolve(null),
+    loadCardFonts(),
+  ]);
+
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
   const ctx = canvas.getContext('2d')!;
+  const PAD = 60;
+  const ART_H = 760;
 
-  // --- Background: vivid blue base with orange + green energy ---
-  const bg = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  bg.addColorStop(0, '#0a2540');     // deep cobalt
-  bg.addColorStop(0.4, '#0c3d6e');   // royal blue
-  bg.addColorStop(0.75, '#093554');  // steel blue
-  bg.addColorStop(1, '#051a2e');     // ink blue
-  ctx.fillStyle = bg;
+  ctx.fillStyle = GREEN;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  // Colorful glow blobs for depth (use 'lighter' to blend additively)
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
+  // --- Painting ---
+  if (img) drawCoverImage(ctx, img, 0, 0, WIDTH, ART_H);
+  // Near-solid behind the wordmark: the paintings carry their own small labels
+  const topScrim = ctx.createLinearGradient(0, 0, 0, 280);
+  topScrim.addColorStop(0, 'rgba(16,38,26,0.96)');
+  topScrim.addColorStop(0.45, 'rgba(16,38,26,0.8)');
+  topScrim.addColorStop(1, 'rgba(16,38,26,0)');
+  ctx.fillStyle = topScrim;
+  ctx.fillRect(0, 0, WIDTH, 280);
+  const fade = ctx.createLinearGradient(0, ART_H - 260, 0, ART_H);
+  fade.addColorStop(0, 'rgba(16,38,26,0)');
+  fade.addColorStop(1, GREEN);
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, ART_H - 260, WIDTH, 260);
 
-  // Bright sky-blue burst — top left
-  const blob1 = ctx.createRadialGradient(
-    WIDTH * 0.15, HEIGHT * 0.18, 0,
-    WIDTH * 0.15, HEIGHT * 0.18, WIDTH * 0.6,
-  );
-  blob1.addColorStop(0, 'rgba(64,170,255,0.7)');
-  blob1.addColorStop(1, 'rgba(64,170,255,0)');
-  ctx.fillStyle = blob1;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // Bright orange burst — top right
-  const blob2 = ctx.createRadialGradient(
-    WIDTH * 0.88, HEIGHT * 0.22, 0,
-    WIDTH * 0.88, HEIGHT * 0.22, WIDTH * 0.55,
-  );
-  blob2.addColorStop(0, 'rgba(255,140,30,0.75)');
-  blob2.addColorStop(1, 'rgba(255,140,30,0)');
-  ctx.fillStyle = blob2;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // Vivid emerald — bottom right
-  const blob3 = ctx.createRadialGradient(
-    WIDTH * 0.85, HEIGHT * 0.85, 0,
-    WIDTH * 0.85, HEIGHT * 0.85, WIDTH * 0.6,
-  );
-  blob3.addColorStop(0, 'rgba(40,210,130,0.65)');
-  blob3.addColorStop(1, 'rgba(40,210,130,0)');
-  ctx.fillStyle = blob3;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // Lime-yellow accent — bottom left
-  const blob4 = ctx.createRadialGradient(
-    WIDTH * 0.12, HEIGHT * 0.9, 0,
-    WIDTH * 0.12, HEIGHT * 0.9, WIDTH * 0.55,
-  );
-  blob4.addColorStop(0, 'rgba(255,200,50,0.5)');
-  blob4.addColorStop(1, 'rgba(255,200,50,0)');
-  ctx.fillStyle = blob4;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // Cyan center pop for extra brightness
-  const blob5 = ctx.createRadialGradient(
-    WIDTH * 0.5, HEIGHT * 0.55, 0,
-    WIDTH * 0.5, HEIGHT * 0.55, WIDTH * 0.5,
-  );
-  blob5.addColorStop(0, 'rgba(80,200,255,0.25)');
-  blob5.addColorStop(1, 'rgba(80,200,255,0)');
-  ctx.fillStyle = blob5;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  ctx.restore();
-
-  // Topographic-ish diagonal map lines
-  ctx.strokeStyle = 'rgba(255,220,140,0.06)';
-  ctx.lineWidth = 1;
-  for (let i = -HEIGHT; i < WIDTH; i += 36) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i + HEIGHT, HEIGHT);
-    ctx.stroke();
-  }
-
-  // Vignette for text legibility — pull the edges dark so white headline pops
-  const vignette = ctx.createRadialGradient(
-    WIDTH / 2,
-    HEIGHT / 2,
-    WIDTH * 0.3,
-    WIDTH / 2,
-    HEIGHT / 2,
-    WIDTH * 0.95,
-  );
-  vignette.addColorStop(0, 'rgba(0,0,0,0)');
-  vignette.addColorStop(1, 'rgba(0,0,0,0.7)');
-  ctx.fillStyle = vignette;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // Header darkening strip so "BATTLEGUESS" stays high-contrast
-  const headerShade = ctx.createLinearGradient(0, 0, 0, 220);
-  headerShade.addColorStop(0, 'rgba(0,0,0,0.55)');
-  headerShade.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = headerShade;
-  ctx.fillRect(0, 0, WIDTH, 220);
-
-  // Footer darkening strip for the stats / footer text
-  const footerShade = ctx.createLinearGradient(0, HEIGHT - 360, 0, HEIGHT);
-  footerShade.addColorStop(0, 'rgba(0,0,0,0)');
-  footerShade.addColorStop(1, 'rgba(0,0,0,0.6)');
-  ctx.fillStyle = footerShade;
-  ctx.fillRect(0, HEIGHT - 360, WIDTH, 360);
-
-  // Outer gold border
-  ctx.strokeStyle = '#d4af37';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(18, 18, WIDTH - 36, HEIGHT - 36);
-
-  // Inner thin border
-  ctx.strokeStyle = 'rgba(212,175,55,0.25)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(32, 32, WIDTH - 64, HEIGHT - 64);
-
-  // --- Header ---
+  // Wordmark
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '800 82px system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.fillText('BATTLEGUESS', WIDTH / 2, 130);
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = GOLD;
+  ctx.font = `700 56px ${FONT}`;
+  setSpacing(ctx, 12);
+  ctx.fillText('BATTLEGUESS', WIDTH / 2, 92);
+  setSpacing(ctx, 0);
 
-  ctx.fillStyle = '#d4af37';
-  ctx.font = '600 22px system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.fillText('THE MILITARY HISTORY GAME', WIDTH / 2, 168);
-
-  // Gold divider
-  const divGrad = ctx.createLinearGradient(200, 0, WIDTH - 200, 0);
-  divGrad.addColorStop(0, 'rgba(212,175,55,0)');
-  divGrad.addColorStop(0.5, '#d4af37');
-  divGrad.addColorStop(1, 'rgba(212,175,55,0)');
-  ctx.strokeStyle = divGrad;
-  ctx.lineWidth = 2;
+  // "?" badge: the battle's name is the mystery
+  const bx = WIDTH - PAD - 56;
+  const by = ART_H - 150;
+  ctx.fillStyle = 'rgba(16,38,26,0.92)';
   ctx.beginPath();
-  ctx.moveTo(200, 195);
-  ctx.lineTo(WIDTH - 200, 195);
-  ctx.stroke();
-
-  // --- Battle image collage (2x2) ---
-  const collageX = 60;
-  const collageY = 230;
-  const collageW = WIDTH - 120; // 960
-  const collageH = 580;
-  const gap = 14;
-  const tileW = (collageW - gap) / 2;
-  const tileH = (collageH - gap) / 2;
-
-  // Pick up to 4 battle images. Prefer the user's played battles; if fewer than 4,
-  // pad with other battles for visual density.
-  const playedIds = data.battleResults.map((r) => r.battleId);
-  const uniquePlayed: number[] = [];
-  for (const id of playedIds) {
-    if (!uniquePlayed.includes(id)) uniquePlayed.push(id);
-    if (uniquePlayed.length >= 4) break;
-  }
-  const allIds = Object.keys(battleImages).map(Number);
-  const padIds: number[] = [];
-  for (const id of allIds) {
-    if (uniquePlayed.length + padIds.length >= 4) break;
-    if (!uniquePlayed.includes(id)) padIds.push(id);
-  }
-  const tileIds = [...uniquePlayed, ...padIds].slice(0, 4);
-
-  const loaded = await Promise.all(
-    tileIds.map((id) => (battleImages[id] ? loadImage(battleImages[id]) : Promise.resolve(null))),
-  );
-
-  for (let i = 0; i < 4; i++) {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const tx = collageX + col * (tileW + gap);
-    const ty = collageY + row * (tileH + gap);
-    const img = loaded[i];
-
-    ctx.save();
-    roundRectPath(ctx, tx, ty, tileW, tileH, 14);
-    ctx.clip();
-
-    if (img) {
-      drawCoverImage(ctx, img, tx, ty, tileW, tileH);
-    } else {
-      const pg = ctx.createLinearGradient(tx, ty, tx + tileW, ty + tileH);
-      pg.addColorStop(0, '#1e293b');
-      pg.addColorStop(1, '#0f172a');
-      ctx.fillStyle = pg;
-      ctx.fillRect(tx, ty, tileW, tileH);
-    }
-
-    // Dark bottom gradient for contrast
-    const shade = ctx.createLinearGradient(tx, ty + tileH * 0.55, tx, ty + tileH);
-    shade.addColorStop(0, 'rgba(0,0,0,0)');
-    shade.addColorStop(1, 'rgba(0,0,0,0.55)');
-    ctx.fillStyle = shade;
-    ctx.fillRect(tx, ty, tileW, tileH);
-    ctx.restore();
-
-    // Tile border
-    ctx.strokeStyle = 'rgba(212,175,55,0.4)';
-    ctx.lineWidth = 2;
-    roundRectPath(ctx, tx, ty, tileW, tileH, 14);
-    ctx.stroke();
-
-    // Corner result badge (only for actually-played battles)
-    const matchingResult = data.battleResults.find((r) => r.battleId === tileIds[i]);
-    if (matchingResult) {
-      const badgeR = 28;
-      const bx = tx + tileW - badgeR - 16;
-      const by = ty + badgeR + 16;
-
-      ctx.fillStyle = 'rgba(0,0,0,0.55)';
-      ctx.beginPath();
-      ctx.arc(bx + 2, by + 2, badgeR, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = resultColor(matchingResult);
-      ctx.beginPath();
-      ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 30px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(resultMark(matchingResult), bx, by + 1);
-      ctx.textBaseline = 'alphabetic';
-    }
-  }
-
-  // --- Rank badge ---
-  const rankY = 862;
-  ctx.textAlign = 'center';
-  ctx.font = 'bold 32px system-ui, -apple-system, sans-serif';
-  const rankText = data.rank.toUpperCase();
-  const rankMetrics = ctx.measureText(rankText);
-  const rankPadX = 36;
-  const rankBadgeW = Math.ceil(rankMetrics.width) + rankPadX * 2;
-  const rankBadgeH = 56;
-  const rankBadgeX = (WIDTH - rankBadgeW) / 2;
-
-  // Gold gradient badge
-  const rankGrad = ctx.createLinearGradient(0, rankY - rankBadgeH / 2, 0, rankY + rankBadgeH / 2);
-  rankGrad.addColorStop(0, '#f4d47a');
-  rankGrad.addColorStop(0.5, '#d4af37');
-  rankGrad.addColorStop(1, '#9a7a1f');
-  ctx.fillStyle = rankGrad;
-  roundRectPath(ctx, rankBadgeX, rankY - rankBadgeH / 2, rankBadgeW, rankBadgeH, rankBadgeH / 2);
+  ctx.arc(bx, by, 56, 0, Math.PI * 2);
   ctx.fill();
-
-  ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-  ctx.lineWidth = 1.5;
-  roundRectPath(ctx, rankBadgeX, rankY - rankBadgeH / 2, rankBadgeW, rankBadgeH, rankBadgeH / 2);
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 4;
   ctx.stroke();
-
-  ctx.fillStyle = '#1a1205';
+  ctx.fillStyle = GOLD;
+  ctx.font = `700 84px ${FONT}`;
   ctx.textBaseline = 'middle';
-  ctx.fillText(rankText, WIDTH / 2, rankY + 2);
+  ctx.fillText('?', bx, by + 4);
   ctx.textBaseline = 'alphabetic';
 
-  // --- Score hero ---
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '900 120px system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.fillText(data.score.toLocaleString(), WIDTH / 2, 1008);
+  // --- Text band (solid green from here down) ---
+  ctx.textAlign = 'left';
+  let y = ART_H + 40;
+  ctx.fillStyle = MUTED;
+  ctx.font = `600 40px ${FONT}`;
+  setSpacing(ctx, 3);
+  ctx.fillText(copy.kicker, PAD, y);
+  setSpacing(ctx, 0);
 
-  ctx.fillStyle = 'rgba(255,255,255,0.55)';
-  ctx.font = '600 16px system-ui, -apple-system, sans-serif';
-  ctx.fillText('POINTS', WIDTH / 2, 1036);
+  ctx.font = `700 64px ${FONT}`;
+  ctx.fillStyle = CREAM;
+  for (const line of balancedLines(ctx, copy.hook, WIDTH - PAD * 2)) {
+    y += 68;
+    ctx.fillText(line, PAD, y);
+  }
+  y += 68;
+  ctx.fillStyle = GOLD;
+  ctx.fillText(copy.ask, PAD, y);
 
-  // --- Stats row ---
-  const statsY = 1098;
-  const statCenters = [WIDTH * 0.22, WIDTH * 0.5, WIDTH * 0.78];
-  const stats = [
-    { value: `${data.accuracy}%`, label: 'ACCURACY' },
-    { value: `${data.battlesWon}/${data.totalBattles}`, label: 'BATTLES WON' },
-    { value: data.streak.toString(), label: 'BEST STREAK' },
-  ];
+  // Score row, pinned above the button
+  const pillH = 92;
+  const pillY = HEIGHT - PAD - pillH;
+  const scoreBase = pillY - 40;
+  ctx.font = `700 160px ${FONT}`;
+  ctx.fillStyle = GOLD;
+  ctx.fillText(copy.big, PAD, scoreBase);
+  const rightX = PAD + ctx.measureText(copy.big).width + 36;
+  const rightW = WIDTH - PAD - rightX;
 
-  stats.forEach((stat, i) => {
-    ctx.fillStyle = '#f4d47a';
-    ctx.font = 'bold 42px system-ui, -apple-system, sans-serif';
-    ctx.fillText(stat.value, statCenters[i], statsY);
+  ctx.fillStyle = MUTED;
+  ctx.font = `600 40px ${FONT}`;
+  const labelLines = balancedLines(ctx, copy.bigLabel, rightW).slice(0, 2);
+  // Bottom label line sits just above the result squares (or the score's baseline)
+  const hasSquares = data.battleResults.length > 0;
+  let ly = scoreBase - (hasSquares ? 36 + 22 : 10) - (labelLines.length - 1) * 44;
+  for (const line of labelLines) {
+    ctx.fillText(line, rightX, ly);
+    ly += 44;
+  }
 
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 14px system-ui, -apple-system, sans-serif';
-    ctx.fillText(stat.label, statCenters[i], statsY + 26);
-  });
-
-  // --- Emoji grid strip ---
-  if (data.battleResults.length > 0) {
-    const stripY = 1188;
-    const maxCircles = Math.min(data.battleResults.length, 20);
-    const cr = 13;
-    const gapC = 10;
-    const totalW = maxCircles * (cr * 2) + (maxCircles - 1) * gapC;
-    const startX = (WIDTH - totalW) / 2 + cr;
-    data.battleResults.slice(0, maxCircles).forEach((r, i) => {
-      const cx = startX + i * (cr * 2 + gapC);
-      ctx.fillStyle = 'rgba(0,0,0,0.4)';
-      ctx.beginPath();
-      ctx.arc(cx + 1.5, stripY + 1.5, cr, 0, Math.PI * 2);
-      ctx.fill();
-
+  // Result squares
+  const results = data.battleResults.slice(0, 20);
+  if (results.length > 0) {
+    const gap = 8;
+    const size = Math.min(36, Math.floor((rightW + gap) / results.length) - gap);
+    const sy = scoreBase - size;
+    results.forEach((r, i) => {
       ctx.fillStyle = resultColor(r);
-      ctx.beginPath();
-      ctx.arc(cx, stripY, cr, 0, Math.PI * 2);
+      roundRectPath(ctx, rightX + i * (size + gap), sy, size, size, 6);
       ctx.fill();
     });
   }
 
-  // --- Footer ---
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  ctx.font = '600 26px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Can you beat my score?', WIDTH / 2, 1268);
-
-  ctx.fillStyle = '#d4af37';
-  ctx.font = '700 30px system-ui, -apple-system, sans-serif';
-  ctx.fillText('battleguess.app', WIDTH / 2, 1308);
+  // Gold button
+  roundRectPath(ctx, PAD, pillY, WIDTH - PAD * 2, pillH, pillH / 2);
+  ctx.fillStyle = GOLD;
+  ctx.fill();
+  ctx.fillStyle = GREEN;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 48px ${FONT}`;
+  ctx.fillText(copy.cta, WIDTH / 2, pillY + pillH / 2 + 2);
+  ctx.textBaseline = 'alphabetic';
 
   return new Promise((resolve) => {
-    canvas.toBlob((blob) => resolve(blob!), 'image/jpeg', 0.92);
+    canvas.toBlob((blob) => resolve(blob!), 'image/jpeg', 0.9);
   });
 }
 

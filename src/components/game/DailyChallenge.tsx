@@ -130,7 +130,12 @@ export function DailySummary({
             rank: `Daily #${dayNumber}`,
             battlesWon: correctGuesses,
             totalBattles,
-            battleResults: [],
+            battleResults: battleIds.slice(0, marks.length).map((battleId, i) => ({
+              battleId,
+              correct: marks[i] !== 'L',
+              hintsUsed: marks[i] === 'H' ? 1 : 0,
+              difficulty: 'medium' as const,
+            })),
             isDaily: true,
           }}
         />

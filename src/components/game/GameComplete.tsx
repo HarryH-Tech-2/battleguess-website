@@ -273,6 +273,7 @@ export function GameComplete({
             battlesWon: correctGuesses,
             totalBattles,
             battleResults,
+            mode,
           }}
           className="w-full"
         />
