@@ -47,7 +47,7 @@ function About() {
   return (
     <ContentLayout
       title="About BattleGuess | How to Play"
-      description={`How to play BattleGuess, the free military history quiz: ${UNIQUE_BATTLE_COUNT} battles, ${ERA_COUNT} eras, 5 game modes, who made it, and where the battle facts come from.`}
+      description={`How to play BattleGuess, the free military history quiz: ${UNIQUE_BATTLE_COUNT} battles, ${ERA_COUNT} eras, 6 game modes, who made it, and where the battle facts come from.`}
       canonical="https://battleguess.app/about"
       path="/about"
       pageType="AboutPage"
@@ -211,7 +211,7 @@ function About() {
             </p>
             <p className="text-slate-600 leading-relaxed mb-4">
               What started as a side project combining a love of history with web development has
-              grown into a game featuring {UNIQUE_BATTLE_COUNT} battles across {ERA_COUNT} eras, five
+              grown into a game featuring {UNIQUE_BATTLE_COUNT} battles across {ERA_COUNT} eras, six
               game modes, a daily challenge with a global leaderboard, and a companion Android app,{' '}
               <a
                 href="https://play.google.com/store/apps/details?id=com.harryhh.historydateguesser"

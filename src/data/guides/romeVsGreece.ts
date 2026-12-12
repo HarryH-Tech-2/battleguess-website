@@ -3,11 +3,11 @@ import type { Guide } from './types';
 export const romeVsGreece: Guide = {
   slug: 'ancient-rome-vs-ancient-greece-military-comparison',
   title: 'Ancient Rome vs Ancient Greece: A Military Comparison',
-  seoTitle: 'Rome vs Greece: Who Had the Better Military?',
+  seoTitle: 'Rome vs Greece – Which Ancient Army Was Stronger?',
   description:
-    'Phalanx against legion: how the two great military systems of the ancient world worked, and the battles at Cynoscephalae and Pydna that settled the argument.',
+    'Compare Rome and ancient Greece through four key battles, learn what changed at Pydna and try the Roman history picture quiz.',
   datePublished: '2026-04-03',
-  dateModified: '2026-10-19',
+  dateModified: '2026-12-12',
   readTime: '10 min read',
   tags: ['Rome', 'Greece', 'ancient warfare', 'tactics', 'military comparison'],
   image: '/guides/rome-vs-greece.webp',

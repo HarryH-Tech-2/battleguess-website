@@ -43,7 +43,7 @@ import { useGame, ROUNDS_PER_GAME } from './hooks/useGame';
 import { battleCoordinates } from './data/battleCoordinates';
 import { marksFromResults, playableShareUrl, sharerName } from './utils/shareLink';
 import { useImageGeneration } from './hooks/useImageGeneration';
-import { getBattlesByCivilization } from './data/battles/index';
+import { getBattleById, getBattlesByCivilization } from './data/battles/index';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import { useSoundEffects } from './hooks/useSoundEffects';
 import { useStats } from './hooks/useStats';
@@ -64,12 +64,12 @@ import { DAILY_BATTLE_COUNT, advanceStreak, getDailyNumber } from './utils/daily
 import { calculateScore } from './utils/scoring';
 import { analytics } from './utils/analytics';
 import type { GameMode } from './types';
-import { UNIQUE_BATTLE_COUNT, ERA_COUNT } from './data/siteStats';
 import { CREATOR_ID, ORGANIZATION_ID, SITE_LAUNCH_DATE } from './utils/schema';
 import './index.css';
 
 function App() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const homeUrl = i18n.language === 'en' ? 'https://battleguess.app/' : 'https://battleguess.app/' + i18n.language;
   const { state, actions, totalBattlesInPool, playedBattleIds } = useGame();
   const { getImageForBattle } = useImageGeneration();
   const { isMuted, toggleMute, currentTrackId, changeTrack, tracks } = useBackgroundMusic('/drum-tune.mp3');
@@ -106,6 +106,12 @@ function App() {
       actions.setMode(modeParam as GameMode);
       const url = new URL(window.location.href);
       url.searchParams.delete('mode');
+      const battleId = Number(params.get('battle'));
+      if (modeParam === 'map' && getBattleById(battleId) && battleCoordinates[battleId]) {
+        actions.startBattleById(battleId);
+        analytics.gameStart('map', 'mixed', 'all');
+        url.searchParams.delete('battle');
+      }
       window.history.replaceState({}, '', url.toString());
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -472,21 +478,21 @@ function App() {
       quiet={isPlaying || isResult || state.gameStatus === 'loading'}
     >
       <SEOHead
-        title="BattleGuess: Battle & War Guesser – Guess the Battle"
-        description={`A free battle and war guesser: see the picture, name the battle. ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII, plus a guess-the-year mode and a daily challenge.`}
+        title={t('discovery.title')}
+        description={t('discovery.description')}
         canonical="https://battleguess.app"
         path="/"
-        pageName="BattleGuess: Guess the Battle"
+        pageName={t('discovery.title')}
         datePublished={SITE_LAUNCH_DATE}
-        pageExtra={{ mainEntity: { '@id': 'https://battleguess.app/#app' } }}
+        pageExtra={{ mainEntity: { '@id': homeUrl + '#app' } }}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
-          '@id': 'https://battleguess.app/#app',
+          '@id': homeUrl + '#app',
           name: 'BattleGuess',
-          alternateName: 'BattleGuess: Guess the Battle',
-          url: 'https://battleguess.app',
-          description: `A free browser-based military history quiz. Identify ${UNIQUE_BATTLE_COUNT} famous battles from images across ${ERA_COUNT} eras and 5 game modes, from ancient Egypt to the World Wars.`,
+          alternateName: t('discovery.title'),
+          url: homeUrl,
+          description: t('discovery.description'),
           applicationCategory: 'GameApplication',
           applicationSubCategory: 'Educational trivia game',
           operatingSystem: 'Any (web browser)',
@@ -503,7 +509,7 @@ function App() {
           screenshot: 'https://battleguess.app/og-image.jpg',
           genre: ['Educational', 'Trivia', 'History'],
           keywords: 'guess the battle, military history quiz, history trivia game, daily history quiz',
-          inLanguage: 'en',
+          inLanguage: i18n.language,
           datePublished: SITE_LAUNCH_DATE,
         }}
       />
@@ -817,7 +823,7 @@ function App() {
                     {t('game.welcomeHeading')}
                   </h1>
                   <p className="text-sm sm:text-base text-gray-600 max-w-md mx-auto">
-                    {state.gameMode === 'reverse-year'
+                    {i18n.language !== 'en' ? t('gameModesData.' + state.gameMode + '.longDesc') : state.gameMode === 'reverse-year'
                       ? "You'll be given a battle name — can you guess the year it took place?"
                       : isMapMode
                         ? `You'll see a famous battle. Drop a pin where it was fought: the closer, the more points. ${ROUNDS_PER_GAME} battles per run.`
@@ -837,7 +843,7 @@ function App() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    Start Game
+                    {t('game.startGame')}
                   </Button>
                   <div className="flex justify-center">
                     <MusicTrackSelector

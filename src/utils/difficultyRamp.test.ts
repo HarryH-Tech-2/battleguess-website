@@ -26,7 +26,8 @@ describe('pickRampedBattle', () => {
   });
 
   it('respects an explicitly chosen difficulty', () => {
-    expect(pickRampedBattle(pool, [], 0, 'hard')?.difficulty).toBe('hard');
+    expect(pickRampedBattle(pool, [], 0, 'hard', () => 0)?.difficulty).toBe('hard');
+    expect(pickRampedBattle(pool, [1], 0, 'easy')).toBeUndefined();
   });
 
   it('returns undefined when every battle has been played', () => {

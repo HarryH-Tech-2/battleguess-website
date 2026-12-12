@@ -11,6 +11,9 @@ const distDir = resolve(__dirname, '..', 'dist');
 
 // Static file server for dist/
 function startServer(port) {
+  // Keep using the blank Vite shell once the homepage has been rendered.
+  // Otherwise a later route can match the homepage's <main> before React mounts.
+  const shell = readFileSync(resolve(distDir, 'index.html'));
   return new Promise((resolveP) => {
     const mimeTypes = {
       '.html': 'text/html',
@@ -41,7 +44,7 @@ function startServer(port) {
 
       // SPA fallback
       res.writeHead(200, { 'Content-Type': 'text/html' });
-      res.end(readFileSync(resolve(distDir, 'index.html')));
+      res.end(shell);
     });
 
     server.listen(port, () => {
@@ -80,7 +83,7 @@ function getRoutes() {
 }
 
 // Vercel rewrites every route that has no pre-rendered file (invalid battle
-// ids, the untranslated /fr and /es prefixes, client-only pages) to
+// ids, untranslated articles and client-only pages) to
 // /spa-shell.html. Before the pre-render overwrites dist/index.html with the
 // rendered homepage, keep a copy of the bare Vite shell and mark it noindex so
 // those fallback responses are never indexed as duplicates of the homepage.
@@ -155,6 +158,11 @@ async function prerender() {
         // Wait for React to mount and render the main landmark.
         await page.waitForSelector('main', { timeout: 10000 });
 
+        await page.waitForFunction(path => {
+          const canonical = document.querySelector('link[rel="canonical"]');
+          return canonical && new URL(canonical.href).pathname === path &&
+            document.querySelector('meta[name="robots"]')?.content === 'index, follow';
+        }, { timeout: 10000 }, route);
         const html = await page.content();
 
         // Sanity check: pre-rendered HTML should be meaningfully populated.

@@ -41,19 +41,19 @@ export function ContentNavbar() {
 
   return (
     <nav className="nav-cine sticky top-0 z-50" data-scrolled={scrolled ? '' : undefined}>
-      <div className="max-w-6xl mx-auto px-4 h-14 sm:h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-2 sm:px-4 h-14 sm:h-16 flex items-center justify-between">
         {/* Logo */}
         <LocaleLink to="/" className="flex items-center gap-2 group">
-          <div className="nav-cine__crest w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
+          <div className="nav-cine__crest w-8 h-8 sm:w-9 sm:h-9 hidden min-[390px]:flex items-center justify-center">
             <svg className="w-6 h-6 text-brass-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
             </svg>
           </div>
-          <span className="nav-cine__wordmark font-display text-[1.3rem] sm:text-[1.5rem] font-bold uppercase leading-none">BattleGuess</span>
+          <span className="nav-cine__wordmark font-display text-base min-[370px]:text-[1.2rem] sm:text-[1.5rem] font-bold uppercase leading-none">BattleGuess</span>
         </LocaleLink>
 
         {/* Desktop nav links */}
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden xl:flex items-center gap-1">
           {navLinks.map(link => (
             <LocaleLink
               key={link.to}
@@ -77,15 +77,17 @@ export function ContentNavbar() {
         </div>
 
         {/* Mobile hamburger */}
-        <div className="flex items-center gap-2 lg:hidden" ref={menuRef}>
+        <div className="flex items-center gap-1 sm:gap-2 xl:hidden" ref={menuRef}>
           <LanguageSwitcher compact tone="dark" />
           <LocaleLink
             to="/"
-            className="nav-cine__cta px-3 py-1.5 rounded-lg transition-colors"
+            className="nav-cine__cta px-2 sm:px-3 py-1.5 rounded-lg transition-colors"
           >
             {t('nav.play')}
           </LocaleLink>
           <button
+            aria-expanded={menuOpen}
+            aria-label={t('nav.menu')}
             onClick={() => setMenuOpen(!menuOpen)}
             className="nav-cine__icon p-2 rounded-lg transition-colors"
           >

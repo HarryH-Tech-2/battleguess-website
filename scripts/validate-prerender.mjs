@@ -1,3 +1,4 @@
+import { isTranslated, languagePath } from '../src/data/localizedRoutes.ts';
 // scripts/validate-prerender.mjs
 // Validates that prerendered pages contain expected content
 
@@ -87,6 +88,40 @@ for (const check of checks) {
     console.log(`PASS: ${check.path}`);
   }
 }
+
+// Check every submitted URL, including each language version. A successful
+// HTTP response alone can also mean the SPA fallback was served.
+const sitemap = readFileSync(resolve(distDir, 'sitemap.xml'), 'utf8');
+const paths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname));
+const titles = new Set();
+const descriptions = new Set();
+for (const path of paths) {
+  const file = resolve(distDir, '.' + path, 'index.html');
+  const html = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const lang = path.match(/^\/(fr|es)(?:\/|$)/)?.[1] ?? 'en';
+  const base = lang === 'en' ? path : path.slice(3) || '/';
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+  if (!canonical || new URL(canonical).pathname !== path || !html.includes('<html lang="' + lang + '"')
+      || !html.includes('name="robots" content="index, follow"') || !title || titles.has(title)
+      || !description || descriptions.has(description) || (html.match(/<h1\b/g) ?? []).length !== 1) {
+    console.error('FAIL metadata, heading or duplicate content on', path);
+    failures++;
+  }
+  titles.add(title);
+  descriptions.add(description);
+  if (isTranslated(base)) {
+    for (const code of ['en','fr','es','x-default']) {
+      const target = languagePath(base, code === 'x-default' ? 'en' : code);
+      if (!paths.has(target) || !html.includes('hreflang="' + code + '" href="https://battleguess.app' + target + '"')) {
+        console.error('FAIL missing language alternate', path, code);
+        failures++;
+      }
+    }
+  }
+}
+console.log('Checked metadata across', paths.size, 'URLs');
 
 if (failures > 0) {
   console.error(`\n${failures} validation failure(s). Prerendered output may be broken.`);

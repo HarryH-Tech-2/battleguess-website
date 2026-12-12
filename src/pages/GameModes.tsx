@@ -5,43 +5,46 @@ import { LocaleLink } from '../components/ui/LocaleLink';
 import { gameModeData } from '../data/gameModeData';
 import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
 import { SITE_LAUNCH_DATE } from '../utils/schema';
-import { UNIQUE_BATTLE_COUNT } from '../data/siteStats';
+import { useLanguagePrefix } from '../hooks/useLanguagePrefix';
+import { SITE_URL } from '../utils/schema';
 
 function GameModes() {
   const { t } = useTranslation();
+  const { currentLang, localePath } = useLanguagePrefix();
+  const url = SITE_URL + localePath('/modes');
 
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    '@id': 'https://battleguess.app/modes#modes',
-    name: 'BattleGuess game modes',
+    '@id': url + '#modes',
+    name: t('pages.modes.title'),
     numberOfItems: gameModeData.length,
     itemListElement: gameModeData.map((mode, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: t(`gameModesData.${mode.slug}.label`),
       description: t(`gameModesData.${mode.slug}.shortDesc`),
-      url: `https://battleguess.app/modes/${mode.slug}`,
+      url: url + '/' + mode.slug,
     })),
   };
 
   const jsonLd = [
     buildBreadcrumbJsonLd([
-      { name: 'Home', url: 'https://battleguess.app' },
-      { name: 'Game Modes', url: 'https://battleguess.app/modes' },
+      { name: 'BattleGuess', url: SITE_URL + localePath('/') },
+      { name: t('pages.modes.title'), url },
     ]),
     itemList,
   ];
 
   return (
     <ContentLayout
-      title="5 Ways to Play BattleGuess: Daily, Classic, Year, Campaign & Challenge"
-      description={`Choose Daily, Classic, Year, Campaign or Challenge mode and test your military history knowledge with ${UNIQUE_BATTLE_COUNT} battles from ancient Egypt to WWII. Free, no download.`}
+      title={t('discovery.modesTitle')}
+      description={t('discovery.modesDesc')}
       canonical="https://battleguess.app/modes"
       path="/modes"
       pageType="CollectionPage"
-      pageName="BattleGuess Game Modes"
-      pageExtra={{ mainEntity: { '@id': 'https://battleguess.app/modes#modes' } }}
+      pageName={t('pages.modes.title')}
+      pageExtra={{ mainEntity: { '@id': url + '#modes' } }}
       datePublished={SITE_LAUNCH_DATE}
       jsonLd={jsonLd}
     >
@@ -102,9 +105,10 @@ function GameModes() {
         transition={{ duration: 0.4, delay: 0.35 }}
         className="mt-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100"
       >
-        <h2 className="text-xl font-bold text-slate-800 mb-3">Which game mode should I start with?</h2>
+        <h2 className="text-xl font-bold text-slate-800 mb-3">{t('discovery.which')}</h2>
         <div className="text-slate-600 leading-relaxed space-y-3">
-          <p>
+          <p><LocaleLink to="/modes/map" className="font-semibold text-primary-700 underline">{t('gameModesData.map.label')}</LocaleLink> · {t('discovery.choice')}</p>
+          {currentLang === 'en' && <><p>
             New players usually start with <LocaleLink to="/modes/classic" className="font-semibold text-primary-700 hover:underline">Classic</LocaleLink>:
             pick an era and a difficulty, look at the picture, and name the battle with up to four hints.
             If you only have a few minutes, the <LocaleLink to="/modes/daily" className="font-semibold text-primary-700 hover:underline">Daily Challenge</LocaleLink>{' '}
@@ -117,7 +121,7 @@ function GameModes() {
             story text between missions, which is the best way to learn an era you do not know yet.{' '}
             <LocaleLink to="/modes/challenge" className="font-semibold text-primary-700 hover:underline">Challenge</LocaleLink> lets you send a link so a friend plays
             the exact same battles and you compare scores.
-          </p>
+          </p></>}
         </div>
       </motion.section>
     </ContentLayout>

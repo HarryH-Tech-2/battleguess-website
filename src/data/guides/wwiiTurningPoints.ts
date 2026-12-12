@@ -3,11 +3,11 @@ import type { Guide } from './types';
 export const wwiiTurningPoints: Guide = {
   slug: 'world-war-ii-turning-points',
   title: 'The Turning Points of World War II',
-  seoTitle: 'WW2 Turning Points: The 7 Key Battles That Changed the War',
+  seoTitle: '7 Turning Points of WW2 and Why They Mattered',
   description:
-    'What was the biggest turning point in WW2? The 7 key battles, from Britain and Moscow to Midway, Stalingrad, Kursk and D-Day, and what each changed.',
+    'Follow the war from the Battle of Britain to D-Day with seven turning points, a timeline of their effects and a five-round WWII quiz.',
   datePublished: '2026-01-29',
-  dateModified: '2026-11-25',
+  dateModified: '2026-12-12',
   readTime: '13 min read',
   tags: ['World War II', 'turning points', 'modern warfare', 'history'],
   image: '/guides/wwii-turning-points.webp',

@@ -55,6 +55,10 @@
     }
   ],
   "redirects": [
+    { "source": "/battles/21-battle-of-cr-cy", "destination": "/battles/21-battle-of-crecy", "permanent": true },
+    { "source": "/battles/21-battle-of-cr-u00e9cy", "destination": "/battles/21-battle-of-crecy", "permanent": true },
+    { "source": "/battles/91-siege-of-orl-ans", "destination": "/battles/91-siege-of-orleans", "permanent": true },
+    { "source": "/battles/91-siege-of-orl-u00e9ans", "destination": "/battles/91-siege-of-orleans", "permanent": true },
     { "source": "/daily", "destination": "/?mode=daily", "permanent": true },
 
     { "source": "/battles/226-:slug", "destination": "/battles/31-battle-of-kadesh", "permanent": true },
@@ -102,6 +106,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/quizzes/:path*", "destination": "/spa-shell.html" },
     { "source": "/ga.js", "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "SG" }], "destination": "/ga-off.js" },
     { "source": "/ga.js", "destination": "/ga-gate.js" },
     { "source": "/s/:code", "destination": "/api/share-page?c=:code" },

@@ -10,9 +10,10 @@ import { battleImages } from '../data/battleImages';
 import { battleCoordinates } from '../data/battleCoordinates';
 import { battleCollections } from '../data/battleCollections';
 import { guides } from '../data/guides';
+import { battleSources } from '../data/battleSources';
 import { battleDetails, wikipediaUrl } from '../data/battleDetails';
 import { getBattleSong } from '../data/battleSongs';
-import { buildBattleFaqs } from '../utils/battleFaqs';
+import { battleSummary, buildBattleFaqs } from '../utils/battleFaqs';
 import { BATTLE_CONTENT_UPDATED } from '../data/contentDates';
 import { buildBreadcrumbJsonLd } from '../utils/breadcrumbs';
 import {
@@ -31,7 +32,7 @@ import {
   formatYear,
   withArticle,
   battleSeoTitle,
-  battleMetaDescription,
+  truncateMetaDescription,
 } from '../utils/battleHelpers';
 
 const difficultyColors: Record<string, string> = {
@@ -122,11 +123,11 @@ function BattleDetail() {
   const eventId = `${canonicalUrl}#event`;
   const absoluteImage = imageUrl ? `${SITE_URL}${imageUrl}` : undefined;
 
-  // A one-sentence definition that answers "what was the X?" directly. Answer
-  // engines lift the first sentence of a page far more often than any other.
-  const leadSentence = details?.result
-    ? `${withArticle(battle.name)[0].toUpperCase()}${withArticle(battle.name).slice(1)} was fought in ${yearLabel} in ${battle.location} between ${details.belligerents}; ${details.result}`
-    : `${withArticle(battle.name)[0].toUpperCase()}${withArticle(battle.name).slice(1)} was fought in ${yearLabel} in ${battle.location}.`;
+  const reference = battleSources[canonicalBattle.id];
+  const date = reference?.date ?? yearLabel;
+  const faqs = buildBattleFaqs(battle, details);
+  const leadSentence = battleSummary(canonicalBattle, faqs[0].answer);
+  const citations = [reference?.url, details?.wikipedia && sourceUrl].filter(Boolean);
 
   const breadcrumbs = buildBreadcrumbJsonLd([
     { name: 'Home', url: SITE_URL },
@@ -139,7 +140,7 @@ function BattleDetail() {
     '@type': 'Article',
     '@id': articleId,
     headline: `${battle.name} (${yearLabel})`,
-    description: battle.description,
+    description: leadSentence,
     articleSection: eraName,
     inLanguage: 'en',
     isAccessibleForFree: true,
@@ -166,7 +167,7 @@ function BattleDetail() {
         caption: `Artwork depicting the ${battle.name}`,
       },
     }),
-    ...(sourceUrl && { citation: sourceUrl }),
+    ...(citations.length && { citation: citations }),
   };
 
   // Deliberately not typed as Event: Google treats every Event as a ticketed,
@@ -179,11 +180,10 @@ function BattleDetail() {
     '@id': eventId,
     name: battle.name,
     description: battle.description,
-    ...(sourceUrl && { sameAs: sourceUrl }),
+    ...(details?.wikipedia && { sameAs: sourceUrl }),
     subjectOf: { '@id': articleId },
   };
 
-  const faqs = buildBattleFaqs(battle, details);
   const faqPage = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -201,7 +201,7 @@ function BattleDetail() {
   return (
     <ContentLayout
       title={battleSeoTitle(battle, !!details?.result)}
-      description={battleMetaDescription(battle, details)}
+      description={truncateMetaDescription(leadSentence)}
       canonical={canonicalUrl}
       path={canonicalPath}
       pageName={`${battle.name} (${yearLabel})`}
@@ -252,11 +252,12 @@ function BattleDetail() {
           </h1>
 
           <p className="text-slate-500 text-lg mb-4">
-            {yearLabel} &middot; {battle.location}
+            {date} &middot; {battle.location}
           </p>
 
           <p className="battle-summary text-slate-700 text-lg leading-relaxed">
             {leadSentence}
+            {reference && <a className="text-sm font-semibold text-primary-800 underline ml-2" href={reference.url}>{reference.publisher}</a>}
           </p>
         </motion.header>
 
@@ -274,7 +275,7 @@ function BattleDetail() {
             </h2>
             <dl className="grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
               <dt className="text-slate-500 font-medium">Date</dt>
-              <dd className="text-slate-800 font-semibold">{yearLabel}</dd>
+              <dd className="text-slate-800 font-semibold">{date}</dd>
               <dt className="text-slate-500 font-medium">Location</dt>
               <dd className="text-slate-800">{battle.location}</dd>
               {details && (
@@ -304,6 +305,8 @@ function BattleDetail() {
             </dl>
           </div>
         </motion.section>
+
+        {coords && <LocaleLink className="block text-center font-semibold bg-primary-800 text-white rounded-xl py-3 mb-6 hover:bg-primary-700" to={`/?mode=map&battle=${battle.id}`}>Can you locate {withArticle(battle.name)} on the map? →</LocaleLink>}
 
         {/* Battle Image: the largest element on the page, so never lazy-loaded */}
         {imageUrl && (
@@ -399,6 +402,7 @@ function BattleDetail() {
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
             <h2 className="text-lg font-bold text-slate-700 mb-2">Sources and further reading</h2>
             <ul className="text-slate-600 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              {reference && <li><a href={reference.url} className="text-primary-700 font-medium hover:underline">{reference.publisher} · {battle.name}</a> — dates and historical context</li>}
               <li>
                 <a
                   href={sourceUrl}
@@ -408,7 +412,7 @@ function BattleDetail() {
                 >
                   {battle.name} on Wikipedia
                 </a>
-                {' '}for the full account, historiography and primary sources.
+                {' '}for further reading.
               </li>
               {song && (
                 <li>
@@ -433,7 +437,7 @@ function BattleDetail() {
               </li>
             </ul>
             <p className="text-xs text-slate-400 mt-3">
-              Entry last reviewed {formatReviewDate(dateModified)}.
+              Entry updated {formatReviewDate(dateModified)}.
             </p>
           </div>
         </motion.section>

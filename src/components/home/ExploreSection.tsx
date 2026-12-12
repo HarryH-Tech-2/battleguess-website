@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { LocaleLink } from '../ui/LocaleLink';
 import { getBattleById } from '../../data/battles';
 import { battleCollections } from '../../data/battleCollections';
@@ -33,6 +34,7 @@ const FEATURED_BATTLE_IDS = [
 ];
 
 const MODES: { slug: string; label: string; blurb: string }[] = [
+  { slug: 'map', label: 'Map', blurb: 'pinpoint the location of a battle' },
   { slug: 'classic', label: 'Classic', blurb: 'guess the battle from the picture' },
   { slug: 'daily', label: 'Daily Challenge', blurb: 'the same 5 battles for everyone, once a day' },
   { slug: 'reverse-year', label: 'Year Mode', blurb: 'name the year a battle was fought' },
@@ -41,6 +43,16 @@ const MODES: { slug: string; label: string; blurb: string }[] = [
 ];
 
 export function ExploreSection() {
+  const { t, i18n } = useTranslation();
+  if (i18n.language !== 'en') return (
+    <section className="rounded-2xl bg-sheet p-6">
+      <h2 className="text-2xl font-bold">{t('pages.modes.subtitle')}</h2>
+      <p className="my-4">{t('discovery.description')}</p>
+      <ul className="grid gap-3 sm:grid-cols-2">{MODES.map(m =>
+        <li key={m.slug}><LocaleLink className="font-bold underline text-primary-800" to={'/modes/' + m.slug}>{t('gameModesData.' + m.slug + '.label')}</LocaleLink> · {t('gameModesData.' + m.slug + '.shortDesc')}</li>)}</ul>
+      <LocaleLink className="inline-block mt-5 underline" to="/guides">{t('nav.guides')} →</LocaleLink>
+    </section>
+  );
   const featured = FEATURED_BATTLE_IDS
     .map(id => getBattleById(id))
     .filter((b): b is NonNullable<typeof b> => Boolean(b));
@@ -66,8 +78,12 @@ export function ExploreSection() {
           </p>
         </div>
 
+        <p className="flex gap-5 font-semibold underline text-primary-800 flex-wrap">
+          <LocaleLink to="/quizzes">History quizzes by topic</LocaleLink>
+          <LocaleLink to="/teachers">Free classroom worksheets</LocaleLink>
+        </p>
         <div className="space-y-3">
-          <h3 className="text-lg font-bold text-primary-800">Five ways to play</h3>
+          <h3 className="text-lg font-bold text-primary-800">Six ways to play</h3>
           <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm sm:text-base text-gray-600">
             {MODES.map(m => (
               <li key={m.slug}>

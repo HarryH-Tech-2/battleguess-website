@@ -1,3 +1,4 @@
+import { quizzes } from '../data/quizzes';
 import { motion } from 'framer-motion';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -59,6 +60,7 @@ function BattleCollectionDetail() {
   const ListTag = collection.ordering ? 'ol' : 'ul';
 
   const canonical = `https://battleguess.app/collections/${slug}`;
+  const quiz = quizzes.find(q => q.slug === (slug === 'world-war-two-battles' ? 'ww2-quiz' : slug));
   const listId = `${canonical}#list`;
 
   const itemList = {
@@ -157,6 +159,7 @@ function BattleCollectionDetail() {
           {collection.ordering === 'ranked' ? 'How this list is ranked' : collection.ordering === 'chronological' ? 'The war in brief' : 'What links these battles?'}
         </h2>
         <p className="text-slate-600 leading-relaxed">{collection.intro}</p>
+        {quiz && <LocaleLink className="mt-4 inline-block bg-primary-800 text-white px-5 py-3 rounded-xl" to={'/quizzes/' + quiz.slug}>Play the {quiz.title} →</LocaleLink>}
       </motion.section>
 
       {/* Tags */}

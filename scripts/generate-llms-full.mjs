@@ -26,85 +26,19 @@ const ERA_NAMES = {
   'south-america': 'South America',
 };
 
-const battleFiles = [
-  'ancientEgyptMesopotamia',
-  'ancientGreeceRome',
-  'medievalEurope',
-  'ottomanIslamic',
-  'eastAsia',
-  'colonialNapoleonic',
-  'americanWars',
-  'worldWars',
-  'southAmerica',
-];
-
-function unquote(raw) {
-  // Battle fields are plain string literals; unescape the common sequences.
-  return raw.replace(/\\"/g, '"').replace(/\\'/g, "'").replace(/\\n/g, ' ');
-}
-
-function parseBattles() {
-  const battles = [];
-  for (const file of battleFiles) {
-    const src = readFileSync(resolve(rootDir, `src/data/battles/${file}.ts`), 'utf-8');
-    const objects = src.split(/\n\s*\{\s*\n\s*id:/).slice(1);
-    let parsed = 0;
-    for (const chunk of objects) {
-      const body = 'id:' + chunk;
-      const id = Number(/id:\s*(\d+)/.exec(body)?.[1]);
-      const name = /name:\s*"((?:[^"\\]|\\.)*)"/.exec(body)?.[1];
-      const civ = /civilization:\s*['"]([^'"]+)['"]/.exec(body)?.[1];
-      const year = Number(/year:\s*(-?\d+)/.exec(body)?.[1]);
-      const location = /location:\s*"((?:[^"\\]|\\.)*)"/.exec(body)?.[1];
-      const description = /description:\s*"((?:[^"\\]|\\.)*)"/.exec(body)?.[1];
-      const difficulty = /difficulty:\s*"([a-z]+)"/.exec(body)?.[1];
-      if (!id || !name || !civ || Number.isNaN(year) || !description) continue;
-      parsed++;
-      battles.push({
-        id,
-        name: unquote(name),
-        civ,
-        year,
-        location: unquote(location ?? ''),
-        description: unquote(description),
-        difficulty,
-      });
-    }
-    if (parsed !== objects.length) {
-      console.warn(`  ${file}: parsed ${parsed} of ${objects.length} battle objects`);
-    }
-  }
-  return battles;
-}
-
-function parseFacts() {
-  const src = readFileSync(resolve(rootDir, 'src/data/battleFacts.ts'), 'utf-8');
-  const facts = {};
-  for (const m of src.matchAll(/^\s*(\d+):\s*"((?:[^"\\]|\\.)*)"/gm)) {
-    facts[Number(m[1])] = unquote(m[2]);
-  }
-  return facts;
-}
-
-function slug(b) {
-  return `${b.id}-${b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '')}`;
-}
+import { canonicalBattles } from './read-battles.mjs';
+import { getBattleSlug as slug } from '../src/utils/battleSlug.ts';
+import { battleSources } from '../src/data/battleSources.ts';
+import { battleDetails, wikipediaUrl } from '../src/data/battleDetails.ts';
+import { battleFacts } from '../src/data/battleFacts.ts';
 
 function formatYear(y) {
   return y < 0 ? `${Math.abs(y)} BCE` : `${y} CE`;
 }
 
 function generate() {
-  const facts = parseFacts();
-  const all = parseBattles();
-
-  // Canonical battle per name (lowest id), like the sitemap and encyclopedia.
-  const byName = new Map();
-  for (const b of all) {
-    const key = b.name.toLowerCase();
-    if (!byName.has(key) || byName.get(key).id > b.id) byName.set(key, b);
-  }
-  const battles = [...byName.values()];
+  const facts = battleFacts;
+  const battles = [...canonicalBattles.values()].map(b => ({ ...b, civ: b.civilization }));
   const eraCount = new Set(battles.map(b => b.civ)).size;
 
   const lines = [];
@@ -128,7 +62,8 @@ function generate() {
     lines.push(`## ${ERA_NAMES[civ]} (${eraBattles.length} battles)`);
     lines.push('');
     for (const b of eraBattles) {
-      const wiki = `https://en.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=${encodeURIComponent(b.name)}`;
+      const wiki = wikipediaUrl(b, battleDetails[b.id]);
+      const source = battleSources[b.id];
       lines.push(`### ${b.name} (${formatYear(b.year)})`);
       lines.push('');
       lines.push(`- Year: ${formatYear(b.year)}`);
@@ -138,6 +73,7 @@ function generate() {
       lines.push(`- Page: ${BASE_URL}/battles/${slug(b)}`);
       lines.push(`- Further reading: ${wiki}`);
       lines.push('');
+      if (source) lines.push(source.summary, '', source.publisher + ' · ' + source.url, '');
       lines.push(b.description);
       if (facts[b.id]) {
         lines.push('');

@@ -172,6 +172,8 @@ export function Footer() {
           <div>
             <div className="font-display text-base font-semibold tracking-wide text-brass-300 mb-2">{t('footer.play')}</div>
             <div className="space-y-1">
+              <a href="/quizzes" className="block text-sm text-white/80 hover:text-white">{t('nav.quizzes')}</a>
+              <LocaleLink to="/modes/map" className="block text-sm text-white/80 hover:text-white">{t('gameModesData.map.label')}</LocaleLink>
               <LocaleLink to="/modes/daily" className="block text-sm text-white/75 hover:text-white transition-colors">{t('footer.dailyChallenge')}</LocaleLink>
               <LocaleLink to="/modes/classic" className="block text-sm text-white/75 hover:text-white transition-colors">{t('footer.classic')}</LocaleLink>
               <LocaleLink to="/modes/campaign" className="block text-sm text-white/75 hover:text-white transition-colors">{t('footer.campaign')}</LocaleLink>
@@ -180,6 +182,7 @@ export function Footer() {
           <div>
             <div className="font-display text-base font-semibold tracking-wide text-brass-300 mb-2">{t('footer.info')}</div>
             <div className="space-y-1">
+              <a href="/teachers" className="block text-sm text-white/80 hover:text-white">{t('nav.teachers')}</a>
               <LocaleLink to="/about" className="block text-sm text-white/75 hover:text-white transition-colors">{t('nav.about')}</LocaleLink>
               <LocaleLink to="/faq" className="block text-sm text-white/75 hover:text-white transition-colors">{t('nav.faq')}</LocaleLink>
               <LocaleLink to="/about#contact" className="block text-sm text-white/75 hover:text-white transition-colors">{t('footer.contact')}</LocaleLink>

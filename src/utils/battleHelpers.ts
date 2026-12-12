@@ -1,9 +1,7 @@
 import type { Battle, CivilizationId } from '../types';
 import { civilizations } from '../data/civilizations';
 
-export function getBattleSlug(battle: Battle): string {
-  return `${battle.id}-${battle.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '')}`;
-}
+export { getBattleSlug } from './battleSlug';
 
 export function parseBattleId(param: string): number {
   return parseInt(param.split('-')[0], 10);

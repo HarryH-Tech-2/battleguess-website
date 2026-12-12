@@ -26,7 +26,8 @@ export function pickRampedBattle(
   selectedDifficulty: Difficulty | 'all',
   random: () => number = Math.random
 ): Battle | undefined {
-  const remaining = pool.filter(b => !playedIds.includes(b.id));
+  const remaining = pool.filter(b => !playedIds.includes(b.id) &&
+    (selectedDifficulty === 'all' || b.difficulty === selectedDifficulty));
   if (remaining.length === 0) return undefined;
 
   let candidates = remaining;

@@ -57,7 +57,7 @@ export const websiteJsonLd = {
   '@id': WEBSITE_ID,
   name: SITE_NAME,
   url: SITE_URL,
-  inLanguage: 'en',
+  inLanguage: ['en', 'fr', 'es'],
   publisher: { '@id': ORGANIZATION_ID },
 };
 

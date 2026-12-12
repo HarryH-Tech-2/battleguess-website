@@ -1,3 +1,5 @@
+import { ArticleQuiz } from '../components/game/ArticleQuiz';
+import { quizzes } from '../data/quizzes';
 import { motion } from 'framer-motion';
 import { ContentLayout } from '../components/layout/ContentLayout';
 import { LocaleLink } from '../components/ui/LocaleLink';
@@ -178,6 +180,7 @@ function BestHistoryQuizGames() {
           </p>
         </motion.header>
 
+        <ArticleQuiz quiz={quizzes[0]} embedded />
         {/* Comparison table */}
         <motion.section
           initial={{ opacity: 0, y: 15 }}
@@ -260,11 +263,12 @@ function BestHistoryQuizGames() {
               with the date, location, belligerents, result and a link to further reading.
             </li>
             <li>
-              Five ways to play:{' '}
+              Six ways to play{' '}
               <LocaleLink to="/modes/classic" className="text-primary-700 font-medium hover:underline">Classic</LocaleLink>,{' '}
               <LocaleLink to="/modes/daily" className="text-primary-700 font-medium hover:underline">Daily Challenge</LocaleLink>,{' '}
               <LocaleLink to="/modes/reverse-year" className="text-primary-700 font-medium hover:underline">Year mode</LocaleLink>,{' '}
-              <LocaleLink to="/modes/campaign" className="text-primary-700 font-medium hover:underline">Campaign</LocaleLink> and{' '}
+              <LocaleLink to="/modes/campaign" className="text-primary-700 font-medium hover:underline">Campaign</LocaleLink>,{' '}
+              <LocaleLink to="/modes/map" className="text-primary-700 font-medium hover:underline">Map</LocaleLink> and{' '}
               <LocaleLink to="/modes/challenge" className="text-primary-700 font-medium hover:underline">Challenge a friend</LocaleLink>.
             </li>
             <li>No account, no download and no paywall. An optional free account keeps your daily streak across devices.</li>

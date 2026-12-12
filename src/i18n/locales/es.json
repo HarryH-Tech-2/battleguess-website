@@ -8,7 +8,10 @@
     "faq": "FAQ",
     "about": "Acerca de",
     "guides": "Guías",
-    "language": "Idioma"
+    "language": "Idioma",
+    "quizzes": "Cuestionarios (inglés)",
+    "teachers": "Docentes (inglés)",
+    "menu": "Menú"
   },
   "promo": {
     "historyDateGuesserLine1": "¿Te gusta la historia? Prueba History Quiz: Guess the Date",
@@ -175,7 +178,7 @@
       "ctaSubtitle": "Lánzate y descubre cuántas batallas puedes identificar.",
       "features": {
         "aiImages": "Imágenes de batallas",
-        "gameModes": "5 modos de juego",
+        "gameModes": "6 modos de juego",
         "battles": "{{battles}} batallas",
         "eras": "{{eras}} épocas históricas"
       },
@@ -196,7 +199,7 @@
     },
     "modes": {
       "title": "Modos de juego",
-      "subtitle": "5 formas de poner a prueba tus conocimientos de historia militar",
+      "subtitle": "6 formas de poner a prueba tus conocimientos de historia militar",
       "rules": "Reglas",
       "strategy": "Estrategia y consejos",
       "backToModes": "Volver a modos de juego",
@@ -262,11 +265,11 @@
   "faqItems": {
     "0": {
       "question": "¿Qué es BattleGuess?",
-      "answer": "BattleGuess es un juego de cultura histórica en línea y gratuito en el que los jugadores identifican famosas batallas históricas a partir de imágenes. Abarca batallas desde el Antiguo Egipto y Mesopotamia hasta las Guerras Mundiales, con 5 modos de juego diferentes que incluyen clásico, año, campaña, desafío diario y desafíos multijugador."
+      "answer": "BattleGuess es un juego gratuito de historia. Sus seis modos permiten reconocer batallas, adivinar las fechas y situarlas en el mapa."
     },
     "1": {
       "question": "¿Cómo se juega a BattleGuess?",
-      "answer": "Se te muestra una imagen de una batalla histórica y debes adivinar de qué batalla se trata. Puedes usar pistas (a cambio de puntos) para ayudarte a identificarla. Elige entre 5 modos de juego: Clásico (identifica la batalla a partir de una imagen), Año (adivina cuándo ocurrió), Campaña (misiones progresivas), Diario (un nuevo desafío cada día) y Desafío (compite con amigos)."
+      "answer": "Elige una época y una dificultad e identifica la batalla ilustrada. Puedes pedir pistas a cambio de puntos. En el modo Mapa, marca dónde se libró la batalla."
     },
     "2": {
       "question": "¿Es gratis jugar a BattleGuess?",
@@ -278,7 +281,7 @@
     },
     "4": {
       "question": "¿Qué modos de juego están disponibles en BattleGuess?",
-      "answer": "BattleGuess ofrece 5 modos de juego: Clásico (identifica la batalla a partir de una imagen), Año (adivina cuándo ocurrió la batalla), Campaña (completa misiones temáticas), Desafío diario (una nueva batalla cada día) y Desafío (crea retos para compartir con amigos)."
+      "answer": "Los seis modos son Clásico, Año, Campaña, Desafío diario, Desafío y Mapa. En el modo Mapa ganas puntos al localizar cada batalla en un mapa mundial."
     },
     "5": {
       "question": "¿Cómo funciona la puntuación?",
@@ -327,35 +330,45 @@
       "shortDesc": "Las mismas 5 batallas para todos hoy",
       "longDesc": "¡Todos reciben las mismas 5 batallas cada día. Compara tu puntuación en la clasificación diaria!",
       "rules": "Cada día se selecciona un nuevo conjunto de 5 batallas compartido globalmente entre todos los jugadores: dos fáciles, dos medias y una difícil, de la más fácil a la más difícil. Tienes un solo intento por día, así que cada respuesta cuenta. Tu puntuación total en las 5 batallas se publica en la clasificación diaria, que se reinicia a medianoche UTC. Las pistas están disponibles pero cuestan puntos igual que en el modo Clásico. No puedes repetir el desafío diario una vez que lo hayas completado, así que tómate tu tiempo y piensa con cuidado.",
-      "strategy": "Como solo tienes una oportunidad por día, evita apresurarte. Estudia cada imagen a fondo antes de comprometerte con una respuesta. Guarda tus pistas para las batallas que realmente no puedas identificar en lugar de gastarlas al principio. Presta mucha atención a las pistas visuales como el terreno, los uniformes y los tipos de armas para delimitar la época antes de responder. Consulta la clasificación diaria después para ver cómo te fue y aprender de las batallas que fallaste."
+      "strategy": "Como solo tienes una oportunidad por día, evita apresurarte. Estudia cada imagen a fondo antes de comprometerte con una respuesta. Guarda tus pistas para las batallas que realmente no puedas identificar en lugar de gastarlas al principio. Presta mucha atención a las pistas visuales como el terreno, los uniformes y los tipos de armas para delimitar la época antes de responder. Consulta la clasificación diaria después para ver cómo te fue y aprender de las batallas que fallaste.",
+      "seoTitle": "Diario – Las mismas 5 batallas para todos hoy | BattleGuess",
+      "seoDescription": "¡Todos reciben las mismas 5 batallas cada día. Compara tu puntuación en la clasificación diaria!"
     },
     "classic": {
       "label": "Clásico",
       "shortDesc": "Adivina la batalla a partir de la imagen",
       "longDesc": "¡Mira una imagen de una famosa batalla e intenta adivinar cuál es. Usa las pistas si te quedas atascado!",
       "rules": "Se te presenta una imagen que representa una batalla histórica. Tu objetivo es escribir correctamente el nombre de la batalla. Tienes acceso a 4 pistas por ronda, cada una con un costo de 25 puntos. Los puntos se otorgan según la dificultad de la batalla: las batallas fáciles, medias y difíciles tienen valores de puntos base crecientes. Las respuestas correctas aumentan tu racha, que otorga puntos de bonificación por aciertos consecutivos.",
-      "strategy": "Comienza examinando la imagen en busca de detalles específicos de la época, como estilos de armadura, armas y paisaje. Las batallas antiguas suelen mostrar escudos, lanzas y terreno mediterráneo, mientras que las batallas de las Guerras Mundiales muestran trincheras, tanques o uniformes modernos. Si la imagen muestra combate naval, reduce tus opciones a batallas navales famosas. Usa las pistas de forma selectiva: la primera pista suele ser una pista general de la época que puede evitarte una respuesta incorrecta. Construir y mantener una racha es una de las mejores maneras de maximizar tu puntuación general."
+      "strategy": "Comienza examinando la imagen en busca de detalles específicos de la época, como estilos de armadura, armas y paisaje. Las batallas antiguas suelen mostrar escudos, lanzas y terreno mediterráneo, mientras que las batallas de las Guerras Mundiales muestran trincheras, tanques o uniformes modernos. Si la imagen muestra combate naval, reduce tus opciones a batallas navales famosas. Usa las pistas de forma selectiva: la primera pista suele ser una pista general de la época que puede evitarte una respuesta incorrecta. Construir y mantener una racha es una de las mejores maneras de maximizar tu puntuación general.",
+      "seoTitle": "Clásico – Adivina la batalla a partir de la imagen | BattleGuess",
+      "seoDescription": "¡Mira una imagen de una famosa batalla e intenta adivinar cuál es. Usa las pistas si te quedas atascado!"
     },
     "reverse-year": {
       "label": "Año",
       "shortDesc": "Adivina cuándo ocurrió",
       "longDesc": "Se te dará el nombre de una batalla; adivina en qué año tuvo lugar. Un margen de 10 años se cuenta como correcto.",
       "rules": "En el modo Año se te dice el nombre de una batalla y debes adivinar el año en que ocurrió. Tu respuesta se considera correcta si está dentro de un margen de 10 años respecto a la fecha real. Cuanto más cerca esté tu respuesta del año exacto, más puntos obtienes. Las batallas abarcan desde la historia antigua (fechas a.C.) hasta el siglo XX. No se muestra ninguna imagen; este modo evalúa tu conocimiento cronológico puro de la historia militar.",
-      "strategy": "Ancla tu conocimiento en hitos históricos importantes. Por ejemplo, la caída de Roma fue en el 476 d.C., la conquista normanda fue en 1066 y la Primera Guerra Mundial comenzó en 1914. Usa estos puntos de referencia para estimar fechas de batallas menos conocidas. Aprende el siglo aproximado de cada civilización y época importante en BattleGuess, y estarás dentro del rango para la mayoría de las batallas. Recuerda que las fechas a.C. cuentan hacia atrás, así que la Batalla de las Termópilas (480 a.C.) es anterior a la Batalla de Accio (31 a.C.). Incluso una respuesta aproximada dentro de 10 años otorga puntos, así que nunca dejes una ronda en blanco."
+      "strategy": "Ancla tu conocimiento en hitos históricos importantes. Por ejemplo, la caída de Roma fue en el 476 d.C., la conquista normanda fue en 1066 y la Primera Guerra Mundial comenzó en 1914. Usa estos puntos de referencia para estimar fechas de batallas menos conocidas. Aprende el siglo aproximado de cada civilización y época importante en BattleGuess, y estarás dentro del rango para la mayoría de las batallas. Recuerda que las fechas a.C. cuentan hacia atrás, así que la Batalla de las Termópilas (480 a.C.) es anterior a la Batalla de Accio (31 a.C.). Incluso una respuesta aproximada dentro de 10 años otorga puntos, así que nunca dejes una ronda en blanco.",
+      "seoTitle": "Año – Adivina cuándo ocurrió | BattleGuess",
+      "seoDescription": "Se te dará el nombre de una batalla; adivina en qué año tuvo lugar. Un margen de 10 años se cuenta como correcto."
     },
     "campaign": {
       "label": "Campaña",
       "shortDesc": "Juega a través de la historia",
       "longDesc": "Sigue una narrativa a través de campañas históricas como El Ascenso de Roma o La Apuesta de Napoleón.",
       "rules": "El modo Campaña presenta campañas narrativas temáticas, cada una compuesta por una serie de misiones progresivas centradas en un período histórico o comandante específico. Las misiones aumentan en dificultad a medida que avanzas en la campaña. Debes completar cada misión para desbloquear la siguiente. Cada campaña cuenta una historia, proporcionando contexto histórico entre batallas. Tu rendimiento en todas las misiones contribuye a una puntuación de campaña, y completar una campaña entera desbloquea logros.",
-      "strategy": "Lee atentamente el texto narrativo entre misiones; a menudo contiene pistas sobre la próxima batalla que enfrentarás. Como las campañas están organizadas por épocas o comandantes específicos, estudiar ese período antes de comenzar te dará una ventaja significativa. Las primeras misiones de cada campaña suelen ser más fáciles, así que úsalas para ganar impulso y construir una racha sólida antes de que aumente la dificultad. Si te cuesta con una misión, toma nota de la batalla y estúdiala antes de volver a intentarlo. El modo Campaña es una de las mejores maneras de aprender sistemáticamente un período específico de la historia militar."
+      "strategy": "Lee atentamente el texto narrativo entre misiones; a menudo contiene pistas sobre la próxima batalla que enfrentarás. Como las campañas están organizadas por épocas o comandantes específicos, estudiar ese período antes de comenzar te dará una ventaja significativa. Las primeras misiones de cada campaña suelen ser más fáciles, así que úsalas para ganar impulso y construir una racha sólida antes de que aumente la dificultad. Si te cuesta con una misión, toma nota de la batalla y estúdiala antes de volver a intentarlo. El modo Campaña es una de las mejores maneras de aprender sistemáticamente un período específico de la historia militar.",
+      "seoTitle": "Campaña – Juega a través de la historia | BattleGuess",
+      "seoDescription": "Sigue una narrativa a través de campañas históricas como El Ascenso de Roma o La Apuesta de Napoleón."
     },
     "challenge": {
       "label": "Desafío",
       "shortDesc": "Desafía a un amigo",
       "longDesc": "¡Juega una serie de batallas, luego comparte un enlace. Tu amigo juega las mismas batallas e intenta superar tu puntuación!",
       "rules": "En el modo Desafío juegas una serie de batallas y tu puntuación queda registrada. Al terminar, recibes un enlace único para compartir. Cuando alguien abre ese enlace, juega exactamente las mismas batallas en el mismo orden y bajo las mismas condiciones. Luego se comparan ambas puntuaciones para que puedas ver quién lo hizo mejor. Las pistas, la puntuación y la dificultad funcionan igual que en el modo Clásico. Cada enlace de desafío se puede compartir con varias personas, creando una mini-competencia entre amigos.",
-      "strategy": "Al crear un desafío, juega con cuidado y apunta a tu puntuación más alta posible; tu puntuación es el punto de referencia que tus amigos intentarán superar. Evita usar pistas si puedes para que tu puntuación sea más difícil de superar. Al recibir un desafío, trátalo mentalmente como una sesión contrarreloj aunque no haya temporizador, porque la concentración y la precisión determinarán quién gana. Después de comparar puntuaciones, comenten las batallas en las que cada uno tuvo dificultades; es una excelente manera de aprender juntos. Comparte desafíos en redes sociales o en grupos para conseguir más participantes y resultados más competitivos."
+      "strategy": "Al crear un desafío, juega con cuidado y apunta a tu puntuación más alta posible; tu puntuación es el punto de referencia que tus amigos intentarán superar. Evita usar pistas si puedes para que tu puntuación sea más difícil de superar. Al recibir un desafío, trátalo mentalmente como una sesión contrarreloj aunque no haya temporizador, porque la concentración y la precisión determinarán quién gana. Después de comparar puntuaciones, comenten las batallas en las que cada uno tuvo dificultades; es una excelente manera de aprender juntos. Comparte desafíos en redes sociales o en grupos para conseguir más participantes y resultados más competitivos.",
+      "seoTitle": "Desafío – Desafía a un amigo | BattleGuess",
+      "seoDescription": "¡Juega una serie de batallas, luego comparte un enlace. Tu amigo juega las mismas batallas e intenta superar tu puntuación!"
     },
     "map": {
       "label": "Mapa",
@@ -366,5 +379,16 @@
       "seoTitle": "Mapa de batallas – Sitúa batallas famosas | BattleGuess",
       "seoDescription": "Un juego gratuito de geografía militar: mira una batalla famosa, coloca un pin donde se libró y suma puntos según la distancia."
     }
+  },
+  "discovery": {
+    "title": "BattleGuess – Quiz de historia militar gratis",
+    "description": "Adivina 227 batallas de 9 épocas a partir de escenas ilustradas. Identifica fechas, sitúa las batallas en el mapa o juega al desafío diario.",
+    "modesTitle": "6 modos de juego de historia militar | BattleGuess",
+    "modesDesc": "Elige entre seis modos gratuitos. Reconoce batallas, adivina el año, sitúalas en el mapa o comparte un desafío con tus amigos.",
+    "how": "¿Cómo se juega en el modo {{mode}}?",
+    "which": "¿Qué modo elijo?",
+    "choice": "Empieza por el modo Clásico para reconocer las ilustraciones o prueba el modo Mapa para practicar geografía. El desafío diario ofrece las mismas cinco batallas a todos los jugadores.",
+    "noStreak": "Aún sin racha",
+    "streak": "Racha de {{streak}} días"
   }
 }

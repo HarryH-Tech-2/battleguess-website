@@ -1,3 +1,6 @@
+import { GuideComparison } from '../components/guides/GuideComparison';
+import { ArticleQuiz } from '../components/game/ArticleQuiz';
+import { quizForGuide } from '../data/quizzes';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useParams } from 'react-router-dom';
@@ -162,6 +165,9 @@ function GuideDetail() {
           <p className="guide-lead text-slate-700 text-lg leading-relaxed">{renderInline(guide.lead, seen, 'lead')}</p>
         </motion.header>
 
+        <ArticleQuiz key={guide.slug} quiz={quizForGuide(guide.slug, guide.relatedBattleIds, guide.title)} embedded />
+        <GuideComparison slug={guide.slug} />
+
         {/* Hero image */}
         <motion.figure
           initial={{ opacity: 0, y: 15 }}
@@ -228,6 +234,7 @@ function GuideDetail() {
           </ol>
         </nav>
 
+        <p className="mb-7 text-primary-800"><a href="#play" className="underline font-semibold">Try the illustrated quiz</a> · <LocaleLink className="underline" to="/modes/map">Explore Map mode</LocaleLink></p>
         {/* Sections */}
         <div className="space-y-10 mb-12">
           {guide.sections.map((section, index) => (
@@ -331,7 +338,7 @@ function GuideDetail() {
         {/* CTA */}
         <div className="bg-gradient-to-br from-primary-50 to-emerald-100/50 rounded-2xl p-8 border border-primary-200/50 text-center mb-12">
           <h2 className="text-xl font-bold text-slate-800 mb-2">Can you name these battles from a picture?</h2>
-          <p className="text-slate-600 mb-5">Every battle in this guide is in the game. Try today&apos;s Daily Challenge or pick an era in Classic mode.</p>
+          <p className="text-slate-600 mb-5"><a href="#play" className="underline">Play this guide’s quiz</a> or try today’s Daily Challenge.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <LocaleLink to="/modes/daily" className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-primary-200 transition-all">
               Play the Daily Challenge

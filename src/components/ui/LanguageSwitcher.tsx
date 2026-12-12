@@ -1,14 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguagePrefix } from '../../hooks/useLanguagePrefix';
 import { supportedLanguages } from '../../i18n';
 
 const languageLabels: Record<string, { flag: string; label: string }> = {
   en: { flag: 'EN', label: 'English' },
-  fr: { flag: 'FR', label: 'Francais' },
-  es: { flag: 'ES', label: 'Espanol' },
+  fr: { flag: 'FR', label: 'Français' },
+  es: { flag: 'ES', label: 'Español' },
 };
 
 interface LanguageSwitcherProps {
@@ -22,7 +21,6 @@ export function LanguageSwitcher({ compact, tone = 'light' }: LanguageSwitcherPr
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { currentLang, switchLanguagePath } = useLanguagePrefix();
-  const { i18n } = useTranslation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -39,7 +37,6 @@ export function LanguageSwitcher({ compact, tone = 'light' }: LanguageSwitcherPr
   function handleSelect(lang: string) {
     if (lang !== currentLang) {
       const path = switchLanguagePath(lang);
-      i18n.changeLanguage(lang);
       navigate(path);
     }
     setOpen(false);

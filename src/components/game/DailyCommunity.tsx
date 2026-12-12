@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { DailyCommunity as DailyCommunityData } from '../../services/dailyApi';
@@ -17,10 +18,11 @@ interface StreakChipProps {
 }
 
 export function StreakChip({ streak, emphasis = false, justGrew = false }: StreakChipProps) {
+  const { t } = useTranslation();
   if (streak <= 0) {
     return (
       <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-gray-300 px-3 py-1 text-xs font-medium text-gray-500">
-        No streak yet
+        {t('discovery.noStreak')}
       </span>
     );
   }
@@ -35,7 +37,7 @@ export function StreakChip({ streak, emphasis = false, justGrew = false }: Strea
       title={`${streak} consecutive days of the Daily Challenge`}
     >
       <span aria-hidden="true">🔥</span>
-      {streak}-day streak
+      {t('discovery.streak', { streak })}
       {justGrew && <span className="text-[10px] font-semibold text-orange-600">+1</span>}
     </motion.span>
   );

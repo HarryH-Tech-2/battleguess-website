@@ -8,7 +8,10 @@
     "faq": "FAQ",
     "about": "About",
     "guides": "Guides",
-    "language": "Language"
+    "language": "Language",
+    "quizzes": "Quizzes",
+    "teachers": "Teachers",
+    "menu": "Menu"
   },
   "promo": {
     "historyDateGuesserLine1": "Love history? Try History Quiz: Guess the Date",
@@ -175,7 +178,7 @@
       "ctaSubtitle": "Jump in and see how many battles you can identify.",
       "features": {
         "aiImages": "Battle Images",
-        "gameModes": "5 Game Modes",
+        "gameModes": "6 Game Modes",
         "battles": "{{battles}} Battles",
         "eras": "{{eras}} Historical Eras"
       },
@@ -196,7 +199,7 @@
     },
     "modes": {
       "title": "Game Modes",
-      "subtitle": "5 ways to test your military history knowledge",
+      "subtitle": "6 ways to test your military history knowledge",
       "rules": "Rules",
       "strategy": "Strategy & Tips",
       "backToModes": "Back to Game Modes",
@@ -262,11 +265,11 @@
   "faqItems": {
     "0": {
       "question": "What is BattleGuess?",
-      "answer": "BattleGuess is a free online history trivia game where players identify famous historical battles from images. It covers battles from ancient Egypt and Mesopotamia through to the World Wars, with 5 different game modes including classic, year, campaign, daily challenge, and multiplayer challenges."
+      "answer": "BattleGuess is a free online history quiz. Identify battles from illustrations, guess their dates or locate them on a map. The game has six modes and requires no download."
     },
     "1": {
       "question": "How do you play BattleGuess?",
-      "answer": "You are shown an image of a historical battle and must guess which battle it depicts. You can use hints (at a point cost) to help identify the battle. Choose from 5 game modes: Classic (identify the battle from an image), Year (guess when it took place), Campaign (progressive missions), Daily (new challenge every day), and Challenge (compete with friends)."
+      "answer": "Choose an era and difficulty, then identify the battle in the illustration. You can reveal clues for a small point cost. In Map mode, place a pin where you think the battle happened."
     },
     "2": {
       "question": "Is BattleGuess free to play?",
@@ -278,7 +281,7 @@
     },
     "4": {
       "question": "What game modes are available in BattleGuess?",
-      "answer": "BattleGuess offers 5 game modes: Classic (identify the battle from an image), Year (guess when the battle took place), Campaign (complete themed missions), Daily Challenge (new battle every day), and Challenge (create shareable challenges for friends)."
+      "answer": "The six game modes are Classic, Year, Campaign, Daily Challenge, Challenge and Map. In Map mode you earn points for pinpointing where a battle took place."
     },
     "5": {
       "question": "How does scoring work?",
@@ -376,5 +379,16 @@
       "seoTitle": "War Map Guesser – Pin Famous Battles on the Map | BattleGuess",
       "seoDescription": "A free war guesser for map fans: see a famous battle, drop a pin where it was fought, and score by distance. 10 battles a run, from ancient Egypt to WWII."
     }
+  },
+  "discovery": {
+    "title": "BattleGuess: Battle & War Guesser – Guess the Battle",
+    "description": "A free battle and war guesser. Identify 227 battles across 9 eras, guess the year, pinpoint battles on a map or try a daily challenge.",
+    "modesTitle": "6 Ways to Play BattleGuess – Daily, Classic, Year, Map and More",
+    "modesDesc": "Choose Daily, Classic, Year, Map, Campaign or Challenge mode and test your military history knowledge with 227 battles. Free, no download.",
+    "how": "How does {{mode}} mode work?",
+    "which": "Which game mode should I start with?",
+    "choice": "Try Map to place battles on a world map and see how close you get.",
+    "noStreak": "No streak yet",
+    "streak": "{{streak}}-day streak"
   }
 }

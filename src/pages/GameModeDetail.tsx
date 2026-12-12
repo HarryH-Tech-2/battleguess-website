@@ -1,3 +1,5 @@
+import { useLanguagePrefix } from '../hooks/useLanguagePrefix';
+import { SITE_URL } from '../utils/schema';
 import { motion } from 'framer-motion';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +17,7 @@ function GameModeDetail() {
   const { modeId } = useParams<{ modeId: string }>();
   const mode = modeId ? getGameModeBySlug(modeId) : undefined;
   const { t } = useTranslation();
+  const { localePath, currentLang } = useLanguagePrefix();
 
   if (!mode) {
     return (
@@ -22,7 +25,7 @@ function GameModeDetail() {
         title="Mode Not Found | BattleGuess"
         description="The requested game mode could not be found."
         canonical="https://battleguess.app/modes"
-        path="/modes"
+        robots="noindex, follow"
       >
         <div className="text-center py-16">
           <div className="text-6xl mb-4">🔍</div>
@@ -50,8 +53,8 @@ function GameModeDetail() {
   const seoTitle = t(`gameModesData.${mode.slug}.seoTitle`, { defaultValue: `${label} Mode | BattleGuess` });
   const seoDescription = t(`gameModesData.${mode.slug}.seoDescription`, { defaultValue: longDesc, battles: UNIQUE_BATTLE_COUNT });
 
-  const canonical = `https://battleguess.app/modes/${mode.slug}`;
-  const samples = getModeSampleQuestions(mode.slug);
+  const canonical = SITE_URL + localePath('/modes/' + mode.slug);
+  const samples = currentLang === 'en' ? getModeSampleQuestions(mode.slug) : [];
 
   // Quiz markup for the sample rounds shown on the page. Flashcard is the
   // schema.org question type for a prompt with one short correct answer.
@@ -80,8 +83,8 @@ function GameModeDetail() {
 
   const jsonLd = [
     buildBreadcrumbJsonLd([
-      { name: 'Home', url: 'https://battleguess.app' },
-      { name: 'Game Modes', url: 'https://battleguess.app/modes' },
+      { name: 'BattleGuess', url: SITE_URL + localePath('/') },
+      { name: t('pages.modes.title'), url: SITE_URL + localePath('/modes') },
       { name: label, url: canonical },
     ]),
     ...(quiz ? [quiz] : []),
@@ -93,7 +96,7 @@ function GameModeDetail() {
       description={seoDescription}
       canonical={canonical}
       path={`/modes/${mode.slug}`}
-      pageName={`${label} mode`}
+      pageName={label}
       datePublished={SITE_LAUNCH_DATE}
       speakable={['.mode-rules']}
       jsonLd={jsonLd}
@@ -140,7 +143,7 @@ function GameModeDetail() {
       >
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mode-rules">
           <h2 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
-            <span className="text-lg" aria-hidden="true">📋</span> How does {label} mode work?
+            <span className="text-lg" aria-hidden="true">📋</span> {t('discovery.how', { mode: label })}
           </h2>
           <p className="text-slate-600 leading-relaxed">{rules}</p>
         </div>

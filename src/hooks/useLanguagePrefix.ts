@@ -1,3 +1,4 @@
+import { languagePath } from '../data/localizedRoutes';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { isSupportedLanguage } from '../i18n';
@@ -10,7 +11,7 @@ export function useLanguagePrefix() {
   const prefix = currentLang === 'en' ? '' : `/${currentLang}`;
 
   function localePath(path: string): string {
-    return `${prefix}${path}`;
+    return languagePath(path, currentLang);
   }
 
   /**
@@ -24,7 +25,7 @@ export function useLanguagePrefix() {
       basePath = pathname.replace(`/${currentLang}`, '') || '/';
     }
     if (targetLang === 'en') return basePath;
-    return `/${targetLang}${basePath}`;
+    return languagePath(basePath, targetLang);
   }
 
   return { currentLang, prefix, localePath, switchLanguagePath };

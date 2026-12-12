@@ -8,13 +8,13 @@ import type { CivilizationId } from '../types';
  * ignore.
  */
 export const BATTLE_CONTENT_UPDATED: Record<CivilizationId, string> = {
-  'ancient-egypt-mesopotamia': '2026-09-26',
-  'ancient-greece-rome': '2026-09-26',
-  'medieval-europe': '2026-09-26',
-  'ottoman-islamic': '2026-09-26',
-  'east-asia': '2026-09-26',
-  'colonial-napoleonic': '2026-09-26',
-  'american-wars': '2026-09-26',
-  'world-wars': '2026-09-26',
-  'south-america': '2026-09-26',
+  'ancient-egypt-mesopotamia': '2026-12-12',
+  'ancient-greece-rome': '2026-12-12',
+  'medieval-europe': '2026-12-12',
+  'ottoman-islamic': '2026-12-12',
+  'east-asia': '2026-12-12',
+  'colonial-napoleonic': '2026-12-12',
+  'american-wars': '2026-12-12',
+  'world-wars': '2026-12-12',
+  'south-america': '2026-12-12',
 };

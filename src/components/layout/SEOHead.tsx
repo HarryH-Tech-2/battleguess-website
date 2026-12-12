@@ -1,3 +1,6 @@
+import { useParams } from 'react-router-dom';
+import { isTranslated, languagePath } from '../../data/localizedRoutes';
+import { SITE_URL } from '../../utils/schema';
 import { useEffect } from 'react';
 import {
   buildWebPageJsonLd,
@@ -11,11 +14,6 @@ interface SEOHeadProps {
   title: string;
   description: string;
   canonical: string;
-  /**
-   * Previously used to emit per-page hreflang alternates. Kept as an optional
-   * prop so existing callers don't need to change while real content
-   * translations are being built out.
-   */
   path?: string;
   /** Page-specific entities (Article, ItemList, BreadcrumbList, ...). */
   jsonLd?: object | object[];
@@ -47,7 +45,8 @@ function setMetaTag(property: string, content: string, isProperty = false) {
 export function SEOHead({
   title,
   description,
-  canonical,
+  canonical: original,
+  path,
   jsonLd,
   ogImage,
   robots = 'index, follow',
@@ -58,11 +57,15 @@ export function SEOHead({
   dateModified,
   speakable,
 }: SEOHeadProps) {
+  const { lang } = useParams();
+  const language = lang === 'fr' || lang === 'es' ? lang : 'en';
+  const translated = !!path && isTranslated(path) && !robots.includes('noindex');
+  const canonical = translated ? SITE_URL + languagePath(path, language) : original;
   useEffect(() => {
     document.title = title;
 
     setMetaTag('description', description);
-    setMetaTag('robots', robots);
+    setMetaTag('robots', lang && !translated ? 'noindex, follow' : robots);
     setMetaTag('og:title', title, true);
     setMetaTag('og:description', description, true);
     setMetaTag('og:url', canonical, true);
@@ -83,12 +86,16 @@ export function SEOHead({
     }
     canonicalLink.href = canonical;
 
-    // Hreflang alternates are intentionally not emitted: the /fr and /es
-    // routes exist at runtime but the underlying content (battle descriptions,
-    // etc.) is still English, so pointing hreflang at them would cause
-    // duplicate-content penalties. Re-enable once body content is actually
-    // translated.
     document.querySelectorAll('link[hreflang]').forEach(el => el.remove());
+    if (translated) {
+      for (const code of ['en', 'fr', 'es', 'x-default']) {
+        const link = document.createElement('link');
+        link.rel = 'alternate';
+        link.hreflang = code;
+        link.href = SITE_URL + languagePath(path, code === 'x-default' ? 'en' : code);
+        document.head.appendChild(link);
+      }
+    }
 
     // JSON-LD: one page entity whose name/url match this page, the site-wide
     // Organization / WebSite / creator entities, then page-specific items.
@@ -105,7 +112,7 @@ export function SEOHead({
       extra: pageExtra,
     });
     const pageItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-    const items = [pageEntity, websiteJsonLd, organizationJsonLd, creatorJsonLd, ...pageItems];
+    const items = [{ ...pageEntity, inLanguage: translated ? language : 'en' }, websiteJsonLd, organizationJsonLd, creatorJsonLd, ...pageItems];
     items.forEach((item, index) => {
       const script = document.createElement('script');
       script.className = 'seo-jsonld';
@@ -119,6 +126,7 @@ export function SEOHead({
       document.querySelectorAll('.seo-jsonld').forEach(el => el.remove());
     };
   }, [
+    path, lang, language, translated,
     title,
     description,
     canonical,

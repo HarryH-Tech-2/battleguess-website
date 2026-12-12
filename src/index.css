@@ -536,3 +536,9 @@
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-primary-400;
 }
+
+@media print {
+  body:has(.teacher-sheet) :is(#root, #root > div, main) > :not(:has(.teacher-sheet), .teacher-sheet) { display: none !important; }
+  body:has(.teacher-sheet) :is(#root, #root > div, main) { display: block; margin: 0; padding: 0; min-height: 0; }
+  .teacher-sheet { color: black; margin: 0; }
+}

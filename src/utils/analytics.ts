@@ -9,6 +9,12 @@ function event(name: string, params?: Record<string, string | number | boolean>)
 }
 
 export const analytics = {
+  quizStart(quiz: string, placement: 'guide' | 'quiz') {
+    event('game_start', { game_mode: 'themed', quiz, placement });
+  },
+  quizComplete(quiz: string, correct: number, total: number) {
+    event('game_completed', { game_mode: 'themed', quiz, correct_guesses: correct, rounds: total });
+  },
   gameStart(mode: string, difficulty: string, civilization: string) {
     event('game_start', { game_mode: mode, difficulty, civilization });
   },

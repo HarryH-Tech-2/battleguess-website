@@ -3,11 +3,11 @@ import type { Guide } from './types';
 export const greatestCommanders: Guide = {
   slug: 'greatest-military-commanders-of-all-time',
   title: 'The Greatest Military Commanders of All Time',
-  seoTitle: 'The 10 Greatest Military Leaders of All Time, Ranked',
+  seoTitle: '10 Greatest Generals of All Time, Ranked by Their Record',
   description:
-    'Alexander, Hannibal, Caesar, Genghis Khan and Napoleon: what made them great, the battles that prove it, and the commanders the usual lists leave out.',
+    'Compare ten military leaders, including Alexander, Hannibal and Napoleon. See their defining battles, how the ranking works and try a five-question quiz.',
   datePublished: '2026-01-12',
-  dateModified: '2026-10-31',
+  dateModified: '2026-12-12',
   readTime: '12 min read',
   tags: ['commanders', 'generals', 'leadership', 'strategy'],
   image: '/guides/military-commanders.webp',

@@ -4,6 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { ensureLocaleLoaded, isSupportedLanguage, type SupportedLanguage } from './i18n';
 import App from './App';
 
+import { isTranslated } from './data/localizedRoutes';
+
+const TranslatedGuides = lazy(() => import('./pages/TranslatedGuides'));
+const Quizzes = lazy(() => import('./pages/Quizzes'));
+const Teachers = lazy(() => import('./pages/Teachers'));
 const FAQ = lazy(() => import('./pages/FAQ'));
 const About = lazy(() => import('./pages/About'));
 const GameModes = lazy(() => import('./pages/GameModes'));
@@ -17,6 +22,12 @@ const BestHistoryQuizGames = lazy(() => import('./pages/BestHistoryQuizGames'));
 const Guides = lazy(() => import('./pages/Guides'));
 const GuideDetail = lazy(() => import('./pages/GuideDetail'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+
+function GuideRoute() {
+  const { lang, slug } = useParams();
+  if ((lang === 'fr' || lang === 'es') && (!slug || isTranslated('/guides/' + slug))) return <TranslatedGuides />;
+  return slug ? <GuideDetail /> : <Guides />;
+}
 
 function LoadingFallback() {
   return (
@@ -42,11 +53,12 @@ function LanguageLayout() {
 
   // Sync language from URL (handles back/forward navigation and direct URL access)
   useEffect(() => {
+    let active = true;
     if (i18n.language !== targetLang) {
       // Non-English locales are code-split — load the chunk before switching
       // so components don't flash missing translation keys.
       ensureLocaleLoaded(targetLang).then(() => {
-        i18n.changeLanguage(targetLang);
+        if (active) i18n.changeLanguage(targetLang);
       });
     }
 
@@ -62,6 +74,7 @@ function LanguageLayout() {
       }
       ogLocale.content = OG_LOCALES[targetLang] ?? 'en_US';
     }
+    return () => { active = false; };
   }, [targetLang, i18n]);
 
   return <Outlet />;
@@ -70,6 +83,8 @@ function LanguageLayout() {
 const contentRoutes = (
   <>
     <Route index element={<App />} />
+    <Route path="quizzes/:slug?" element={<Quizzes />} />
+    <Route path="teachers" element={<Teachers />} />
     <Route path="faq" element={<FAQ />} />
     <Route path="about" element={<About />} />
     <Route path="modes" element={<GameModes />} />
@@ -79,9 +94,9 @@ const contentRoutes = (
     <Route path="collections" element={<BattleCollections />} />
     <Route path="collections/:slug" element={<BattleCollectionDetail />} />
     <Route path="stats" element={<Stats />} />
-    <Route path="guides" element={<Guides />} />
+    <Route path="guides" element={<GuideRoute />} />
     <Route path="guides/best-free-history-quiz-games" element={<BestHistoryQuizGames />} />
-    <Route path="guides/:slug" element={<GuideDetail />} />
+    <Route path="guides/:slug" element={<GuideRoute />} />
     <Route path="*" element={<NotFound />} />
   </>
 );

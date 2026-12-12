@@ -1,6 +1,6 @@
 # BattleGuess
 
-> BattleGuess is a free browser-based military history quiz game at https://battleguess.app. Players identify famous battles from images across 227 battles spanning 9 historical eras, with 5 game modes and a daily challenge. No account or download required.
+> BattleGuess is a free browser-based military history quiz game at https://battleguess.app. Players identify famous battles from images across 227 battles spanning 9 historical eras, with 6 game modes and a daily challenge. No account or download required.
 
 BattleGuess covers battles from Ancient Egypt and Mesopotamia through to the World Wars and the South American wars of independence. Each battle has an encyclopedia page with its date, location, a short account of what happened and why it mattered, one lesser-known fact, and a link to the matching Wikipedia article. The game features scoring, a daily challenge with a day streak and global leaderboard, achievements, and shareable results. It is made by an independent developer, Harry H (https://x.com/HarryHH1993).
 
@@ -8,6 +8,9 @@ The full battle encyclopedia is available as plain text at https://battleguess.a
 
 ## Game Modes
 
+- [Map Mode](https://battleguess.app/modes/map) — Place the battle on a world map and score by distance.
+- [Themed quizzes](https://battleguess.app/quizzes) — Play illustrated quizzes by topic.
+- [For teachers](https://battleguess.app/teachers) — Class activities, homework links and printable worksheets.
 - [Classic Mode](https://battleguess.app/modes/classic): Identify battles from images with optional hints at a point cost
 - [Daily Challenge](https://battleguess.app/modes/daily): The same 5 battles for everyone, once a day (two easy, two medium, one hard), with a streak and leaderboard
 - [Year Mode](https://battleguess.app/modes/reverse-year): Guess the year a named battle took place; within 10 years counts
@@ -60,7 +63,7 @@ The 9 eras are: Ancient Egypt & Mesopotamia, Ancient Greece & Rome, Medieval Eur
 
 - [FAQ](https://battleguess.app/faq): How to play, scoring, hints, accounts, the daily challenge and where the facts come from
 - [About & How to Play](https://battleguess.app/about): Game overview, step-by-step instructions, sourcing and the creator
-- [All Game Modes](https://battleguess.app/modes): Descriptions of all 5 game modes with rules and strategy
+- [All Game Modes](https://battleguess.app/modes): Descriptions of all 6 game modes with rules and strategy
 
 ## Optional
 
