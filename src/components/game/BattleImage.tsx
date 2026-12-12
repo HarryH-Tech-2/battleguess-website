@@ -2,10 +2,13 @@ import { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ImageLightbox } from './ImageLightbox';
+import { battleImages } from '../../data/battleImages';
+import { BattleScene } from './BattleScene';
 
 interface BattleImageProps {
   imageUrl: string | null;
   isLoading: boolean;
+  activeBattleId?: number;
   battleName?: string;
   battleYear?: number;
 }
@@ -123,10 +126,13 @@ function PlaceholderVideo() {
   );
 }
 
-export function BattleImage({ imageUrl, isLoading, battleName, battleYear }: BattleImageProps) {
+export function BattleImage({ imageUrl, isLoading, activeBattleId, battleName, battleYear }: BattleImageProps) {
   const { t } = useTranslation();
+  const imageRef = useRef<HTMLImageElement>(null);
+  const previewCanvasRef = useRef<HTMLCanvasElement>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const canPreview = !!imageUrl && !isLoading;
+  const animated = activeBattleId !== undefined && canPreview && imageUrl === battleImages[activeBattleId];
   const alt = battleName ? `Battle scene of ${battleName}` : 'Historical battle scene';
 
   return (
@@ -177,6 +183,7 @@ export function BattleImage({ imageUrl, isLoading, battleName, battleYear }: Bat
               ) : imageUrl ? (
                 <motion.img
                   key="image"
+                  ref={imageRef}
                   src={imageUrl}
                   alt={alt}
                   width={1080}
@@ -195,6 +202,10 @@ export function BattleImage({ imageUrl, isLoading, battleName, battleYear }: Bat
               )}
             </AnimatePresence>
 
+            {animated && (
+              <BattleScene battleId={activeBattleId} imageRef={imageRef} previewRef={previewCanvasRef} previewOpen={previewOpen} />
+            )}
+
             {/* Enlarge hint */}
             {canPreview && (
               <span
@@ -209,7 +220,17 @@ export function BattleImage({ imageUrl, isLoading, battleName, battleYear }: Bat
       </div>
 
       {imageUrl && (
-        <ImageLightbox isOpen={previewOpen} src={imageUrl} alt={alt} onClose={() => setPreviewOpen(false)} />
+        <ImageLightbox isOpen={previewOpen} src={imageUrl} alt={alt} onClose={() => setPreviewOpen(false)}>
+          {animated && (
+            <canvas
+              ref={previewCanvasRef}
+              width={1024}
+              height={1024}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            />
+          )}
+        </ImageLightbox>
       )}
 
       {/* Date display below image */}

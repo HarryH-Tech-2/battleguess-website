@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
 
 interface GeneralMascotProps {
@@ -33,9 +34,8 @@ export function GeneralMascot({
   );
   const isDraggingRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  // Tracks which side of the viewport the mascot is currently on. The hint
-  // bubble opens to the opposite side so it never gets clipped off-screen.
-  const [mascotOnLeft, setMascotOnLeft] = useState(false);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const hintsRef = useRef<HTMLDivElement>(null);
   // One-time drag hint pulse — fades after the user has interacted with the
   // mascot (or dismisses itself after a few seconds).
   const [showDragHint, setShowDragHint] = useState(true);
@@ -59,20 +59,90 @@ export function GeneralMascot({
     return () => clearTimeout(id);
   }, []);
 
-  // Determine which half of the viewport the mascot is in (used to flip the
-  // hint bubble to the opposite side).
-  const updateSide = useCallback(() => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const centre = rect.left + rect.width / 2;
-    setMascotOnLeft(centre < window.innerWidth / 2);
-  }, []);
+  // Position in viewport coordinates, independent of the mascot's drag transform.
+  useLayoutEffect(() => {
+    const anchor = containerRef.current;
+    const bubble = bubbleRef.current;
+    if (!showBubble || !anchor || !bubble) return;
+    const viewport = window.visualViewport;
+    const gap = 12;
+    const place = () => {
+      const rect = anchor.getBoundingClientRect();
+      const left = (viewport?.offsetLeft ?? 0) + gap;
+      const top = (viewport?.offsetTop ?? 0) + gap;
+      const width = (viewport?.width ?? window.innerWidth) - gap * 2;
+      const height = (viewport?.height ?? window.innerHeight) - gap * 2;
+      bubble.style.maxWidth = width + 'px';
+      // Keep the action button in one place when there is room for the
+      // heading, two hints and the button above or below the mascot.
+      const above = rect.top - gap - top;
+      const below = top + height - rect.bottom - gap;
+      const room = above >= 240 ? above : below >= 240 ? below : height;
+      bubble.style.maxHeight = Math.min(380, height, room) + 'px';
+      const w = bubble.offsetWidth;
+      const h = bubble.offsetHeight;
+      const right = left + width - w;
+      const bottom = top + height - h;
+      let x = rect.left + (rect.width - w) / 2;
+      let y = rect.top - h - gap;
+      if (y < top) {
+        if (rect.bottom + gap <= bottom) {
+          y = rect.bottom + gap;
+        } else {
+          const onLeft = rect.left + rect.width / 2 < left + width / 2;
+          x = onLeft ? rect.right + gap : rect.left - gap - w;
+          y = rect.top + (rect.height - h) / 2;
+        }
+      }
+      bubble.style.left = Math.max(left, Math.min(right, x)) + 'px';
+      bubble.style.top = Math.max(top, Math.min(bottom, y)) + 'px';
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(anchor);
+    observer.observe(bubble);
+    let frame = 0;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(place);
+    };
+    const stopX = dragX.on('change', schedule);
+    const stopY = dragY.on('change', schedule);
+    window.addEventListener('resize', schedule);
+    viewport?.addEventListener('resize', schedule);
+    viewport?.addEventListener('scroll', schedule);
+    return () => {
+      observer.disconnect();
+      stopX();
+      stopY();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', schedule);
+      viewport?.removeEventListener('resize', schedule);
+      viewport?.removeEventListener('scroll', schedule);
+    };
+  }, [showBubble, dragX, dragY]);
 
-  useEffect(() => {
-    requestAnimationFrame(updateSide);
-    window.addEventListener('resize', updateSide);
-    return () => window.removeEventListener('resize', updateSide);
-  }, [updateSide]);
+  useLayoutEffect(() => {
+    const list = hintsRef.current;
+    if (!showBubble || !list) return;
+    // Keep the newest hint visible when the keyboard or a rotation shrinks
+    // the report, unless the player scrolled back to read an earlier hint.
+    let followingLatest = true;
+    const rememberPosition = () => {
+      followingLatest = list.scrollHeight - list.clientHeight - list.scrollTop <= 1;
+    };
+    const revealLatest = () => {
+      if (followingLatest) list.scrollTop = list.scrollHeight;
+    };
+    revealLatest();
+    const observer = new ResizeObserver(revealLatest);
+    observer.observe(list);
+    list.addEventListener('scroll', rememberPosition);
+    return () => {
+      observer.disconnect();
+      list.removeEventListener('scroll', rememberPosition);
+    };
+  }, [showBubble, revealedHints.length]);
 
   // Close bubble when the question changes (new hints = new question)
   const hintsKey = hints.join('|');
@@ -92,9 +162,6 @@ export function GeneralMascot({
       isDraggingRef.current = false;
       return;
     }
-    // Refresh the side whenever the bubble opens so it always points the
-    // right way after a drag.
-    updateSide();
     if (!showBubble) {
       if (revealedHints.length === 0 && canRevealMore && !disabled) {
         onRevealHint(0);
@@ -103,7 +170,7 @@ export function GeneralMascot({
     } else {
       setShowBubble(false);
     }
-  }, [showBubble, revealedHints.length, canRevealMore, disabled, onRevealHint, updateSide]);
+  }, [showBubble, revealedHints.length, canRevealMore, disabled, onRevealHint]);
 
   const isLeft = side === 'left';
 
@@ -125,17 +192,24 @@ export function GeneralMascot({
       const cx = dragX.get();
       const cy = dragY.get();
       // Subtract current drag offset to get the CSS layout position
-      setDragBounds({
+      const bounds = {
         top: -(rect.top - cy),
         left: -(rect.left - cx),
         right: window.innerWidth - (rect.right - cx),
         bottom: window.innerHeight - (rect.bottom - cy),
-      });
+      };
+      setDragBounds(bounds);
+      // Keep a saved drag position reachable after rotation or a smaller window.
+      dragX.set(Math.max(bounds.left, Math.min(bounds.right, cx)));
+      dragY.set(Math.max(bounds.top, Math.min(bounds.bottom, cy)));
     };
     // Run after paint so the ref is guaranteed to be set
-    requestAnimationFrame(recalc);
+    const frame = requestAnimationFrame(recalc);
     window.addEventListener('resize', recalc);
-    return () => window.removeEventListener('resize', recalc);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', recalc);
+    };
   }, [canDrag, dragX, dragY]);
 
   return (
@@ -158,7 +232,6 @@ export function GeneralMascot({
         savedPosition.x = dragX.get();
         savedPosition.y = dragY.get();
         setShowDragHint(false);
-        updateSide();
         // Small delay so the click handler can check isDraggingRef
         setTimeout(() => {
           isDraggingRef.current = false;
@@ -166,28 +239,31 @@ export function GeneralMascot({
       }}
       style={canDrag ? { x: dragX, y: dragY, cursor: 'grab', touchAction: 'none' } : undefined}
       whileDrag={canDrag ? { cursor: 'grabbing', scale: 1.05 } : undefined}
-      className={`fixed z-40 bottom-2 lg:bottom-4
+      className={`fixed z-40 bottom-16 lg:bottom-4
         ${canDrag
-          ? 'right-1 sm:right-2 lg:right-[8%] 2xl:right-[10%]'
+          ? 'left-1 sm:left-2 lg:left-auto lg:right-[8%] 2xl:right-[10%]'
           : isLeft
             ? 'left-1 sm:left-2 lg:left-[8%] 2xl:left-[10%]'
             : 'right-1 sm:right-2 lg:right-[8%] 2xl:right-[10%]'
         }
       `}
     >
-      {/* Speech Bubble - fixed to viewport to prevent cutoff */}
-      <AnimatePresence>
+      {createPortal(<AnimatePresence>
         {showBubble && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            ref={bubbleRef}
+            role="region"
+            aria-label="Intel Report"
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            className={`absolute z-50 bottom-full mb-2 ${mascotOnLeft ? 'left-0' : 'right-0'} bg-white/95 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-xl border-2 border-amber-200 p-2 sm:p-4 lg:p-5 w-[min(240px,72vw)] sm:w-[min(320px,75vw)] lg:w-[min(340px,80vw)] max-h-[calc(100vh-200px)] overflow-y-auto`}
+            transition={{ duration: 0.16 }}
+            className="fixed z-50 flex flex-col gap-2 w-[280px] sm:w-[320px] overflow-hidden bg-white/95 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-xl border-2 border-amber-200 p-3 sm:p-4"
             onPointerDown={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
+              aria-label="Close intel report"
               onClick={() => setShowBubble(false)}
               className="absolute top-2 right-2 w-6 h-6 lg:w-7 lg:h-7 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 text-xs font-bold transition-colors"
             >
@@ -196,7 +272,7 @@ export function GeneralMascot({
               </svg>
             </button>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2 lg:mb-3">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 pr-7">
               <div className="w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-full bg-amber-100 flex items-center justify-center">
                 <svg className="w-3 h-3 sm:w-4 sm:h-4 lg:w-5 lg:h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
@@ -208,18 +284,18 @@ export function GeneralMascot({
             </div>
 
             {revealedHints.length > 0 && (
-              <div className="space-y-1 sm:space-y-1.5 mb-1.5 sm:mb-2">
+              <div ref={hintsRef} className="min-h-0 overflow-y-auto overscroll-contain space-y-1.5">
                 {[...revealedHints].sort((a, b) => a - b).map((hintIndex) => (
                   <motion.div
                     key={hintIndex}
-                    initial={{ opacity: 0, x: mascotOnLeft ? 10 : -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="flex items-start gap-1.5 sm:gap-2 bg-amber-50 rounded-md sm:rounded-lg p-1.5 sm:p-2 lg:p-3 border border-amber-100"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="flex items-start gap-2 bg-amber-50 rounded-lg p-2 border border-amber-100"
                   >
                     <span className="flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 bg-amber-500 text-white rounded-full flex items-center justify-center text-[8px] sm:text-[10px] lg:text-xs font-bold mt-0.5">
                       {hintIndex + 1}
                     </span>
-                    <p className="text-[10px] sm:text-xs lg:text-sm text-amber-900 leading-snug sm:leading-relaxed">{hints[hintIndex]}</p>
+                    <p className="text-xs lg:text-sm text-amber-900 leading-snug break-words">{hints[hintIndex]}</p>
                   </motion.div>
                 ))}
               </div>
@@ -228,24 +304,23 @@ export function GeneralMascot({
             {canRevealMore && !disabled && (
               <button
                 onClick={handleRevealHint}
-                className="w-full py-1.5 sm:py-2 lg:py-2.5 px-2 sm:px-3 rounded-md sm:rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-[10px] sm:text-xs lg:text-sm font-semibold transition-all shadow-md hover:shadow-lg"
+                className="w-full shrink-0 py-2.5 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs lg:text-sm font-semibold transition-all shadow-md hover:shadow-lg"
               >
                 Gather Intel (-25 pts)
               </button>
             )}
 
             {!canRevealMore && (
-              <div className="text-center py-1">
+              <div className="shrink-0 text-center py-1">
                 <p className="text-xs lg:text-sm text-amber-500 font-medium">
                   All intel gathered, sir!
                 </p>
               </div>
             )}
 
-            <div className={`absolute -bottom-2 ${mascotOnLeft ? 'left-6' : 'right-6'} w-3 h-3 bg-white/95 border-r-2 border-b-2 border-amber-200 transform rotate-45`} />
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
 
       {/* Mascot Character */}
       <motion.div
@@ -308,7 +383,7 @@ export function GeneralMascot({
         <img
           src={mascotImage}
           alt={mascotAlt}
-          className="w-[100px] h-[120px] sm:w-[120px] sm:h-[144px] lg:w-[340px] lg:h-[408px] 2xl:w-[400px] 2xl:h-[480px] object-contain select-none pointer-events-none"
+          className="w-[80px] h-[96px] sm:w-[95px] sm:h-[114px] lg:w-[260px] lg:h-[312px] 2xl:w-[305px] 2xl:h-[366px] max-h-[50dvh] object-contain select-none pointer-events-none"
           draggable={false}
         />
       </motion.div>

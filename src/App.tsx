@@ -929,6 +929,7 @@ function App() {
                 ) : (
                   /* Classic/Timed: show battle image */
                   <BattleImage
+                    activeBattleId={state.currentBattle.id}
                     imageUrl={state.imageUrl}
                     isLoading={state.isImageLoading}
                     battleName={state.currentBattle.name}
