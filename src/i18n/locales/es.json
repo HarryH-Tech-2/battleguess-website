@@ -11,7 +11,8 @@
     "language": "Idioma",
     "quizzes": "Cuestionarios (inglés)",
     "teachers": "Docentes (inglés)",
-    "menu": "Menú"
+    "menu": "Menú",
+    "leaderboard": "Clasificación"
   },
   "promo": {
     "historyDateGuesserLine1": "¿Te gusta la historia? Prueba History Quiz: Guess the Date",
@@ -47,7 +48,8 @@
     "unstoppable": "¡Imparable!",
     "streakCount": "¡{{count}} seguidas!",
     "threeInARow": "¡3 seguidas!",
-    "loadingBattleScene": "Cargando escena de batalla..."
+    "loadingBattleScene": "Cargando escena de batalla...",
+    "previousGuesses": "Respuestas anteriores"
   },
   "result": {
     "correct": "¡Correcto!",
@@ -293,11 +295,11 @@
     },
     "7": {
       "question": "¿Necesito una cuenta para jugar?",
-      "answer": "No, no necesitas una cuenta para jugar a BattleGuess. El juego funciona completamente en tu navegador sin necesidad de registro ni descarga. Si quieres aparecer en la clasificación global, puedes establecer opcionalmente un nombre para mostrar en los ajustes, pero no es necesario para disfrutar de la experiencia completa del juego."
+      "answer": "No, no necesitas una cuenta para jugar a BattleGuess. El juego funciona completamente en tu navegador sin necesidad de registro ni descarga. Solo necesitas una cuenta gratuita si quieres que tu nombre aparezca en la clasificación del desafío diario o conservar tu racha en varios dispositivos."
     },
     "8": {
       "question": "¿Cómo funciona la clasificación?",
-      "answer": "BattleGuess cuenta con una clasificación global que registra las puntuaciones más altas de todos los jugadores. Para participar, establece tu nombre para mostrar en los ajustes del juego. Tus puntuaciones se registran automáticamente mientras juegas. En el modo Diario hay una clasificación diaria separada que se reinicia cada día, permitiéndote competir por el primer puesto contra todos los que juegan el mismo conjunto de batallas. Tus estadísticas históricas y rachas también se guardan para tu registro personal."
+      "answer": "La clasificación ordena a los jugadores registrados en el desafío diario, donde todos juegan las mismas 5 batallas. Hay tres: la de hoy, la de esta semana (de lunes a domingo) y la total. Las dos últimas suman tus puntos diarios, así que subes cuantos más días juegas. Puedes jugar sin cuenta, pero necesitas una gratuita para que aparezca tu nombre. Las puntuaciones de otros modos no se clasifican."
     },
     "9": {
       "question": "¿Puedo jugar en mi teléfono?",
@@ -305,7 +307,7 @@
     },
     "10": {
       "question": "¿Funciona BattleGuess sin conexión?",
-      "answer": "BattleGuess requiere conexión a internet para jugar. El juego necesita cargar las imágenes de batalla desde el servidor, enviar tus puntuaciones a la clasificación global y sincronizar los datos del desafío diario. Aunque los archivos principales de la aplicación pueden almacenarse en caché en tu navegador para una carga más rápida, se necesita una conexión a internet activa para la experiencia de juego completa."
+      "answer": "BattleGuess requiere conexión a internet para jugar. El juego necesita cargar las imágenes de batalla desde el servidor y enviar tu resultado del desafío diario a la clasificación. Aunque los archivos principales de la aplicación pueden almacenarse en caché en tu navegador para una carga más rápida, se necesita una conexión a internet activa para la experiencia de juego completa."
     },
     "11": {
       "question": "¿De dónde vienen las imágenes de las batallas?",
@@ -390,5 +392,34 @@
     "choice": "Empieza por el modo Clásico para reconocer las ilustraciones o prueba el modo Mapa para practicar geografía. El desafío diario ofrece las mismas cinco batallas a todos los jugadores.",
     "noStreak": "Aún sin racha",
     "streak": "Racha de {{streak}} días"
+  },
+  "leaderboard": {
+    "metaTitle": "Clasificación del desafío diario: hoy, semana y total | BattleGuess",
+    "metaDesc": "Descubre quién lidera el desafío diario de BattleGuess hoy, esta semana y en total. Las mismas 5 batallas para todos cada día. Juega gratis y entra en la lista.",
+    "title": "Clasificación del desafío diario",
+    "intro": "Cada día todos juegan las mismas 5 batallas. Estos son quienes más han acertado.",
+    "periods": "Periodo de la clasificación",
+    "day": "Hoy",
+    "week": "Esta semana",
+    "all": "Total",
+    "rank": "Puesto",
+    "player": "Jugador",
+    "days": "Días",
+    "correct": "Aciertos",
+    "points": "Puntos",
+    "you": "tú",
+    "loading": "Cargando la clasificación…",
+    "error": "No se pudo cargar la clasificación.",
+    "retry": "Reintentar",
+    "empty": "Todavía no hay nadie en esta clasificación. El primer puesto está libre.",
+    "play": "Jugar al desafío de hoy",
+    "signUpTitle": "Pon tu nombre en la clasificación",
+    "signUpText": "Puedes jugar sin cuenta, pero solo aparecen los jugadores registrados. Si te registras, también contará el resultado de hoy en este navegador.",
+    "signUp": "Crear cuenta gratis",
+    "howTitle": "Cómo funciona la clasificación",
+    "how1": "La clasificación de hoy ordena a los jugadores por su puntuación en el desafío del día.",
+    "how2": "Las de esta semana (de lunes a domingo) y total suman tus puntos diarios, así que cada día que juegas cuenta.",
+    "how3": "Si hay empate a puntos, queda por delante quien tenga más aciertos.",
+    "seeFull": "Ver las clasificaciones semanal y total"
   }
 }

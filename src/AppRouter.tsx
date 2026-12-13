@@ -9,6 +9,7 @@ import { isTranslated } from './data/localizedRoutes';
 const TranslatedGuides = lazy(() => import('./pages/TranslatedGuides'));
 const Quizzes = lazy(() => import('./pages/Quizzes'));
 const Teachers = lazy(() => import('./pages/Teachers'));
+const Leaderboard = lazy(() => import('./pages/Leaderboard'));
 const FAQ = lazy(() => import('./pages/FAQ'));
 const About = lazy(() => import('./pages/About'));
 const GameModes = lazy(() => import('./pages/GameModes'));
@@ -85,6 +86,7 @@ const contentRoutes = (
     <Route index element={<App />} />
     <Route path="quizzes/:slug?" element={<Quizzes />} />
     <Route path="teachers" element={<Teachers />} />
+    <Route path="leaderboard" element={<Leaderboard />} />
     <Route path="faq" element={<FAQ />} />
     <Route path="about" element={<About />} />
     <Route path="modes" element={<GameModes />} />

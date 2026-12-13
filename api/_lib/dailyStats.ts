@@ -66,6 +66,26 @@ export function validateDailyResult(body: unknown, nowUtc: Date = new Date()): V
   };
 }
 
+export type LeaderboardPeriod = 'day' | 'week' | 'all';
+
+export function isLeaderboardPeriod(value: unknown): value is LeaderboardPeriod {
+  return value === 'day' || value === 'week' || value === 'all';
+}
+
+/**
+ * First and last date key (inclusive) a board covers. Weeks run Monday to
+ * Sunday and contain the player's local `dateKey`.
+ */
+export function periodRange(period: LeaderboardPeriod, dateKey: string): { from: string; to: string } {
+  if (period === 'all') return { from: '0000-01-01', to: '9999-12-31' };
+  if (period === 'day') return { from: dateKey, to: dateKey };
+  const day = Date.parse(`${dateKey}T00:00:00Z`);
+  const sinceMonday = (new Date(day).getUTCDay() + 6) % 7;
+  const monday = day - sinceMonday * MS_PER_DAY;
+  const key = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+  return { from: key(monday), to: key(monday + 6 * MS_PER_DAY) };
+}
+
 /**
  * Share of *other* players the given score beats, as a whole percent.
  * `scores` is every player's score for the day including `mine`. Returns null

@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/"/>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/fr</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/"/>
@@ -95,13 +95,43 @@
   </url>
   <url>
     <loc>https://battleguess.app/es</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://battleguess.app/fr"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://battleguess.app/es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://battleguess.app/"/>
+  </url>
+  <url>
+    <loc>https://battleguess.app/leaderboard</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://battleguess.app/fr/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://battleguess.app/es/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://battleguess.app/leaderboard"/>
+  </url>
+  <url>
+    <loc>https://battleguess.app/fr/leaderboard</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://battleguess.app/fr/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://battleguess.app/es/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://battleguess.app/leaderboard"/>
+  </url>
+  <url>
+    <loc>https://battleguess.app/es/leaderboard</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://battleguess.app/fr/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://battleguess.app/es/leaderboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://battleguess.app/leaderboard"/>
   </url>
   <url>
     <loc>https://battleguess.app/faq</loc>

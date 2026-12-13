@@ -19,6 +19,7 @@ export function ContentNavbar() {
     { to: '/battles', label: t('nav.battles') },
     { to: '/collections', label: t('nav.collections') },
     { to: '/guides', label: t('nav.guides') },
+    { to: '/leaderboard', label: t('nav.leaderboard') },
     { to: '/faq', label: t('nav.faq') },
     { to: '/about', label: t('nav.about') },
   ];
@@ -41,7 +42,7 @@ export function ContentNavbar() {
 
   return (
     <nav className="nav-cine sticky top-0 z-50" data-scrolled={scrolled ? '' : undefined}>
-      <div className="max-w-6xl mx-auto px-2 sm:px-4 h-14 sm:h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 h-14 sm:h-16 flex items-center justify-between">
         {/* Logo */}
         <LocaleLink to="/" className="flex items-center gap-2 group">
           <div className="nav-cine__crest w-8 h-8 sm:w-9 sm:h-9 hidden min-[390px]:flex items-center justify-center">
@@ -58,7 +59,7 @@ export function ContentNavbar() {
             <LocaleLink
               key={link.to}
               to={link.to}
-              className={`nav-cine__link px-3 py-2 text-[0.8rem] font-bold uppercase tracking-[0.12em] ${
+              className={`nav-cine__link whitespace-nowrap px-2.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.06em] ${
                 location.pathname.startsWith(localePath(link.to))
                   ? 'is-active'
                   : ''
@@ -70,7 +71,7 @@ export function ContentNavbar() {
           <LanguageSwitcher tone="dark" />
           <LocaleLink
             to="/"
-            className="nav-cine__cta ml-2 px-4 py-2 rounded-lg transition-colors"
+            className="nav-cine__cta ml-2 whitespace-nowrap px-4 py-2 rounded-lg transition-colors"
           >
             {t('nav.playNow')}
           </LocaleLink>

@@ -5,6 +5,7 @@ import {
   computeRank,
   displayName,
   validateDailyResult,
+  periodRange,
 } from './dailyStats';
 
 const NOW = new Date('2026-09-04T12:00:00Z');
@@ -86,5 +87,24 @@ describe('displayName', () => {
     expect(displayName('Cher')).toBe('Cher');
     expect(displayName('')).toBe('Commander');
     expect(displayName(null)).toBe('Commander');
+  });
+});
+
+describe('periodRange', () => {
+  it('covers a single day', () => {
+    expect(periodRange('day', '2026-12-13')).toEqual({ from: '2026-12-13', to: '2026-12-13' });
+  });
+  it('runs weeks Monday to Sunday', () => {
+    const week = { from: '2026-12-07', to: '2026-12-13' };
+    expect(periodRange('week', '2026-12-07')).toEqual(week);
+    expect(periodRange('week', '2026-12-13')).toEqual(week);
+    expect(periodRange('week', '2026-12-14').from).toBe('2026-12-14');
+  });
+  it('crosses a year end', () => {
+    expect(periodRange('week', '2027-01-01')).toEqual({ from: '2026-12-28', to: '2027-01-03' });
+  });
+  it('includes every date for all time', () => {
+    const { from, to } = periodRange('all', '2026-12-13');
+    expect(from < '2026-01-01' && to > '2030-01-01').toBe(true);
   });
 });

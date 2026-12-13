@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import type { DailyCommunity as DailyCommunityData } from '../../services/dailyApi';
 import { describeBeatPercent, formatCountdown, msUntilNextDaily } from '../../utils/daily';
 import { analytics } from '../../utils/analytics';
+import { LocaleLink } from '../ui/LocaleLink';
 
 /* ------------------------------------------------------------------ */
 /* Streak chip                                                         */
@@ -123,6 +124,7 @@ interface LeaderboardProps {
 }
 
 export function Leaderboard({ community, isAuthenticated }: LeaderboardProps) {
+  const { t } = useTranslation();
   const entries = community?.leaderboard ?? [];
 
   return (
@@ -165,6 +167,13 @@ export function Leaderboard({ community, isAuthenticated }: LeaderboardProps) {
           ))}
         </ol>
       )}
+
+      <LocaleLink
+        to="/leaderboard"
+        className="block px-4 py-2.5 border-t border-gray-100 text-center text-sm font-semibold text-primary-700 hover:bg-primary-50"
+      >
+        {t('leaderboard.seeFull')}
+      </LocaleLink>
 
       {!isAuthenticated && (
         <div className="px-4 py-2.5 border-t border-gray-100 bg-gray-50">

@@ -67,6 +67,13 @@ describe('GET /api/daily/leaderboard', () => {
     expect(out.status).toBe(400);
   });
 
+  it('rejects an unknown period', async () => {
+    const { res, out } = makeRes();
+    await leaderboardHandler(makeReq({ method: 'GET', query: { date: today, period: 'year' } }), res);
+    expect(out.status).toBe(400);
+    expect(out.body).toEqual({ error: 'Invalid period' });
+  });
+
   it('rejects non-GET', async () => {
     const { res, out } = makeRes();
     await leaderboardHandler(makeReq({ method: 'POST', query: { date: today } }), res);

@@ -19,6 +19,10 @@ const checks = [
     mustContain: ['<title>', 'Daily', '<main'],
   },
   {
+    path: 'leaderboard/index.html',
+    mustContain: ['<title>', 'How the ranking works', '<main'],
+  },
+  {
     path: 'faq/index.html',
     // Answers must be in the static HTML, not only inside the FAQPage JSON-LD.
     mustContain: ['<title>', 'FAQ', '<main', '<p class="px-5 pb-4', 'completely free to play'],

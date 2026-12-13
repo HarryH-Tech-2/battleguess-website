@@ -81,6 +81,32 @@ export async function fetchDailyCommunity(dateKey: string, token: string | null)
   return res.json();
 }
 
+export type LeaderboardPeriod = 'day' | 'week' | 'all';
+
+export interface RankedEntry extends LeaderboardEntry {
+  rank: number;
+  days: number;
+}
+
+export interface PeriodLeaderboard {
+  period: LeaderboardPeriod;
+  totalPlayers: number;
+  entries: RankedEntry[];
+  /** The player's own row when it falls below the listed entries. */
+  you: RankedEntry | null;
+}
+
+export async function fetchLeaderboard(
+  period: LeaderboardPeriod,
+  dateKey: string,
+  token: string | null,
+): Promise<PeriodLeaderboard> {
+  const params = new URLSearchParams({ date: dateKey, period });
+  const res = await fetch(`/api/daily/leaderboard?${params}`, { headers: authHeaders(token) });
+  if (!res.ok) throw new Error(`leaderboard ${res.status}`);
+  return res.json();
+}
+
 export async function fetchServerStreak(token: string): Promise<StreakData> {
   const res = await fetch('/api/me/stats', { headers: authHeaders(token) });
   if (!res.ok) throw new Error(`me/stats ${res.status}`);

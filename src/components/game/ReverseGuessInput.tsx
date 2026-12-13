@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 import type { GameMode } from '../../types';
+import { PreviousGuesses } from './PreviousGuesses';
+import { addGuess, yearDirectionHint } from '../../utils/guessHistory';
 
 interface ReverseGuessInputProps {
   mode: GameMode;
@@ -16,8 +18,10 @@ interface ReverseGuessInputProps {
 export function ReverseGuessInput({ mode, onSubmit, disabled, onGiveUp, actualYear }: ReverseGuessInputProps) {
   const [guess, setGuess] = useState('');
   const [shake, setShake] = useState(false);
-  const [attempts, setAttempts] = useState(0);
-  const [lastYearGuess, setLastYearGuess] = useState<number | null>(null);
+  // Wrong guesses for this battle. The component is keyed by battle, so the
+  // list starts empty on the next one.
+  const [wrongGuesses, setWrongGuesses] = useState<string[]>([]);
+  const attempts = wrongGuesses.length;
 
   const isYear = mode === 'reverse-year';
 
@@ -25,35 +29,18 @@ export function ReverseGuessInput({ mode, onSubmit, disabled, onGiveUp, actualYe
     e.preventDefault();
     if (!guess.trim() || disabled) return;
 
-    if (isYear) {
-      setLastYearGuess(parseInt(guess, 10));
-    }
-
     const isCorrect = onSubmit(guess);
     if (!isCorrect) {
       setShake(true);
-      setAttempts(prev => prev + 1);
+      setWrongGuesses(prev => addGuess(prev, guess));
       setTimeout(() => setShake(false), 500);
     }
     setGuess('');
   };
 
-  // Year direction hint
-  const getYearHint = () => {
-    if (!isYear || !actualYear || lastYearGuess === null || attempts === 0) return null;
-    const diff = actualYear - lastYearGuess;
-    if (Math.abs(diff) <= 10) return null; // Already close enough or correct
-    if (diff > 50) return 'Much later...';
-    if (diff > 0) return 'A bit later...';
-    if (diff < -50) return 'Much earlier...';
-    return 'A bit earlier...';
-  };
-
-  const yearHint = getYearHint();
-
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="relative">
+      <div>
         <motion.div
           animate={shake ? { x: [-10, 10, -10, 10, 0] } : {}}
           transition={{ duration: 0.4 }}
@@ -70,20 +57,22 @@ export function ReverseGuessInput({ mode, onSubmit, disabled, onGiveUp, actualYe
         </motion.div>
         <AnimatePresence>
           {attempts > 0 && !disabled && (
-            <motion.div
+            <motion.p
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="absolute -bottom-6 left-0 flex items-center gap-2"
+              className="pt-1.5 text-sm text-red-500"
             >
-              <span className="text-sm text-red-500">Not quite!</span>
-              {yearHint && (
-                <span className="text-sm text-primary-500 font-medium">{yearHint}</span>
-              )}
-            </motion.div>
+              Not quite!
+            </motion.p>
           )}
         </AnimatePresence>
       </div>
+
+      <PreviousGuesses
+        guesses={wrongGuesses}
+        hintFor={isYear && actualYear !== undefined ? g => yearDirectionHint(parseInt(g, 10), actualYear) : undefined}
+      />
 
       {isYear && (
         <p className="text-xs text-gray-400 text-center">

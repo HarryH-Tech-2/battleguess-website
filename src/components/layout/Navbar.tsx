@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { DailyStreakBadge } from '../game/DailyStreakBadge';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { LocaleLink } from '../ui/LocaleLink';
 import { useAuth } from '../../contexts/AuthContext';
 
 // Lazy — Navbar renders on every page, but the auth modal should not ship
@@ -143,6 +144,18 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
                 </motion.button>
               )}
 
+              {/* Leaderboard */}
+              <LocaleLink
+                to="/leaderboard"
+                className="p-2 sm:p-2.5 rounded-xl nav-cine__icon transition-colors"
+                title={t('nav.leaderboard')}
+                aria-label={t('nav.leaderboard')}
+              >
+                <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 01-10 0V4zm0 2H4v1a3 3 0 003 3m10-4h3v1a3 3 0 01-3 3" />
+                </svg>
+              </LocaleLink>
+
               {/* Achievements button */}
               {onOpenAchievements && (
                 <motion.button
@@ -271,6 +284,18 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
                         <span className="font-medium">Stats</span>
                       </button>
                     )}
+
+                    {/* Leaderboard */}
+                    <LocaleLink
+                      to="/leaderboard"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 w-full px-4 py-3 text-left text-sm text-primary-600 hover:bg-primary-50 transition-colors"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 01-10 0V4zm0 2H4v1a3 3 0 003 3m10-4h3v1a3 3 0 01-3 3" />
+                      </svg>
+                      <span className="font-medium">{t('nav.leaderboard')}</span>
+                    </LocaleLink>
 
                     {/* Achievements */}
                     {onOpenAchievements && (

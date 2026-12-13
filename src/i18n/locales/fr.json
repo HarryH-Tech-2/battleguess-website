@@ -11,7 +11,8 @@
     "language": "Langue",
     "quizzes": "Quiz (anglais)",
     "teachers": "Enseignants (anglais)",
-    "menu": "Menu"
+    "menu": "Menu",
+    "leaderboard": "Classement"
   },
   "promo": {
     "historyDateGuesserLine1": "Passionné d'histoire ? Essayez History Quiz: Guess the Date",
@@ -47,7 +48,8 @@
     "unstoppable": "Inarrêtable !",
     "streakCount": "{{count}} d'affilée !",
     "threeInARow": "3 d'affilée !",
-    "loadingBattleScene": "Chargement de la scène de bataille..."
+    "loadingBattleScene": "Chargement de la scène de bataille...",
+    "previousGuesses": "Réponses précédentes"
   },
   "result": {
     "correct": "Correct !",
@@ -293,11 +295,11 @@
     },
     "7": {
       "question": "Faut-il un compte pour jouer ?",
-      "answer": "Non, vous n'avez pas besoin de compte pour jouer à BattleGuess. Le jeu fonctionne entièrement dans votre navigateur sans inscription ni téléchargement. Si vous souhaitez apparaître dans le classement mondial, vous pouvez éventuellement définir un pseudo dans les paramètres, mais ce n'est pas obligatoire pour profiter pleinement du jeu."
+      "answer": "Non, vous n'avez pas besoin de compte pour jouer à BattleGuess. Le jeu fonctionne entièrement dans votre navigateur sans inscription ni téléchargement. Un compte gratuit est seulement nécessaire pour afficher votre nom au classement du défi quotidien ou conserver votre série sur plusieurs appareils."
     },
     "8": {
       "question": "Comment fonctionne le classement ?",
-      "answer": "BattleGuess dispose d'un classement mondial qui enregistre les meilleurs scores de tous les joueurs. Pour y participer, définissez votre pseudo dans les paramètres du jeu. Vos scores sont enregistrés automatiquement pendant que vous jouez. En mode Quotidien, il existe un classement quotidien séparé qui se réinitialise chaque jour, vous permettant de rivaliser pour la première place contre tous ceux qui jouent les mêmes batailles. Vos statistiques globales et vos séries sont également enregistrées dans vos records personnels."
+      "answer": "Le classement porte sur le défi quotidien, où tout le monde joue les 5 mêmes batailles, et réunit les joueurs connectés. Il existe trois classements : le jour, la semaine (du lundi au dimanche) et le général. Les deux derniers additionnent vos points quotidiens : plus vous jouez de jours, plus vous montez. Vous pouvez jouer sans compte, mais il en faut un, gratuit, pour que votre nom apparaisse. Les scores des autres modes ne sont pas classés."
     },
     "9": {
       "question": "Puis-je jouer sur mon téléphone ?",
@@ -305,7 +307,7 @@
     },
     "10": {
       "question": "BattleGuess fonctionne-t-il hors ligne ?",
-      "answer": "BattleGuess nécessite une connexion Internet pour jouer. Le jeu doit charger les images de batailles depuis le serveur, envoyer vos scores au classement mondial et synchroniser les données du défi quotidien. Bien que les fichiers principaux de l'application puissent être mis en cache par votre navigateur pour un chargement plus rapide, une connexion Internet active est nécessaire pour profiter pleinement de l'expérience de jeu."
+      "answer": "BattleGuess nécessite une connexion Internet pour jouer. Le jeu doit charger les images de batailles depuis le serveur et envoyer votre résultat du défi quotidien au classement. Bien que les fichiers principaux de l'application puissent être mis en cache par votre navigateur pour un chargement plus rapide, une connexion Internet active est nécessaire pour profiter pleinement de l'expérience de jeu."
     },
     "11": {
       "question": "D'où viennent les images des batailles ?",
@@ -390,5 +392,34 @@
     "choice": "Commencez par le mode Classique pour reconnaître les illustrations ou par le mode Carte pour tester vos connaissances en géographie. Le défi quotidien propose cinq batailles identiques pour tout le monde.",
     "noStreak": "Pas encore de série",
     "streak": "Série de {{streak}} j"
+  },
+  "leaderboard": {
+    "metaTitle": "Classement du défi quotidien : jour, semaine, général | BattleGuess",
+    "metaDesc": "Découvrez les meilleurs joueurs du défi quotidien BattleGuess : aujourd'hui, cette semaine et depuis le début. Cinq batailles identiques pour tous chaque jour.",
+    "title": "Classement du défi quotidien",
+    "intro": "Chaque jour, tout le monde joue les 5 mêmes batailles. Voici qui en a reconnu le plus.",
+    "periods": "Période du classement",
+    "day": "Aujourd'hui",
+    "week": "Cette semaine",
+    "all": "Général",
+    "rank": "Rang",
+    "player": "Joueur",
+    "days": "Jours",
+    "correct": "Bonnes réponses",
+    "points": "Points",
+    "you": "vous",
+    "loading": "Chargement du classement…",
+    "error": "Impossible de charger le classement.",
+    "retry": "Réessayer",
+    "empty": "Personne dans ce classement pour l'instant. La première place est libre.",
+    "play": "Jouer au défi du jour",
+    "signUpTitle": "Inscrivez votre nom au classement",
+    "signUpText": "Vous pouvez jouer sans compte, mais seuls les joueurs connectés sont classés. Si vous vous inscrivez, votre résultat du jour dans ce navigateur comptera aussi.",
+    "signUp": "Créer un compte gratuit",
+    "howTitle": "Comment fonctionne le classement",
+    "how1": "Le classement du jour se base sur le score obtenu au défi quotidien.",
+    "how2": "Les classements de la semaine (du lundi au dimanche) et général additionnent vos points quotidiens : chaque jour joué compte.",
+    "how3": "À égalité de points, le joueur ayant le plus de bonnes réponses passe devant.",
+    "seeFull": "Voir les classements de la semaine et général"
   }
 }

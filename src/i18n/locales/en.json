@@ -11,7 +11,8 @@
     "language": "Language",
     "quizzes": "Quizzes",
     "teachers": "Teachers",
-    "menu": "Menu"
+    "menu": "Menu",
+    "leaderboard": "Leaderboard"
   },
   "promo": {
     "historyDateGuesserLine1": "Love history? Try History Quiz: Guess the Date",
@@ -47,7 +48,8 @@
     "unstoppable": "Unstoppable!",
     "streakCount": "{{count}} streak!",
     "threeInARow": "3 in a row!",
-    "loadingBattleScene": "Loading battle scene..."
+    "loadingBattleScene": "Loading battle scene...",
+    "previousGuesses": "Previous guesses"
   },
   "result": {
     "correct": "Correct!",
@@ -293,11 +295,11 @@
     },
     "7": {
       "question": "Do I need an account to play?",
-      "answer": "No, you do not need an account to play BattleGuess. The game runs entirely in your browser with no sign-up or download required. If you want to appear on the global leaderboard, you can optionally set a display name in the settings, but this is not required to enjoy the full game experience."
+      "answer": "No, you do not need an account to play BattleGuess. The game runs entirely in your browser with no sign-up or download required. A free account is only needed if you want your name on the Daily Challenge leaderboard or want to keep your streak across devices."
     },
     "8": {
       "question": "How does the leaderboard work?",
-      "answer": "BattleGuess features a global leaderboard that tracks high scores across all players. To participate, set your display name in the game settings. Your scores are recorded automatically as you play. In Daily mode there is a separate daily leaderboard that resets each day, letting you compete for the top spot against everyone who plays the same set of battles. Your all-time stats and streaks are also tracked for your personal records."
+      "answer": "The leaderboard ranks signed-in players on the Daily Challenge, where everyone plays the same 5 battles. There are three boards: today, this week (Monday to Sunday) and all time. The weekly and all-time boards add up your daily points, so playing more days moves you up. You can play without an account, but you need a free one for your name to appear. Scores from other modes are not ranked."
     },
     "9": {
       "question": "Can I play on my phone?",
@@ -305,7 +307,7 @@
     },
     "10": {
       "question": "Does BattleGuess work offline?",
-      "answer": "BattleGuess requires an internet connection to play. The game needs to load battle images from the server, submit your scores to the global leaderboard, and sync daily challenge data. While the core application files may be cached by your browser for faster loading, an active internet connection is necessary for the full gameplay experience."
+      "answer": "BattleGuess requires an internet connection to play. The game needs to load battle images from the server and submit your Daily Challenge result to the leaderboard. While the core application files may be cached by your browser for faster loading, an active internet connection is necessary for the full gameplay experience."
     },
     "11": {
       "question": "Where do the battle images come from?",
@@ -390,5 +392,34 @@
     "choice": "Try Map to place battles on a world map and see how close you get.",
     "noStreak": "No streak yet",
     "streak": "{{streak}}-day streak"
+  },
+  "leaderboard": {
+    "metaTitle": "Daily Challenge Leaderboard: Today, This Week, All Time | BattleGuess",
+    "metaDesc": "See who tops the BattleGuess Daily Challenge today, this week and of all time. Everyone plays the same 5 battles each day. Play free and join the ranking.",
+    "title": "Daily Challenge leaderboard",
+    "intro": "Everyone gets the same 5 battles each day. Here is who named the most.",
+    "periods": "Leaderboard period",
+    "day": "Today",
+    "week": "This week",
+    "all": "All time",
+    "rank": "Rank",
+    "player": "Player",
+    "days": "Days",
+    "correct": "Correct",
+    "points": "Points",
+    "you": "you",
+    "loading": "Loading the leaderboard…",
+    "error": "Couldn't load the leaderboard.",
+    "retry": "Try again",
+    "empty": "Nobody is on this board yet. The top spot is open.",
+    "play": "Play today's Daily Challenge",
+    "signUpTitle": "Get your name on the board",
+    "signUpText": "You can play without an account, but only signed-in players are listed. Sign up and the result you got today in this browser counts too.",
+    "signUp": "Sign up free",
+    "howTitle": "How the ranking works",
+    "how1": "Today ranks players by their score in that day's Daily Challenge.",
+    "how2": "This week (Monday to Sunday) and All time add up your daily points, so every day you play helps.",
+    "how3": "If points are equal, the player with more correct answers ranks higher.",
+    "seeFull": "See this week's and all-time leaderboards"
   }
 }

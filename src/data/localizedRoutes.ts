@@ -7,7 +7,7 @@ export const translatedGuides = [
 ];
 
 export function isTranslated(path: string) {
-  return path === '/' || path === '/modes' || /^\/modes\/(daily|classic|campaign|challenge|reverse-year|map)$/.test(path)
+  return path === '/' || path === '/leaderboard' || path === '/modes' || /^\/modes\/(daily|classic|campaign|challenge|reverse-year|map)$/.test(path)
     || path === '/guides' || translatedGuides.some(slug => path === '/guides/' + slug);
 }
 

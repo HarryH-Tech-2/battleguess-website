@@ -175,6 +175,7 @@ export function Footer() {
               <a href="/quizzes" className="block text-sm text-white/80 hover:text-white">{t('nav.quizzes')}</a>
               <LocaleLink to="/modes/map" className="block text-sm text-white/80 hover:text-white">{t('gameModesData.map.label')}</LocaleLink>
               <LocaleLink to="/modes/daily" className="block text-sm text-white/75 hover:text-white transition-colors">{t('footer.dailyChallenge')}</LocaleLink>
+              <LocaleLink to="/leaderboard" className="block text-sm text-white/75 hover:text-white transition-colors">{t('nav.leaderboard')}</LocaleLink>
               <LocaleLink to="/modes/classic" className="block text-sm text-white/75 hover:text-white transition-colors">{t('footer.classic')}</LocaleLink>
               <LocaleLink to="/modes/campaign" className="block text-sm text-white/75 hover:text-white transition-colors">{t('footer.campaign')}</LocaleLink>
             </div>

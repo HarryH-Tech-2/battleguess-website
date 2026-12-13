@@ -114,6 +114,7 @@
     { "source": "/collections/:path*", "destination": "/spa-shell.html" },
     { "source": "/modes/:path*", "destination": "/spa-shell.html" },
     { "source": "/guides/:path*", "destination": "/spa-shell.html" },
+    { "source": "/leaderboard", "destination": "/spa-shell.html" },
     { "source": "/faq", "destination": "/spa-shell.html" },
     { "source": "/about", "destination": "/spa-shell.html" },
     { "source": "/stats", "destination": "/spa-shell.html" },

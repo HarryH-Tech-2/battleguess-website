@@ -3,6 +3,8 @@ import type { FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
+import { PreviousGuesses } from './PreviousGuesses';
+import { addGuess } from '../../utils/guessHistory';
 
 interface GuessInputProps {
   onSubmit: (guess: string) => boolean;
@@ -18,7 +20,10 @@ interface GuessInputProps {
 export function GuessInput({ onSubmit, disabled, onGiveUp, hints = [], revealedHints = [], onRevealHint }: GuessInputProps) {
   const [guess, setGuess] = useState('');
   const [shake, setShake] = useState(false);
-  const [attempts, setAttempts] = useState(0);
+  // Wrong guesses for this battle. The component is keyed by battle, so the
+  // list starts empty on the next one.
+  const [wrongGuesses, setWrongGuesses] = useState<string[]>([]);
+  const attempts = wrongGuesses.length;
   const nextHintIndex = revealedHints.length;
   const canOfferHint = !!onRevealHint && attempts > 0 && nextHintIndex < hints.length && !disabled;
   const latestHint = revealedHints.length > 0 ? hints[revealedHints[revealedHints.length - 1]] : undefined;
@@ -30,7 +35,7 @@ export function GuessInput({ onSubmit, disabled, onGiveUp, hints = [], revealedH
     const isCorrect = onSubmit(guess);
     if (!isCorrect) {
       setShake(true);
-      setAttempts(prev => prev + 1);
+      setWrongGuesses(prev => addGuess(prev, guess));
       setTimeout(() => setShake(false), 500);
     }
     setGuess('');
@@ -38,7 +43,7 @@ export function GuessInput({ onSubmit, disabled, onGiveUp, hints = [], revealedH
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="relative">
+      <div>
         <motion.div
           animate={shake ? { x: [-10, 10, -10, 10, 0] } : {}}
           transition={{ duration: 0.4 }}
@@ -59,7 +64,7 @@ export function GuessInput({ onSubmit, disabled, onGiveUp, hints = [], revealedH
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="absolute -bottom-6 left-0 text-sm text-red-500"
+              className="pt-1.5 text-sm text-red-500"
             >
               Not quite! Try again or use a hint.
             </motion.p>
@@ -67,8 +72,10 @@ export function GuessInput({ onSubmit, disabled, onGiveUp, hints = [], revealedH
         </AnimatePresence>
       </div>
 
+      <PreviousGuesses guesses={wrongGuesses} />
+
       {(canOfferHint || latestHint) && (
-        <div className="pt-4 space-y-2 text-center">
+        <div className="space-y-2 text-center">
           {latestHint && (
             <p className="text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
               <span className="font-semibold">Clue {revealedHints.length}:</span> {latestHint}

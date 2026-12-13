@@ -4,7 +4,9 @@ import {
   computeBeatPercent,
   computeRank,
   displayName,
+  periodRange,
   type DailyResultInput,
+  type LeaderboardPeriod,
   type StreakRow,
 } from './dailyStats.js';
 
@@ -100,6 +102,83 @@ export async function getDailyCommunity(
       correct: l.correct,
       isYou: l.user_id === userId,
     })),
+  };
+}
+
+export interface RankedEntry extends LeaderboardEntry {
+  rank: number;
+  days: number;
+}
+
+export interface PeriodLeaderboard {
+  period: LeaderboardPeriod;
+  /** Signed-in players with at least one result in the period. */
+  totalPlayers: number;
+  entries: RankedEntry[];
+  /** The requesting player's row when it falls below the listed entries. */
+  you: RankedEntry | null;
+}
+
+interface RankedRow extends LeaderRow {
+  days: number;
+  rank: number;
+  pos: number;
+  total_players: number;
+}
+
+const BOARD_SIZE = 50;
+
+/**
+ * Signed-in players ranked by total daily points over a period. Only the best
+ * result per account per day counts, so playing from two browsers can't double
+ * a day. Equal points are split by correct answers; a full tie shares a rank.
+ */
+export async function getPeriodLeaderboard(
+  period: LeaderboardPeriod,
+  dateKey: string,
+  userId: string | null,
+): Promise<PeriodLeaderboard> {
+  const { from, to } = periodRange(period, dateKey);
+  const { rows } = await sql<RankedRow>`
+    WITH per_day AS (
+      SELECT DISTINCT ON (user_id, date_key) user_id, score, correct
+      FROM daily_results
+      WHERE user_id IS NOT NULL AND date_key >= ${from} AND date_key <= ${to}
+      ORDER BY user_id, date_key, score DESC, correct DESC
+    ), totals AS (
+      SELECT user_id, SUM(score)::int AS score, SUM(correct)::int AS correct, COUNT(*)::int AS days
+      FROM per_day
+      GROUP BY user_id
+    ), ranked AS (
+      SELECT totals.*,
+        RANK() OVER (ORDER BY score DESC, correct DESC)::int AS rank,
+        ROW_NUMBER() OVER (ORDER BY score DESC, correct DESC, user_id)::int AS pos,
+        COUNT(*) OVER ()::int AS total_players
+      FROM totals
+    )
+    SELECT r.user_id::text AS user_id, u.name, u.avatar_url, r.score, r.correct, r.days,
+      r.rank, r.pos, r.total_players
+    FROM ranked r
+    JOIN users u ON u.id = r.user_id
+    WHERE r.pos <= ${BOARD_SIZE} OR r.user_id::text = ${userId}
+    ORDER BY r.pos
+  `;
+
+  const toEntry = (r: RankedRow): RankedEntry => ({
+    rank: r.rank,
+    name: displayName(r.name),
+    avatarUrl: r.avatar_url,
+    score: r.score,
+    correct: r.correct,
+    days: r.days,
+    isYou: r.user_id === userId,
+  });
+  const below = rows.find(r => r.pos > BOARD_SIZE);
+  return {
+    period,
+    totalPlayers: rows[0]?.total_players ?? 0,
+    entries: rows.filter(r => r.pos <= BOARD_SIZE).map(toEntry),
+    you: below ? toEntry(below) : null,
   };
 }
 
