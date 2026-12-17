@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/"/>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/fr</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/"/>
@@ -95,7 +95,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/es</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/"/>
@@ -105,7 +105,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/leaderboard</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/leaderboard"/>
@@ -115,7 +115,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/fr/leaderboard</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/leaderboard"/>
@@ -125,7 +125,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/es/leaderboard</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://battleguess.app/leaderboard"/>
@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://battleguess.app/faq</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

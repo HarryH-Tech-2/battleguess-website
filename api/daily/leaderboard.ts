@@ -9,7 +9,7 @@ const ANON_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 
 /**
  * GET /api/daily/leaderboard?date=YYYY-MM-DD&anonId=...
- * Read-only community view for a day. Optional Bearer token marks "you".
+ * Read-only community view for a day. The Bearer token or anonId marks "you".
  *
  * With &period=day|week|all it returns the full leaderboard for that period
  * instead (the /leaderboard page).
@@ -32,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const user = await extractUser(req);
     await initializeDatabase();
     if (period) {
-      const board = await getPeriodLeaderboard(period, date, user?.userId ?? null);
+      const board = await getPeriodLeaderboard(period, date, user?.userId ?? null, anonId);
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(board);
     }

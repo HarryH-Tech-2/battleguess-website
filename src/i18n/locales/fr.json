@@ -299,7 +299,7 @@
     },
     "8": {
       "question": "Comment fonctionne le classement ?",
-      "answer": "Le classement porte sur le défi quotidien, où tout le monde joue les 5 mêmes batailles, et réunit les joueurs connectés. Il existe trois classements : le jour, la semaine (du lundi au dimanche) et le général. Les deux derniers additionnent vos points quotidiens : plus vous jouez de jours, plus vous montez. Vous pouvez jouer sans compte, mais il en faut un, gratuit, pour que votre nom apparaisse. Les scores des autres modes ne sont pas classés."
+      "answer": "Le classement porte sur le défi quotidien, où tout le monde joue les 5 mêmes batailles. Il existe trois classements : le jour, la semaine (du lundi au dimanche) et le général. Les deux derniers additionnent vos points quotidiens : plus vous jouez de jours, plus vous montez. Sans compte, vous apparaissez comme Invité ; créez-en un gratuitement pour afficher votre nom. Les scores des autres modes ne sont pas classés."
     },
     "9": {
       "question": "Puis-je jouer sur mon téléphone ?",
@@ -408,18 +408,20 @@
     "correct": "Bonnes réponses",
     "points": "Points",
     "you": "vous",
+    "guest": "Invité",
     "loading": "Chargement du classement…",
     "error": "Impossible de charger le classement.",
     "retry": "Réessayer",
     "empty": "Personne dans ce classement pour l'instant. La première place est libre.",
     "play": "Jouer au défi du jour",
     "signUpTitle": "Inscrivez votre nom au classement",
-    "signUpText": "Vous pouvez jouer sans compte, mais seuls les joueurs connectés sont classés. Si vous vous inscrivez, votre résultat du jour dans ce navigateur comptera aussi.",
+    "signUpText": "Sans compte, vous apparaissez comme Invité. Inscrivez-vous pour afficher votre nom : votre résultat du jour dans ce navigateur sera rattaché à votre compte.",
     "signUp": "Créer un compte gratuit",
     "howTitle": "Comment fonctionne le classement",
     "how1": "Le classement du jour se base sur le score obtenu au défi quotidien.",
     "how2": "Les classements de la semaine (du lundi au dimanche) et général additionnent vos points quotidiens : chaque jour joué compte.",
     "how3": "À égalité de points, le joueur ayant le plus de bonnes réponses passe devant.",
+    "how4": "Les joueurs sans compte apparaissent comme Invité, un par navigateur.",
     "seeFull": "Voir les classements de la semaine et général"
   }
 }

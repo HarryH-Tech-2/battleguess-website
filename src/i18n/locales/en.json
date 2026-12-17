@@ -299,7 +299,7 @@
     },
     "8": {
       "question": "How does the leaderboard work?",
-      "answer": "The leaderboard ranks signed-in players on the Daily Challenge, where everyone plays the same 5 battles. There are three boards: today, this week (Monday to Sunday) and all time. The weekly and all-time boards add up your daily points, so playing more days moves you up. You can play without an account, but you need a free one for your name to appear. Scores from other modes are not ranked."
+      "answer": "The leaderboard ranks players on the Daily Challenge, where everyone plays the same 5 battles. There are three boards: today, this week (Monday to Sunday) and all time. The weekly and all-time boards add up your daily points, so playing more days moves you up. Without an account you are listed as Guest; create a free one to show your name. Scores from other modes are not ranked."
     },
     "9": {
       "question": "Can I play on my phone?",
@@ -331,7 +331,7 @@
       "label": "Daily",
       "shortDesc": "Same 5 battles for everyone today",
       "longDesc": "Everyone gets the same 5 battles each day. Finish it to grow your day streak, see what share of players you beat, and climb the daily leaderboard.",
-      "rules": "Each day a fresh set of 5 battles is selected and shared globally among all players: two easy, two medium and one hard, played easiest first. You get one attempt per day, so every guess matters. Your total score across all 5 battles is compared with everyone else who played, and signed-in players are ranked on the daily leaderboard. A new challenge unlocks at midnight in your local time. Finishing on consecutive days builds a streak; create a free account to keep the streak across devices. Hints are available but cost points just like in Classic mode. You cannot replay the daily challenge once you have completed it, so take your time and think carefully.",
+      "rules": "Each day a fresh set of 5 battles is selected and shared globally among all players: two easy, two medium and one hard, played easiest first. You get one attempt per day, so every guess matters. Your total score across all 5 battles is compared with everyone else who played, and ranked on the daily leaderboard. Without an account you are listed as Guest. A new challenge unlocks at midnight in your local time. Finishing on consecutive days builds a streak; create a free account to keep the streak across devices. Hints are available but cost points just like in Classic mode. You cannot replay the daily challenge once you have completed it, so take your time and think carefully.",
       "strategy": "Since you only get one shot per day, avoid rushing. Study each image thoroughly before committing to an answer. Save your hints for battles you genuinely cannot identify rather than burning them early. Pay close attention to visual cues like terrain, uniforms, and weapon types to narrow down the era before guessing. Check the daily leaderboard afterward to see how you compare and learn from battles you missed.",
       "seoTitle": "Daily Battle Quiz – 5 New Battles Every Day | BattleGuess",
       "seoDescription": "Play today's daily military history quiz: the same 5 historical battles for everyone, one attempt, a global leaderboard. Free, no download."
@@ -408,18 +408,20 @@
     "correct": "Correct",
     "points": "Points",
     "you": "you",
+    "guest": "Guest",
     "loading": "Loading the leaderboard…",
     "error": "Couldn't load the leaderboard.",
     "retry": "Try again",
     "empty": "Nobody is on this board yet. The top spot is open.",
     "play": "Play today's Daily Challenge",
     "signUpTitle": "Get your name on the board",
-    "signUpText": "You can play without an account, but only signed-in players are listed. Sign up and the result you got today in this browser counts too.",
+    "signUpText": "Without an account you're listed as Guest. Sign up to show your name, and the result you got today in this browser moves to your account.",
     "signUp": "Sign up free",
     "howTitle": "How the ranking works",
     "how1": "Today ranks players by their score in that day's Daily Challenge.",
     "how2": "This week (Monday to Sunday) and All time add up your daily points, so every day you play helps.",
     "how3": "If points are equal, the player with more correct answers ranks higher.",
+    "how4": "Players without an account are listed as Guest, one per browser.",
     "seeFull": "See this week's and all-time leaderboards"
   }
 }

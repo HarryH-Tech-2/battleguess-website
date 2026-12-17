@@ -43,8 +43,8 @@ function generateSitemap() {
     // Home
     { loc: '/', priority: '1.0', changefreq: 'weekly', lastmod: BUILD_DATE },
     // Content pages
-    { loc: '/leaderboard', priority: '0.7', changefreq: 'daily', lastmod: '2026-12-13' },
-    { loc: '/faq', priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' },
+    { loc: '/leaderboard', priority: '0.7', changefreq: 'daily', lastmod: '2026-12-17' },
+    { loc: '/faq', priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-17' },
     { loc: '/about', priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' },
     { loc: '/modes', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-12' },
     // Guides (slugs mirror src/data/guides/index.ts)

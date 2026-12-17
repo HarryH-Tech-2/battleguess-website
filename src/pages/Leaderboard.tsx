@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ContentLayout } from '../components/layout/ContentLayout';
 import { LocaleLink } from '../components/ui/LocaleLink';
+import { GuestAvatar } from '../components/ui/GuestAvatar';
 import { SignUpCTA } from '../components/auth/SignUpCTA';
 import { useAuth } from '../contexts/AuthContext';
 import { getDailyDateKey } from '../services/firebase';
@@ -44,6 +45,7 @@ async function attachTodaysResult(token: string, dateKey: string): Promise<void>
 function Row({ entry, period }: { entry: RankedEntry; period: LeaderboardPeriod }) {
   const { t, i18n } = useTranslation();
   const outOf = entry.days * 5;
+  const name = entry.isGuest ? t('leaderboard.guest') : entry.name;
   return (
     <tr className={entry.isYou ? 'bg-primary-50' : undefined}>
       <td className={`py-2.5 pl-3 pr-1 text-center font-bold tabular-nums sm:pl-4 ${entry.rank <= 3 ? 'text-amber-600' : 'text-gray-500'}`}>
@@ -53,13 +55,15 @@ function Row({ entry, period }: { entry: RankedEntry; period: LeaderboardPeriod 
         <span className="flex items-center gap-2.5">
           {entry.avatarUrl ? (
             <img src={entry.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full" referrerPolicy="no-referrer" />
+          ) : entry.isGuest ? (
+            <GuestAvatar className="h-8 w-8" />
           ) : (
             <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-sm font-bold text-primary-700">
-              {entry.name.charAt(0).toUpperCase()}
+              {name.charAt(0).toUpperCase()}
             </span>
           )}
-          <span className={`truncate ${entry.isYou ? 'font-bold text-primary-800' : 'text-gray-800'}`}>
-            {entry.name}
+          <span className={`truncate ${entry.isYou ? 'font-bold text-primary-800' : entry.isGuest ? 'text-gray-500' : 'text-gray-800'}`}>
+            {name}
             {entry.isYou && <span className="ml-1 text-xs font-medium text-primary-600">({t('leaderboard.you')})</span>}
           </span>
         </span>
@@ -104,7 +108,7 @@ function Board({ board }: { board: PeriodLeaderboard }) {
 function Leaderboard() {
   const { t } = useTranslation();
   const { token, isAuthenticated } = useAuth();
-  const [period, setPeriod] = useState<LeaderboardPeriod>('day');
+  const [period, setPeriod] = useState<LeaderboardPeriod>('week');
   const [attempt, setAttempt] = useState(0);
   // Results are stored with the request they answer; anything else on screen
   // is stale, which is what "loading" means here.
@@ -202,6 +206,7 @@ function Leaderboard() {
           <li>{t('leaderboard.how1')}</li>
           <li>{t('leaderboard.how2')}</li>
           <li>{t('leaderboard.how3')}</li>
+          <li>{t('leaderboard.how4')}</li>
         </ul>
       </section>
     </ContentLayout>

@@ -5,6 +5,7 @@ import type { DailyCommunity as DailyCommunityData } from '../../services/dailyA
 import { describeBeatPercent, formatCountdown, msUntilNextDaily } from '../../utils/daily';
 import { analytics } from '../../utils/analytics';
 import { LocaleLink } from '../ui/LocaleLink';
+import { GuestAvatar } from '../ui/GuestAvatar';
 
 /* ------------------------------------------------------------------ */
 /* Streak chip                                                         */
@@ -138,7 +139,7 @@ export function Leaderboard({ community, isAuthenticated }: LeaderboardProps) {
 
       {entries.length === 0 ? (
         <p className="px-4 py-4 text-sm text-gray-500">
-          No signed-in players on the board yet. The top spot is open.
+          Nobody is on the board yet. The top spot is open.
         </p>
       ) : (
         <ol className="divide-y divide-gray-100">
@@ -152,13 +153,15 @@ export function Leaderboard({ community, isAuthenticated }: LeaderboardProps) {
               </span>
               {entry.avatarUrl ? (
                 <img src={entry.avatarUrl} alt="" className="w-7 h-7 rounded-full" referrerPolicy="no-referrer" />
+              ) : entry.isGuest ? (
+                <GuestAvatar className="h-7 w-7" />
               ) : (
                 <span className="w-7 h-7 rounded-full bg-primary-100 text-primary-700 text-xs font-bold flex items-center justify-center">
                   {entry.name.charAt(0).toUpperCase()}
                 </span>
               )}
               <span className={`flex-1 truncate ${entry.isYou ? 'font-bold text-primary-800' : 'text-gray-700'}`}>
-                {entry.name}
+                {entry.isGuest ? t('leaderboard.guest') : entry.name}
                 {entry.isYou && <span className="ml-1 text-xs font-medium text-primary-500">(you)</span>}
               </span>
               <span className="text-xs text-gray-400">{entry.correct}/5</span>
@@ -177,7 +180,7 @@ export function Leaderboard({ community, isAuthenticated }: LeaderboardProps) {
 
       {!isAuthenticated && (
         <div className="px-4 py-2.5 border-t border-gray-100 bg-gray-50">
-          <p className="text-xs text-gray-600">Your score counts toward the percentile. Only accounts get a name on the board.</p>
+          <p className="text-xs text-gray-600">You&apos;re listed as Guest. Create a free account to show your name.</p>
         </div>
       )}
     </div>

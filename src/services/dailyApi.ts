@@ -3,6 +3,8 @@ import { marksToString } from '../utils/daily';
 
 export interface LeaderboardEntry {
   name: string;
+  /** Played without an account; show a translated "Guest" instead of `name`. */
+  isGuest: boolean;
   avatarUrl: string | null;
   score: number;
   correct: number;
@@ -101,7 +103,7 @@ export async function fetchLeaderboard(
   dateKey: string,
   token: string | null,
 ): Promise<PeriodLeaderboard> {
-  const params = new URLSearchParams({ date: dateKey, period });
+  const params = new URLSearchParams({ date: dateKey, period, anonId: getAnonId() });
   const res = await fetch(`/api/daily/leaderboard?${params}`, { headers: authHeaders(token) });
   if (!res.ok) throw new Error(`leaderboard ${res.status}`);
   return res.json();

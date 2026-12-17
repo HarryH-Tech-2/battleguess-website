@@ -35,6 +35,7 @@ Previous guesses (proposal):
 - If one account has two results for a day (two browsers), only the best counts.
 - Each row: rank, avatar, name, days played (week and all time), correct answers, points.
 - Top 50. A signed-in player outside it sees their own row below the list.
+- (Changed 2026-12-17: players without an account are listed as "Guest", and the page opens on This week.)
 - Signed-in players only, as on the current daily board. Signed-out visitors see a sign-up prompt.
 - Names use the existing `displayName` shortening.
 - Loading, empty and "couldn't load, try again" states. A "Play today's daily" button.

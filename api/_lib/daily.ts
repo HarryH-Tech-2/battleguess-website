@@ -11,7 +11,9 @@ import {
 } from './dailyStats.js';
 
 export interface LeaderboardEntry {
+  /** "Guest" for players without an account; the client translates it. */
   name: string;
+  isGuest: boolean;
   avatarUrl: string | null;
   score: number;
   correct: number;
@@ -34,17 +36,33 @@ export interface StreakSummary {
   lastPlayedDate: string | null;
 }
 
-interface PlayerScoreRow {
-  pk: string;
-  score: number;
-}
-
+/**
+ * A player is an account (`user_id`) or, without one, a browser (`guest_key`);
+ * the other is null. `guest_key` is the browser's anonymous id, which is
+ * enough to submit results as that player, so it must never reach a response.
+ */
 interface LeaderRow {
-  user_id: string;
-  name: string;
+  user_id: string | null;
+  guest_key: string | null;
+  name: string | null;
   avatar_url: string | null;
   score: number;
   correct: number;
+}
+
+/** Sent by every browser that blocks storage, so it isn't one player. */
+const SHARED_GUEST_KEY = 'anon-no-storage';
+
+function toLeaderboardEntry(row: LeaderRow, isYou: boolean): LeaderboardEntry {
+  const isGuest = row.user_id === null;
+  return {
+    name: isGuest ? 'Guest' : displayName(row.name),
+    isGuest,
+    avatarUrl: row.avatar_url,
+    score: row.score,
+    correct: row.correct,
+    isYou,
+  };
 }
 
 /** Insert the day's result. A second submission for the same player only attaches the user id. */
@@ -59,8 +77,8 @@ export async function upsertDailyResult(input: DailyResultInput, userId: string 
 
 /**
  * Community picture for one day: how many played, how the given player
- * ranks, and the top signed-in players. A player is identified by their
- * anonymous id and, when signed in, their user id (either row counts as them).
+ * ranks, and the top players. A player is identified by their anonymous id
+ * and, when signed in, their user id (either row counts as them).
  */
 export async function getDailyCommunity(
   dateKey: string,
@@ -69,25 +87,29 @@ export async function getDailyCommunity(
 ): Promise<DailyCommunity> {
   // Best score per distinct player. Signed-in players who played from two
   // browsers collapse onto their user id.
-  const { rows: players } = await sql<PlayerScoreRow>`
-    SELECT COALESCE(user_id::text, player_key) AS pk, MAX(score)::int AS score
-    FROM daily_results
-    WHERE date_key = ${dateKey}
-    GROUP BY pk
+  const { rows: players } = await sql<LeaderRow>`
+    WITH results AS (
+      SELECT user_id, CASE WHEN user_id IS NULL THEN player_key END AS guest_key, score, correct
+      FROM daily_results
+      WHERE date_key = ${dateKey}
+    ), best AS (
+      SELECT DISTINCT ON (user_id, guest_key) user_id, guest_key, score, correct
+      FROM results
+      ORDER BY user_id, guest_key, score DESC, correct DESC
+    )
+    SELECT b.user_id::text AS user_id, b.guest_key, u.name, u.avatar_url,
+      b.score::int AS score, b.correct::int AS correct
+    FROM best b
+    LEFT JOIN users u ON u.id = b.user_id
   `;
 
-  const mine = players.find(p => (userId && p.pk === userId) || (anonId && p.pk === anonId));
+  const mine =
+    players.find(p => userId !== null && p.user_id === userId) ??
+    players.find(p => anonId !== null && p.guest_key === anonId);
   const scores = players.map(p => p.score);
-
-  const { rows: leaders } = await sql<LeaderRow>`
-    SELECT DISTINCT ON (d.user_id)
-      d.user_id::text AS user_id, u.name, u.avatar_url, d.score::int AS score, d.correct::int AS correct
-    FROM daily_results d
-    JOIN users u ON u.id = d.user_id
-    WHERE d.date_key = ${dateKey} AND d.user_id IS NOT NULL
-    ORDER BY d.user_id, d.score DESC
-  `;
-  leaders.sort((a, b) => b.score - a.score || b.correct - a.correct);
+  const leaders = players
+    .filter(p => p.guest_key !== SHARED_GUEST_KEY)
+    .sort((a, b) => b.score - a.score || b.correct - a.correct);
 
   return {
     dateKey,
@@ -95,13 +117,7 @@ export async function getDailyCommunity(
     beatPercent: mine ? computeBeatPercent(scores, mine.score) : null,
     rank: mine ? computeRank(scores, mine.score) : null,
     yourScore: mine ? mine.score : null,
-    leaderboard: leaders.slice(0, 10).map(l => ({
-      name: displayName(l.name),
-      avatarUrl: l.avatar_url,
-      score: l.score,
-      correct: l.correct,
-      isYou: l.user_id === userId,
-    })),
+    leaderboard: leaders.slice(0, 10).map(l => toLeaderboardEntry(l, l === mine)),
   };
 }
 
@@ -112,7 +128,7 @@ export interface RankedEntry extends LeaderboardEntry {
 
 export interface PeriodLeaderboard {
   period: LeaderboardPeriod;
-  /** Signed-in players with at least one result in the period. */
+  /** Players, guests included, with at least one result in the period. */
   totalPlayers: number;
   entries: RankedEntry[];
   /** The requesting player's row when it falls below the listed entries. */
@@ -129,49 +145,52 @@ interface RankedRow extends LeaderRow {
 const BOARD_SIZE = 50;
 
 /**
- * Signed-in players ranked by total daily points over a period. Only the best
- * result per account per day counts, so playing from two browsers can't double
- * a day. Equal points are split by correct answers; a full tie shares a rank.
+ * Players ranked by total daily points over a period, guests included. Only
+ * the best result per account per day counts, so playing from two browsers
+ * can't double a day. A signed-in player's own row is their account's; a
+ * signed-out player's is their browser's. Equal points are split by correct answers; a full tie shares a rank.
  */
 export async function getPeriodLeaderboard(
   period: LeaderboardPeriod,
   dateKey: string,
   userId: string | null,
+  anonId: string | null,
 ): Promise<PeriodLeaderboard> {
   const { from, to } = periodRange(period, dateKey);
+  const guestKey = userId ? null : anonId;
   const { rows } = await sql<RankedRow>`
-    WITH per_day AS (
-      SELECT DISTINCT ON (user_id, date_key) user_id, score, correct
+    WITH results AS (
+      SELECT user_id, CASE WHEN user_id IS NULL THEN player_key END AS guest_key, date_key, score, correct
       FROM daily_results
-      WHERE user_id IS NOT NULL AND date_key >= ${from} AND date_key <= ${to}
-      ORDER BY user_id, date_key, score DESC, correct DESC
+      WHERE date_key >= ${from} AND date_key <= ${to}
+        AND (user_id IS NOT NULL OR player_key <> ${SHARED_GUEST_KEY})
+    ), per_day AS (
+      SELECT DISTINCT ON (user_id, guest_key, date_key) user_id, guest_key, score, correct
+      FROM results
+      ORDER BY user_id, guest_key, date_key, score DESC, correct DESC
     ), totals AS (
-      SELECT user_id, SUM(score)::int AS score, SUM(correct)::int AS correct, COUNT(*)::int AS days
+      SELECT user_id, guest_key, SUM(score)::int AS score, SUM(correct)::int AS correct, COUNT(*)::int AS days
       FROM per_day
-      GROUP BY user_id
+      GROUP BY user_id, guest_key
     ), ranked AS (
       SELECT totals.*,
         RANK() OVER (ORDER BY score DESC, correct DESC)::int AS rank,
-        ROW_NUMBER() OVER (ORDER BY score DESC, correct DESC, user_id)::int AS pos,
+        ROW_NUMBER() OVER (ORDER BY score DESC, correct DESC, user_id, guest_key)::int AS pos,
         COUNT(*) OVER ()::int AS total_players
       FROM totals
     )
-    SELECT r.user_id::text AS user_id, u.name, u.avatar_url, r.score, r.correct, r.days,
+    SELECT r.user_id::text AS user_id, r.guest_key, u.name, u.avatar_url, r.score, r.correct, r.days,
       r.rank, r.pos, r.total_players
     FROM ranked r
-    JOIN users u ON u.id = r.user_id
-    WHERE r.pos <= ${BOARD_SIZE} OR r.user_id::text = ${userId}
+    LEFT JOIN users u ON u.id = r.user_id
+    WHERE r.pos <= ${BOARD_SIZE} OR r.user_id::text = ${userId} OR r.guest_key = ${guestKey}
     ORDER BY r.pos
   `;
 
   const toEntry = (r: RankedRow): RankedEntry => ({
+    ...toLeaderboardEntry(r, r.user_id === null ? r.guest_key === guestKey : r.user_id === userId),
     rank: r.rank,
-    name: displayName(r.name),
-    avatarUrl: r.avatar_url,
-    score: r.score,
-    correct: r.correct,
     days: r.days,
-    isYou: r.user_id === userId,
   });
   const below = rows.find(r => r.pos > BOARD_SIZE);
   return {

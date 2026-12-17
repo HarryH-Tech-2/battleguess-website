@@ -299,7 +299,7 @@
     },
     "8": {
       "question": "¿Cómo funciona la clasificación?",
-      "answer": "La clasificación ordena a los jugadores registrados en el desafío diario, donde todos juegan las mismas 5 batallas. Hay tres: la de hoy, la de esta semana (de lunes a domingo) y la total. Las dos últimas suman tus puntos diarios, así que subes cuantos más días juegas. Puedes jugar sin cuenta, pero necesitas una gratuita para que aparezca tu nombre. Las puntuaciones de otros modos no se clasifican."
+      "answer": "La clasificación ordena a los jugadores del desafío diario, donde todos juegan las mismas 5 batallas. Hay tres: la de hoy, la de esta semana (de lunes a domingo) y la total. Las dos últimas suman tus puntos diarios, así que subes cuantos más días juegas. Sin cuenta apareces como Invitado; crea una gratuita para mostrar tu nombre. Las puntuaciones de otros modos no se clasifican."
     },
     "9": {
       "question": "¿Puedo jugar en mi teléfono?",
@@ -408,18 +408,20 @@
     "correct": "Aciertos",
     "points": "Puntos",
     "you": "tú",
+    "guest": "Invitado",
     "loading": "Cargando la clasificación…",
     "error": "No se pudo cargar la clasificación.",
     "retry": "Reintentar",
     "empty": "Todavía no hay nadie en esta clasificación. El primer puesto está libre.",
     "play": "Jugar al desafío de hoy",
     "signUpTitle": "Pon tu nombre en la clasificación",
-    "signUpText": "Puedes jugar sin cuenta, pero solo aparecen los jugadores registrados. Si te registras, también contará el resultado de hoy en este navegador.",
+    "signUpText": "Sin cuenta apareces como Invitado. Regístrate para mostrar tu nombre: el resultado de hoy en este navegador pasará a tu cuenta.",
     "signUp": "Crear cuenta gratis",
     "howTitle": "Cómo funciona la clasificación",
     "how1": "La clasificación de hoy ordena a los jugadores por su puntuación en el desafío del día.",
     "how2": "Las de esta semana (de lunes a domingo) y total suman tus puntos diarios, así que cada día que juegas cuenta.",
     "how3": "Si hay empate a puntos, queda por delante quien tenga más aciertos.",
+    "how4": "Quienes juegan sin cuenta aparecen como Invitado, uno por navegador.",
     "seeFull": "Ver las clasificaciones semanal y total"
   }
 }
