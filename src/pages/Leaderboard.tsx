@@ -193,6 +193,7 @@ function Leaderboard() {
       {!isAuthenticated && (
         <div className="mt-8 rounded-xl border border-gray-200 bg-white">
           <SignUpCTA
+            placement="leaderboard"
             title={t('leaderboard.signUpTitle')}
             message={t('leaderboard.signUpText')}
             ctaLabel={t('leaderboard.signUp')}

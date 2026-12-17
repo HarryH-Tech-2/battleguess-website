@@ -1,10 +1,14 @@
 import { lazy, Suspense, useState } from 'react';
 import { motion } from 'framer-motion';
+import { analytics } from '../../utils/analytics';
+import { useSignUpPromptShown } from '../../hooks/useSignUpPromptShown';
 
 // Lazy-loaded: auth modal chunk is only needed when the user actually clicks.
 const SignUpModal = lazy(() => import('./SignUpModal').then(m => ({ default: m.SignUpModal })));
 
 interface SignUpCTAProps {
+  /** Analytics label for where this prompt appeared (e.g. "leaderboard"). */
+  placement: string;
   title: string;
   message: string;
   /** Optional: override the "Sign up" button label. */
@@ -16,8 +20,9 @@ interface SignUpCTAProps {
  * when the viewer is not authenticated. Clicking the CTA opens the shared
  * sign-up modal.
  */
-export function SignUpCTA({ title, message, ctaLabel = 'Sign up' }: SignUpCTAProps) {
+export function SignUpCTA({ placement, title, message, ctaLabel = 'Sign up' }: SignUpCTAProps) {
   const [open, setOpen] = useState(false);
+  useSignUpPromptShown(placement, true);
 
   return (
     <>
@@ -32,7 +37,10 @@ export function SignUpCTA({ title, message, ctaLabel = 'Sign up' }: SignUpCTAPro
           <p className="text-sm text-gray-500 max-w-sm">{message}</p>
         </div>
         <motion.button
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            analytics.signUpPromptClick(placement);
+            setOpen(true);
+          }}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold px-5 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-colors"
@@ -45,6 +53,8 @@ export function SignUpCTA({ title, message, ctaLabel = 'Sign up' }: SignUpCTAPro
         <Suspense fallback={null}>
           <SignUpModal
             isOpen={open}
+            placement={placement}
+            initialMode="register"
             onDismiss={() => setOpen(false)}
             onSuccess={() => setOpen(false)}
           />

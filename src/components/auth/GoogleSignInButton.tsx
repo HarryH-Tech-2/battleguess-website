@@ -22,12 +22,14 @@ declare global {
 }
 
 interface GoogleSignInButtonProps {
+  /** Analytics label of the button that led here. */
+  placement: string;
   onSuccess?: () => void;
   onError?: (message: string) => void;
   width?: number;
 }
 
-export function GoogleSignInButton({ onSuccess, onError, width = 300 }: GoogleSignInButtonProps) {
+export function GoogleSignInButton({ placement, onSuccess, onError, width = 300 }: GoogleSignInButtonProps) {
   const buttonRef = useRef<HTMLDivElement>(null);
   const { signIn } = useAuth();
 
@@ -46,7 +48,7 @@ export function GoogleSignInButton({ onSuccess, onError, width = 300 }: GoogleSi
 
       const data = await res.json() as { token: string; isNewUser?: boolean; user: { id: string; email: string; name: string; avatarUrl: string | null } };
       signIn(data.token, data.user);
-      if (data.isNewUser) analytics.signUp('google'); else analytics.login('google');
+      if (data.isNewUser) analytics.signUp('google', placement); else analytics.login('google');
       // Local stats / streak are pushed to the account by App's sign-in sync.
 
       onSuccess?.();
@@ -54,7 +56,7 @@ export function GoogleSignInButton({ onSuccess, onError, width = 300 }: GoogleSi
       console.error('Sign-in failed:', err);
       onError?.(err instanceof Error ? err.message : 'Google sign-in failed');
     }
-  }, [signIn, onSuccess, onError]);
+  }, [signIn, placement, onSuccess, onError]);
 
   useEffect(() => {
     const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;

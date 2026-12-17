@@ -9,6 +9,8 @@ type Mode = 'login' | 'register';
 
 interface SignUpModalProps {
   isOpen: boolean;
+  /** Analytics label of the button that opened the modal. */
+  placement: string;
   onDismiss: () => void;
   onSuccess: () => void;
   /** Override the default heading to continue the pitch that opened the modal. */
@@ -19,6 +21,7 @@ interface SignUpModalProps {
 
 export function SignUpModal({
   isOpen,
+  placement,
   onDismiss,
   onSuccess,
   heading,
@@ -73,7 +76,7 @@ export function SignUpModal({
 
       const data = await res.json() as { token: string; user: { id: string; email: string; name: string; avatarUrl: string | null } };
       signIn(data.token, data.user);
-      if (mode === 'login') analytics.login('email'); else analytics.signUp('email');
+      if (mode === 'login') analytics.login('email'); else analytics.signUp('email', placement);
       resetForm();
       onSuccess();
     } catch (err) {
@@ -129,6 +132,7 @@ export function SignUpModal({
             {/* Google sign-in */}
             <GoogleSignInButton
               width={260}
+              placement={placement}
               onSuccess={() => { resetForm(); onSuccess(); }}
               onError={(message) => setError(message)}
             />

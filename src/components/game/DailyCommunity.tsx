@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import type { DailyCommunity as DailyCommunityData } from '../../services/dailyApi';
 import { describeBeatPercent, formatCountdown, msUntilNextDaily } from '../../utils/daily';
 import { analytics } from '../../utils/analytics';
+import { sharedRank } from '../../utils/signUpPitch';
 import { LocaleLink } from '../ui/LocaleLink';
 import { GuestAvatar } from '../ui/GuestAvatar';
 
@@ -143,13 +144,15 @@ export function Leaderboard({ community, isAuthenticated }: LeaderboardProps) {
         </p>
       ) : (
         <ol className="divide-y divide-gray-100">
-          {entries.map((entry, i) => (
+          {entries.map((entry, i) => {
+            const rank = sharedRank(entries, entry);
+            return (
             <li
               key={`${entry.name}-${i}`}
               className={`flex items-center gap-3 px-4 py-2 text-sm ${entry.isYou ? 'bg-primary-50' : ''}`}
             >
-              <span className={`w-6 text-center font-bold ${i < 3 ? 'text-amber-500' : 'text-gray-400'}`}>
-                {i + 1}
+              <span className={`w-6 text-center font-bold ${rank <= 3 ? 'text-amber-500' : 'text-gray-400'}`}>
+                {rank}
               </span>
               {entry.avatarUrl ? (
                 <img src={entry.avatarUrl} alt="" className="w-7 h-7 rounded-full" referrerPolicy="no-referrer" />
@@ -167,7 +170,8 @@ export function Leaderboard({ community, isAuthenticated }: LeaderboardProps) {
               <span className="text-xs text-gray-400">{entry.correct}/5</span>
               <span className="font-semibold text-gray-800 tabular-nums">{entry.score.toLocaleString()}</span>
             </li>
-          ))}
+            );
+          })}
         </ol>
       )}
 

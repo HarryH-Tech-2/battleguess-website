@@ -74,6 +74,7 @@ export function StatsPanel({
 
               {!isAuthenticated ? (
                 <SignUpCTA
+                  placement="stats_panel"
                   title="Sign up to see your stats"
                   message="Accuracy, best streak, per-civilization breakdown — all saved to your account once you sign up."
                 />

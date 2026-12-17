@@ -46,6 +46,7 @@ export function AchievementsList({ isOpen, onClose, unlocked }: AchievementsList
 
               {!isAuthenticated ? (
                 <SignUpCTA
+                  placement="achievements"
                   title="Sign up to unlock achievements"
                   message="There are 20 achievements to earn. Your progress is saved to your account so you'll never lose a badge."
                 />

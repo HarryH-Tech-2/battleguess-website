@@ -1,11 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
 import { analytics } from '../../utils/analytics';
-
-// Placements already reported this page load. The prompt remounts whenever
-// its screen re-renders, which inflated sign_up_prompt_shown ~4x per view.
-const reportedPlacements = new Set<string>();
+import { useSignUpPromptShown } from '../../hooks/useSignUpPromptShown';
 
 const SignUpModal = lazy(() => import('./SignUpModal').then(m => ({ default: m.SignUpModal })));
 
@@ -38,11 +35,7 @@ export function SaveProgressCTA({
   const { isAuthenticated } = useAuth();
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (isAuthenticated || reportedPlacements.has(placement)) return;
-    reportedPlacements.add(placement);
-    analytics.signUpPromptShown(placement);
-  }, [isAuthenticated, placement]);
+  useSignUpPromptShown(placement, !isAuthenticated);
 
   if (isAuthenticated) return null;
 
@@ -73,6 +66,7 @@ export function SaveProgressCTA({
         <Suspense fallback={null}>
           <SignUpModal
             isOpen={open}
+            placement={placement}
             heading={modalHeading}
             subheading={modalSubheading}
             initialMode="register"

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState, useRef, useEffect, useCallback } from 'react';
+import { analytics } from '../../utils/analytics';
 import { useNavScrolled } from './useNavScrolled';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,10 @@ interface NavbarProps {
 export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', dailyStreak, onOpenStats, onOpenAchievements, achievementCount, onLogoClick }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const openAuthModal = () => {
+    analytics.signUpPromptClick('navbar');
+    setShowAuthModal(true);
+  };
   const menuRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
   const { user, isAuthenticated, signOut } = useAuth();
@@ -233,7 +238,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
                 </div>
               ) : (
                 <motion.button
-                  onClick={() => setShowAuthModal(true)}
+                  onClick={openAuthModal}
                   className="nav-cine__cta inline-flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200"
                   whileHover={{ scale: 1.05, y: -1 }}
                   whileTap={{ scale: 0.98 }}
@@ -365,7 +370,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
                       </button>
                     ) : (
                       <button
-                        onClick={() => { setShowAuthModal(true); setMobileMenuOpen(false); }}
+                        onClick={() => { openAuthModal(); setMobileMenuOpen(false); }}
                         className="flex items-center gap-3 w-full px-4 py-3 text-left text-sm text-primary-600 hover:bg-primary-50 transition-colors"
                       >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -389,6 +394,7 @@ export function Navbar({ buyMeACoffeeUrl = 'https://buymeacoffee.com/harryhh', d
       <Suspense fallback={null}>
         <SignUpModal
           isOpen={showAuthModal}
+          placement="navbar"
           onDismiss={() => setShowAuthModal(false)}
           onSuccess={handleAuthSuccess}
         />

@@ -15,6 +15,7 @@ import { ChallengeFriendButton } from './ChallengeFriendButton';
 import { TomorrowTeaser } from './TomorrowTeaser';
 import { playableShareUrl } from '../../utils/shareLink';
 import type { DailyCommunity } from '../../services/dailyApi';
+import { dailySignUpPitch } from '../../utils/signUpPitch';
 import { buildDailyShareText, marksToEmoji, type RoundMark } from '../../utils/daily';
 
 /* ------------------------------------------------------------------ */
@@ -144,11 +145,7 @@ export function DailySummary({
       {!isAuthenticated && (
         <SaveProgressCTA
           placement={justFinished ? 'daily_result' : 'daily_intro_done'}
-          title={streak > 1 ? `Keep your ${streak}-day streak` : 'Keep your streak going'}
-          message="Right now it lives only in this browser. A free account saves it, syncs it to your other devices, and puts your name on today's leaderboard."
-          ctaLabel="Save my streak"
-          modalHeading="Save your streak"
-          modalSubheading="Free account. Your streak, scores and leaderboard spot stay with you."
+          {...dailySignUpPitch(community?.leaderboard, streak)}
         />
       )}
 

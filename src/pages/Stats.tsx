@@ -72,6 +72,7 @@ function Stats() {
         {!isAuthenticated ? (
           <div className="bg-white rounded-2xl shadow-sm border border-slate-100">
             <SignUpCTA
+              placement="stats_page"
               title="Sign up to track your stats"
               message="Accuracy, best streak, per-civilization breakdown, achievements — all saved to your account."
             />

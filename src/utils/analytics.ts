@@ -37,8 +37,9 @@ export const analytics = {
     event('achievement_unlocked', { achievement_id: achievementId });
   },
   // GA4 recommended auth events — `method` shows up as a standard dimension.
-  signUp(method: 'email' | 'google') {
-    event('sign_up', { method });
+  // `placement` is the button that opened the modal (see signUpPromptClick).
+  signUp(method: 'email' | 'google', placement: string) {
+    event('sign_up', { method, placement });
   },
   login(method: 'email' | 'google') {
     event('login', { method });
